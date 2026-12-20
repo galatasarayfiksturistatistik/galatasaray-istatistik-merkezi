@@ -16,7 +16,7 @@ S.headers.update({
 TABLES, ERRORS = [], []
 
 def norm(s):
-    return re.sub(r"\\s+", " ", str(s or "")).strip()
+    return re.sub(r"\s+", " ", str(s or "")).strip()
 
 def row(rank, team, played="", wins="", draws="", losses="", scored="", conceded="", diff="", points=""):
     return {"rank":rank,"team":team,"played":played,"wins":wins,"draws":draws,"losses":losses,
@@ -40,19 +40,19 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
             vals = [x for x in raw if x]
             if len(vals) < 5:
                 continue
-            if not re.match(r"^\\d+$", vals[0]):
+            if not re.match(r"^\d+$", vals[0]):
                 continue
             # Federation pages may include team logos as separate cells; preserve the team cell by locating a Galatasaray row.
             if any("GALATASARAY" in v.upper() for v in vals):
                 idx = next(i for i,v in enumerate(vals) if "GALATASARAY" in v.upper())
-                if idx + 1 < len(vals) and re.match(r"^\\d+$", vals[idx+1]):
+                if idx + 1 < len(vals) and re.match(r"^\d+$", vals[idx+1]):
                     vals.pop(idx+1)
             found.append(vals)
         if found:
             break
     if not found:
         print("HTML TABLE DEBUG", url, "table_count", len(soup.find_all("table")))
-        for tb in soup.find_all("table")[:5]:
+        for tb in [tb for tb in soup.find_all("table") if "GALATASARAY" in norm(tb.get_text(" ",strip=True)).upper()][:5]:
             trs=tb.find_all("tr")
             print("TABLE SAMPLE", [[norm(x.get_text(" ",strip=True)) for x in tr.find_all(["th","td"])] for tr in trs[:3]])
         print("GALATASARAY CONTEXT", norm(soup.get_text(" ",strip=True))[0:1800])
@@ -121,28 +121,28 @@ def main():
             TABLES.append(t); print("OK:",name,"rows:",sum(len(g["rows"]) for g in t["groups"]))
         except Exception as e:
             ERRORS.append({"name":name,"error":str(e)}); print("ERROR:",name,str(e))
-    # TBESF homepage is Vue-rendered. Capture the current API contract for the next source adapter;
-    # do not publish fabricated or stale rows when its live payload is unavailable.
+    # TBESF publishes the wheelchair league table through its own JSON service.
     try:
-        html=S.get("https://www.tbesf.org.tr/tr/",timeout=30).text
-        soup=BeautifulSoup(html,"html.parser")
-        script_urls=[x.get("src") for x in soup.find_all("script") if x.get("src")]
-        print("TBESF SCRIPTS", script_urls)
-        for src in script_urls:
-            full=src if src.startswith("http") else "https://www.tbesf.org.tr/"+src.lstrip("/")
-            try:
-                asset=S.get(full,timeout=15).text
-                if "WSProvider" in asset or "postRequest" in asset:
-                    print("TBESF PROVIDER ASSET",full,asset[:10000])
-            except Exception: pass
-        js=S.get("https://www.tbesf.org.tr/assets/js/takim.js?v=2.0.0",timeout=25).text
-        lines=js.splitlines()
-        for i,line in enumerate(lines):
-            if "async ligDetayGetir" in line or "async anasayfaLigDetayGetir" in line:
-                print("TBESF API FUNCTION:", "\\n".join(lines[max(0,i-3):min(len(lines),i+28)])[:7000])
-        ERRORS.append({"name":"Tekerlekli Sandalye Basketbol Süper Ligi","error":"TBESF canlı tablo API'si henüz eşleştirilmedi; veri uydurulmadı."})
+        api="https://www.tbesf.org.tr/tbesf-api/webservis.php"
+        response=S.post(api,data={"serviceName":"takim","methodName":"ligSezonAnasayfa","data[sporID]":"2"},timeout=35)
+        payload=response.json()
+        print("TBESF API STATUS",response.status_code,"keys",list(payload.keys()),"ligler type",type(payload.get("ligler")).__name__)
+        ligler=payload.get("ligler") or []
+        chosen=next((x for x in ligler if "süper" in norm(x.get("ligBaslik","")).lower()),None)
+        print("TBESF LIG SAMPLE",json.dumps(chosen or (ligler[0] if ligler else {}),ensure_ascii=False)[:5000])
+        if chosen:
+            raw=chosen.get("puanTablosu") or chosen.get("puanTablo") or chosen.get("takimlar") or []
+            rows=[]
+            for i,x in enumerate(raw,1):
+                rows.append(row(x.get("sira",i),x.get("baslik") or x.get("takimBaslik") or x.get("takimAdi") or x.get("takim"),x.get("oynananMac",""),x.get("galibiyet",""),x.get("beraberlik",""),x.get("maglubiyet",""),x.get("attigiGol",""),x.get("yedigiGol",""),x.get("averaj",""),x.get("puan","")))
+            if rows:
+                TABLES.append({"branch":6,"kind":"wheelchair","name":"Tekerlekli Sandalye Basketbol Süper Ligi","group":"Lig","groups":[{"name":norm(chosen.get("ligBaslik")),"rows":rows}],"source":"Türkiye Bedensel Engelliler Spor Federasyonu"})
+            else:
+                ERRORS.append({"name":"Tekerlekli Sandalye Basketbol Süper Ligi","error":"TBESF API yanıtı alındı ancak tablo alanı eşleştirilemedi."})
+        else:
+            ERRORS.append({"name":"Tekerlekli Sandalye Basketbol Süper Ligi","error":"TBESF API yanıtında Süper Lig bulunamadı."})
     except Exception as e:
-        ERRORS.append({"name":"Tekerlekli Sandalye Basketbol Süper Ligi","error":"TBESF kaynak erişimi: "+str(e)})
+        ERRORS.append({"name":"Tekerlekli Sandalye Basketbol Süper Ligi","error":"TBESF API: "+str(e)})
     output={"updatedAt":datetime.now(timezone.utc).isoformat(),"tables":TABLES,"errors":ERRORS}
     Path("standings.json").write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
     print("SAVED",len(TABLES),"tables;",len(ERRORS),"errors")
