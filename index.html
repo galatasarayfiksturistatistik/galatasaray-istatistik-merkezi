@@ -139,25 +139,25 @@ let details=document.createElement('details');let summary=document.createElement
 let mode="upcoming"; function today(){let p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>p.find(v=>v.type===k).value).join("-")} function render(){weekly();g.replaceChildren();let list=games.filter(x=>(mode==="all"||(mode==="archive"?x[0]<today():x[0]>=today()))&&(b.value==='all'||x[2]===Number(b.value))&&(!d.value||x[0]===d.value)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));document.getElementById('count').textContent=list.length+' maç';if(!list.length)g.textContent='Bu seçimde kayıtlı maç yok.';list.forEach(x=>{let a=document.createElement('article');let h=document.createElement('strong');h.textContent=x[3];a.append(h);if(x[0]<today()){let status=document.createElement('p');status.textContent=/\\d+-\\d+/.test(x[3])?'Maç sonucu':'Sonuç kaydı eksik';status.style.color='#f5bc00';a.append(status)}let p=document.createElement('p');p.textContent=new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+' · '+x[1];a.append(p);let s=document.createElement('small');s.textContent=branches[x[2]]+' · '+x[4];a.append(s);g.append(a)})}document.getElementById("upcoming").onclick=()=>{mode="upcoming";render()};document.getElementById("archive").onclick=()=>{mode="archive";render()};document.getElementById("allgames").onclick=()=>{mode="all";render()};document.getElementById('download').onclick=()=>{let rows=[['Tarih','Saat','Branş','Maç','Organizasyon']];games.filter(x=>(mode==='all'||(mode==='archive'?x[0]<today():x[0]>=today()))&&(b.value==='all'||x[2]===Number(b.value))&&(!d.value||x[0]===d.value)).sort((a,b)=>a[0].localeCompare(b[0])).forEach(x=>rows.push([x[0],x[1],branches[x[2]],x[3],x[4]]));let csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='galatasaray-fikstur.csv';a.click();URL.revokeObjectURL(url)};wd.addEventListener("input",weekly);wd.addEventListener("change",weekly);wd.addEventListener("blur",weekly);document.getElementById("showweek").onclick=()=>{weekly();document.getElementById("weekrange").scrollIntoView({behavior:"smooth",block:"center"})};function shiftWeek(n){let t=weekStart(wd.value||today());t.setUTCDate(t.getUTCDate()+n*7);wd.value=iso(t);weekly()}document.getElementById("prevweek").onclick=()=>shiftWeek(-1);document.getElementById("nextweek").onclick=()=>shiftWeek(1);document.getElementById("thisweek").onclick=()=>{wd.value=today();weekly()};wd.value=today();b.onchange=render;d.onchange=render;document.getElementById('reset').onclick=()=>{b.value='all';d.value='';mode='all';render()};render();
 (function(){
 const main=document.getElementById('home'), weekly=document.getElementById('weekly'), rounds=document.getElementById('rounds'), count=document.getElementById('count'), gamesEl=document.getElementById('games'), archiveTitle=document.getElementById('archiveSection');
-const fixture=document.createElement('section');fixture.id='fixturePanel';
-const archive=document.createElement('section');archive.id='archivePanel';archive.hidden=true;
+const fixture=document.createElement('section'), archivePanel=document.createElement('section');
+fixture.id='fixturePanel'; archivePanel.id='archivePanel';
 const first=document.getElementById('fixture');
 main.insertBefore(fixture,first);
 while(fixture.nextSibling && fixture.nextSibling!==weekly)fixture.appendChild(fixture.nextSibling);
-main.insertBefore(archive,weekly.nextSibling);
-archive.append(archiveTitle,count,gamesEl);
-const back=document.getElementById('backtop');back.onclick=function(e){e.preventDefault();show('fixture')};
+main.insertBefore(archivePanel,weekly.nextSibling);
+archivePanel.append(archiveTitle,count,gamesEl);
+const navButtons=Array.from(document.querySelectorAll('nav button[data-tab]'));
 function show(tab){
-fixture.hidden=tab!=='fixture';weekly.hidden=tab!=='weekly';rounds.hidden=tab!=='rounds';archive.hidden=tab!=='archive';
+if(!['fixture','weekly','archive','rounds'].includes(tab))tab='fixture';
+fixture.hidden=tab!=='fixture';weekly.hidden=tab!=='weekly';rounds.hidden=tab!=='rounds';archivePanel.hidden=tab!=='archive';
 if(tab==='fixture'){fixture.append(count,gamesEl);mode='upcoming';b.value='all';d.value='';render()}
-if(tab==='archive'){archive.append(count,gamesEl);mode='archive';b.value='all';d.value='';render()}
-if(tab==='weekly')weeklyRefresh();
-document.querySelectorAll('nav button').forEach(btn=>{if(btn.dataset.tab===tab)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
+if(tab==='archive'){archivePanel.append(count,gamesEl);mode='archive';b.value='all';d.value='';render()}
+if(tab==='weekly')weekly();
+navButtons.forEach(btn=>{if(btn.dataset.tab===tab)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
 window.scrollTo(0,0);
 }
-function weeklySummary(){ /* retain selected week */ document.getElementById('showweek').click() }
-function weeklyRefresh(){document.getElementById('showweek').click()}
-document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>show(btn.dataset.tab));
+navButtons.forEach(btn=>{btn.type='button';btn.addEventListener('click',()=>show(btn.dataset.tab))});
+document.getElementById('backtop').onclick=e=>{e.preventDefault();show('fixture')};
 show('fixture');
 })();
 </script></html>
