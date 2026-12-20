@@ -982,6 +982,192 @@
         }
       ],
       "source": "Türkiye Bedensel Engelliler Spor Federasyonu"
+    },
+    {
+      "branch": 5,
+      "kind": "volleyball",
+      "name": "CEV Şampiyonlar Ligi Kadınlar",
+      "group": "Avrupa",
+      "source": "CEV · 15.12.2026 (son doğrulanan tablo)",
+      "groups": [
+        {
+          "name": "E Grubu",
+          "rows": [
+            {
+              "rank": 1,
+              "team": "Galatasaray Daikin",
+              "played": 3,
+              "wins": 3,
+              "draws": "",
+              "losses": 0,
+              "for": 9,
+              "against": 2,
+              "difference": "4.500",
+              "points": 9
+            },
+            {
+              "rank": 2,
+              "team": "PGE Budowlani Łódź",
+              "played": 2,
+              "wins": 1,
+              "draws": "",
+              "losses": 1,
+              "for": 4,
+              "against": 3,
+              "difference": "1.333",
+              "points": 3
+            },
+            {
+              "rank": 3,
+              "team": "VfB Suhl Thüringen",
+              "played": 2,
+              "wins": 1,
+              "draws": "",
+              "losses": 1,
+              "for": 4,
+              "against": 5,
+              "difference": "0.800",
+              "points": 2
+            },
+            {
+              "rank": 4,
+              "team": "C.S.O. Voluntari 2005",
+              "played": 3,
+              "wins": 0,
+              "draws": "",
+              "losses": 3,
+              "for": 2,
+              "against": 9,
+              "difference": "0.222",
+              "points": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": 4,
+      "kind": "volleyball",
+      "name": "CEV Şampiyonlar Ligi",
+      "group": "Avrupa",
+      "source": "CEV · 09.12.2026 (son doğrulanan tablo)",
+      "groups": [
+        {
+          "name": "A Grubu",
+          "rows": [
+            {
+              "rank": 1,
+              "team": "Galatasaray Madeş Mobilya",
+              "played": 1,
+              "wins": 1,
+              "draws": "",
+              "losses": 0,
+              "for": 3,
+              "against": 0,
+              "difference": "MAX",
+              "points": 3
+            },
+            {
+              "rank": 2,
+              "team": "Berlin Recycling Volleys",
+              "played": 1,
+              "wins": 1,
+              "draws": "",
+              "losses": 0,
+              "for": 3,
+              "against": 1,
+              "difference": "3.000",
+              "points": 3
+            },
+            {
+              "rank": 3,
+              "team": "ACH Volley Ljubljana",
+              "played": 1,
+              "wins": 0,
+              "draws": "",
+              "losses": 1,
+              "for": 1,
+              "against": 3,
+              "difference": "0.333",
+              "points": 0
+            },
+            {
+              "rank": 4,
+              "team": "Panathinaikos",
+              "played": 1,
+              "wins": 0,
+              "draws": "",
+              "losses": 1,
+              "for": 0,
+              "against": 3,
+              "difference": "0.000",
+              "points": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": 2,
+      "kind": "basketball",
+      "name": "Basketbol Şampiyonlar Ligi",
+      "group": "Avrupa",
+      "source": "FIBA · 15.12.2026 (son doğrulanan tablo)",
+      "groups": [
+        {
+          "name": "B Grubu",
+          "rows": [
+            {
+              "rank": 1,
+              "team": "Cibona Zagreb",
+              "played": 5,
+              "wins": 3,
+              "draws": "",
+              "losses": 2,
+              "for": 413,
+              "against": 400,
+              "difference": "+13",
+              "points": 8
+            },
+            {
+              "rank": 2,
+              "team": "Galatasaray MCT Technic",
+              "played": 5,
+              "wins": 3,
+              "draws": "",
+              "losses": 2,
+              "for": 414,
+              "against": 421,
+              "difference": "-7",
+              "points": 8
+            },
+            {
+              "rank": 3,
+              "team": "SIG Strasbourg",
+              "played": 5,
+              "wins": 2,
+              "draws": "",
+              "losses": 3,
+              "for": 439,
+              "against": 411,
+              "difference": "+28",
+              "points": 7
+            },
+            {
+              "rank": 4,
+              "team": "Legia Warszawa",
+              "played": 5,
+              "wins": 2,
+              "draws": "",
+              "losses": 3,
+              "for": 372,
+              "against": 406,
+              "difference": "-34",
+              "points": 7
+            }
+          ]
+        }
+      ]
     }
   ],
   "errors": [
@@ -1007,14 +1193,6 @@
     },
     {
       "name": "EuroLeague Women",
-      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
-    },
-    {
-      "name": "CEV Şampiyonlar Ligi",
-      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
-    },
-    {
-      "name": "CEV Şampiyonlar Ligi Kadınlar",
       "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
     }
   ],
