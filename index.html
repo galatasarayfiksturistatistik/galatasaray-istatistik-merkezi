@@ -254,7 +254,7 @@ const fixture=document.getElementById('fixturePanel'), weekPanel=document.getEle
 function show(tab){
 document.getElementById('standingsPanel').hidden=tab!=='standings';fixture.hidden=tab!=='fixture';weekPanel.hidden=tab!=='weekly';rounds.hidden=tab!=='rounds';archivePanel.hidden=tab!=='archive';results.hidden=tab!=='fixture'&&tab!=='archive';
 if(tab==='fixture'||tab==='archive'){mode=tab==='archive'?'archive':'fixture';b.value='all';d.value='';render()}
-if(tab==='weekly')weekly();
+if(tab==='weekly'){wd.value=today();weekly();}
 if(tab==='rounds')renderRounds();
 document.querySelectorAll('nav button[data-tab]').forEach(btn=>{if(btn.dataset.tab===tab)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
 window.scrollTo(0,0);
