@@ -38,6 +38,7 @@ def main():
         try: old=json.loads(p.read_text(encoding="utf-8"))
         except Exception: pass
     updates={}
+    live={}
     checks=[]
     # Public scoreboard fallback for leagues where federation match data is not exposed
     # consistently. Volleyball is included for both teams; wheelchair results are
@@ -64,7 +65,7 @@ def main():
                         tournament_norm=norm(tournament)
                         if cfg.get("terms") and not any(norm(term) in tournament_norm for term in cfg["terms"]): continue
                         status=(event.get("status") or {}).get("type","").lower()
-                        if status!="finished": continue
+                        if status!="finished" and not (branch==6 and status=="inprogress"): continue
                         hs=(event.get("homeScore") or {}).get("current")
                         aw=(event.get("awayScore") or {}).get("current")
                         if hs is None or aw is None: continue
@@ -72,16 +73,17 @@ def main():
                         if not ts: continue
                         date=datetime.fromtimestamp(ts,ZoneInfo("Europe/Istanbul")).date().isoformat()
                         key=f"{branch}|{date}|{norm(home.get('name'))}|{norm(away.get('name'))}"
-                        updates[key]={"branch":branch,"date":date,"home":home.get("name"),"away":away.get("name"),
+                        target=live if status=="inprogress" else updates
+                        target[key]={"branch":branch,"date":date,"home":home.get("name"),"away":away.get("name"),
                           "homeScore":hs,"awayScore":aw,"competition":tournament,
-                          "source":"Sofascore","eventId":event.get("id"),"status":"finished"}
+                          "source":"Sofascore","eventId":event.get("id"),"status":status}
                         branch_events+=1
                 except Exception as exc: errors.append(str(exc)[:180])
         checks.append({"branch":branch,"name":cfg["name"],"teamsFound":len(found_ids),"finishedResults":branch_events,"errors":errors[:2]})
         time.sleep(.25)
     # Keep previously verified results when a temporary provider outage occurs.
     merged=dict(old.get("updates",{})); merged.update(updates)
-    output={"updatedAt":datetime.now(timezone.utc).isoformat(),"updates":merged,"checks":checks,
+    output={"updatedAt":datetime.now(timezone.utc).isoformat(),"updates":merged,"live":live,"checks":checks,
             "note":"Yalnızca sağlayıcı tarafından FINISHED olarak işaretlenen maçlar; skor yoksa kayıt eklenmez."}
     p.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
     print("Saved",len(merged),"completed result records")
