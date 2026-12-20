@@ -51,6 +51,11 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
         if found:
             break
     if not found:
+        print("HTML TABLE DEBUG", url, "table_count", len(soup.find_all("table")))
+        for tb in soup.find_all("table")[:5]:
+            trs=tb.find_all("tr")
+            print("TABLE SAMPLE", [[norm(x.get_text(" ",strip=True)) for x in tr.find_all(["th","td"])] for tr in trs[:3]])
+        print("GALATASARAY CONTEXT", norm(soup.get_text(" ",strip=True))[0:1800])
         raise RuntimeError("Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP {} / sayfa başlığı: {}".format(r.status_code, norm(soup.title.get_text() if soup.title else "")[:100]))
     rows = []
     for v in found:
@@ -121,6 +126,15 @@ def main():
     try:
         html=S.get("https://www.tbesf.org.tr/tr/",timeout=30).text
         soup=BeautifulSoup(html,"html.parser")
+        script_urls=[x.get("src") for x in soup.find_all("script") if x.get("src")]
+        print("TBESF SCRIPTS", script_urls)
+        for src in script_urls:
+            full=src if src.startswith("http") else "https://www.tbesf.org.tr/"+src.lstrip("/")
+            try:
+                asset=S.get(full,timeout=15).text
+                if "WSProvider" in asset or "postRequest" in asset:
+                    print("TBESF PROVIDER ASSET",full,asset[:10000])
+            except Exception: pass
         js=S.get("https://www.tbesf.org.tr/assets/js/takim.js?v=2.0.0",timeout=25).text
         lines=js.splitlines()
         for i,line in enumerate(lines):
