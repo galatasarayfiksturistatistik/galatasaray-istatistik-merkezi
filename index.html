@@ -239,39 +239,50 @@ const standings=[
 const sb=document.getElementById('standBranch'),sl=document.getElementById('standList');
 sb.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>sb.add(new Option(v,i)));
 let standVersion=0;
-async function drawStand(){
- const version=++standVersion;sl.replaceChildren();
- const add=(parent,tag,txt)=>{let e=document.createElement(tag);e.textContent=txt;parent.append(e);return e};
- for(let i=0;i<standings.length;i++){
- if(sb.value!=='all'&&Number(sb.value)!==i)continue;
- let r=standings[i],a=document.createElement('article');sl.append(a);add(a,'h3',branches[i]);
- for(let [label,url,slug] of [['Lig · '+r[0],r[1],i===0?'tur.1':null],['Avrupa · '+r[2],r[3],i===0?'uefa.champions':null]]){
- if(!url)continue;
- let box=document.createElement('div');a.append(box);add(box,'h4',label);
- let status=add(box,'p',slug?'Puan tablosu yükleniyor…':'Bu branş için otomatik veri bağlantısı henüz kurulmadı.');
- let link=add(box,'a','Resmî tabloyu aç');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.style.color='#ffd34e';
- if(!slug)continue;
- (async()=>{try{
- let res=await fetch('https://site.api.espn.com/apis/v2/sports/soccer/'+slug+'/standings',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error();
- let data=await res.json(),groups=[];
- function collect(node){if(node.standings&&Array.isArray(node.standings.entries)&&node.standings.entries.length)groups.push({name:node.name||label,entries:node.standings.entries});(node.children||[]).forEach(collect)}collect(data);
- if(!groups.length)throw Error();if(version!==standVersion)return;
- status.textContent='Son kontrol: '+new Date().toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · ESPN';
- for(let group of groups){if(groups.length>1)add(box,'h5',group.name);
- let table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;font-size:14px';box.insertBefore(table,link);
- let head=table.createTHead().insertRow();['Sıra','Takım','O','G','B','M','P'].forEach(v=>{let th=document.createElement('th');th.textContent=v;head.append(th)});
- let body=table.createTBody();
- for(let entry of group.entries){let stats=entry.stats||[];let val=(names)=>{let t=stats.find(v=>names.includes(v.name));return t?(t.displayValue??t.value??'—'):'—'};
- let name=entry.team?.displayName||entry.team?.name||'—';let tr=body.insertRow();if(/galatasaray/i.test(name))tr.style.background='#692034';
- [val(['rank','playoffSeed']),name,val(['gamesPlayed']),val(['wins']),val(['ties','draws']),val(['losses']),val(['points'])].forEach(v=>{let td=tr.insertCell();td.textContent=String(v);td.style.cssText='padding:7px 3px;border-bottom:1px solid #555;text-align:center'});
+const standingFeeds={
+  0:[['soccer','tur.1'],['soccer','uefa.champions']],
+  2:[['basketball','tur.1'],null]
+};
+const standCache=new Map();
+function standAdd(parent,tag,txt){const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
+function renderStanding(box,groups){
+ for(const group of groups){
+ if(groups.length>1)standAdd(box,'h5',group.name);
+ const wrap=document.createElement('div');wrap.style.overflowX='auto';box.append(wrap);
+ const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;font-size:14px';wrap.append(table);
+ const head=table.createTHead().insertRow();['Sıra','Takım','O','G','B','M','P'].forEach(v=>{const th=document.createElement('th');th.textContent=v;head.append(th)});
+ const body=table.createTBody();
+ for(const entry of group.entries){
+ const stats=entry.stats||[],val=names=>{const t=stats.find(v=>names.includes(v.name));return t?(t.displayValue??t.value??'—'):'—'};
+ const name=entry.team?.displayName||entry.team?.name||'—',tr=body.insertRow();if(/galatasaray/i.test(name))tr.style.background='#692034';
+ [val(['rank','playoffSeed']),name,val(['gamesPlayed']),val(['wins']),val(['ties','draws']),val(['losses']),val(['points'])].forEach(v=>{const td=tr.insertCell();td.textContent=String(v);td.style.cssText='padding:8px 4px;border-bottom:1px solid #555;text-align:center'});
  }
- }
- }catch(e){if(version===standVersion)status.textContent='Otomatik tablo şu anda yüklenemedi. Resmî tablo bağlantısını kullanabilirsin.'}})();
- }
- if(!r[2])add(a,'p','Avrupa: katılım kaydı yok');
  }
 }
-sb.onchange=drawStand;drawStand();setInterval(()=>{if(!document.getElementById('standingsPanel').hidden)drawStand()},300000);
+async function drawStand(){
+ const version=++standVersion;sl.replaceChildren();
+ for(let i=0;i<standings.length;i++){
+ if(sb.value!=='all'&&Number(sb.value)!==i)continue;
+ const r=standings[i],a=document.createElement('article');sl.append(a);standAdd(a,'h3',branches[i]);
+ for(const [j,label] of [r[0],r[2]].entries()){
+ if(!label)continue;
+ const box=document.createElement('div');a.append(box);standAdd(box,'h4',(j?'Avrupa · ':'Lig · ')+label);
+ const feed=standingFeeds[i]?.[j],status=standAdd(box,'p',feed?'Tablo yükleniyor…':'Bu organizasyon için canlı veri bağlantısı henüz yok.');
+ if(!feed)continue;
+ (async()=>{
+ const key=feed.join('/'),old=standCache.get(key);
+ try{
+ const res=await fetch('https://site.api.espn.com/apis/v2/sports/'+key+'/standings',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error();
+ const data=await res.json(),groups=[];
+ function collect(n){if(n.standings&&Array.isArray(n.standings.entries)&&n.standings.entries.length)groups.push({name:n.name||label,entries:n.standings.entries});(n.children||[]).forEach(collect)}
+ collect(data);if(!groups.length)throw Error();const now=new Date();standCache.set(key,{groups,now});
+ if(version!==standVersion)return;status.textContent='Son kontrol: '+now.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · ESPN';renderStanding(box,groups);
+ }catch(e){if(version!==standVersion)return;if(old){status.textContent='Son alınan tablo: '+old.now.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' (güncellenemedi)';renderStanding(box,old.groups)}else status.textContent='Canlı tablo şu anda alınamadı.'}
+ })();
+ }
+ }
+}
+sb.onchange=drawStand;drawStand();setInterval(()=>{if(!document.getElementById('standingsPanel').hidden)drawStand()},60000);
 
 document.getElementById('shareWeek').onclick=()=>{
  const selected=wd.value||today(),start=weekStart(selected),end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
