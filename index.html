@@ -135,6 +135,21 @@ const games=[
 ["2027-04-24","15.00",6,"Galatasaray Fuzul – İskenderun Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
 ["2027-05-01","15.00",6,"Galatasaray Fuzul – Pamukkale Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
 ["2027-05-08","13.00",6,"KKTC Vakıflar – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"]];
+
+// Resmî Avrupa kupası fikstürleri; saatler Türkiye saatidir.
+const europeanFixtures=[
+['2027-01-07','22.15',4,'ACH Volley Ljubljana – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi'],
+['2027-01-13','21.00',5,'VfB Suhl Thüringen – Galatasaray Daikin','CEV Şampiyonlar Ligi'],
+['2027-01-19','20.45',0,'Galatasaray – Feyenoord','UEFA Şampiyonlar Ligi'],
+['2027-01-21','20.00',4,'Galatasaray Madeş Mobilya – Berlin Recycling Volleys','CEV Şampiyonlar Ligi'],
+['2027-01-27','23.00',0,'Paris Saint-Germain – Galatasaray','UEFA Şampiyonlar Ligi'],
+['2027-01-27','20.00',4,'Galatasaray Madeş Mobilya – ACH Volley Ljubljana','CEV Şampiyonlar Ligi'],
+['2027-01-28','19.00',5,'Galatasaray Daikin – PGE Budowlani Łódź','CEV Şampiyonlar Ligi'],
+['2027-02-03','20.00',5,'C.S.O. Voluntari 2005 – Galatasaray Daikin','CEV Şampiyonlar Ligi'],
+['2027-02-10','21.00',4,'Panathinaikos – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi'],
+['2027-02-17','21.00',4,'Berlin Recycling Volleys – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi']
+];
+europeanFixtures.forEach(m=>{if(!games.some(x=>x[0]===m[0]&&x[2]===m[2]&&x[3]===m[3]))games.push(m);});
 const b=document.getElementById('branch'),d=document.getElementById('date'),g=document.getElementById('games');
 const archiveBranch=document.getElementById('archiveBranch');
 b.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>b.add(new Option(v,i)));
@@ -151,7 +166,7 @@ let selected=wd.value||today();if(!/^\d{4}-\d{2}-\d{2}$/.test(selected))return;
 let start=weekStart(selected),end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
 let fmt=d=>d.toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
 document.getElementById('weekrange').textContent=fmt(start)+' – '+fmt(end);
-let list=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&outcome(x)!=='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+let list=games.filter(x=>{const status=outcome(x);const statusOK=mode==="archive"?status!=="u":mode==="upcoming"?status==="u":true;const branchOK=b.value==="all"||Number(x[2])===Number(b.value);const dateOK=!d.value||x[0]===d.value;const year=document.getElementById("fixtureYear").value;const yearOK=year==="all"||String(x[0]).startsWith(year)||String(x[5]||"")===year;return statusOK&&branchOK&&dateOK&&yearOK}).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
 let el=document.getElementById('weekstats');el.replaceChildren();
 let a=counts(list);
 let stats=document.createElement('article');stats.style.cssText='border:2px solid #f5bc00;text-align:center';stats.innerHTML='<h3>Haftanın toplamı</h3><p><b>'+list.length+' maç</b></p><p>🟢 '+a.w+' galibiyet · 🔴 '+a.l+' mağlubiyet · 🟡 '+a.d+' beraberlik</p>';if(a.u)stats.append(' · '+a.u+' skor eksik');el.append(stats);
