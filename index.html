@@ -193,13 +193,25 @@ const plan=[
 const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const dateISO=v=>{const m=String(v||'').match(/^(\d{1,2}) (\S+) (\d{4})$/);if(!m)return 'belli değil';const month=monthNames.indexOf(m[2]);return month<0?'belli değil':m[3]+'-'+String(month+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
 const normTeam=v=>String(v).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
-// Erkek futbolun 2027 lig eşleşmeleri: tarih açıklanmadıysa belli değil.
-plan[0].rounds.forEach(([n,match,date,time])=>{
- const d=dateISO(date), opponent=match.split(' – ').find(t=>!t.toLowerCase().includes('galatasaray'));
- const key=normTeam(opponent||'');if(!key)return;
- const home=match.startsWith('Galatasaray');
- const exists=games.some(x=>x[2]===0&&x[4]==='Süper Lig'&&outcome(x)==='u'&&normTeam(x[3]).includes(key)&&x[3].startsWith('Galatasaray')===home);
- if(!exists)games.push([d,/belirli değil|belli değil/i.test(time)?'belli değil':time,0,match,'Süper Lig']);
+// Bilinen lig eşleşmelerini fikstürle eşleştir; bilinmeyen tarih/saat uydurma.
+plan.forEach((entry,i)=>{
+ const league=entry.league.split(' · ')[0];
+ const entries=[...(entry.firstHalfRemaining||[]),...entry.rounds];
+ entries.forEach(([n,match,date,time])=>{
+  if(i===5&&n===14&&match==='Galatasaray Daikin – Türk Hava Yolları')return;
+  const d=dateISO(date);if(d!=='belli değil'&&d<today())return;
+  const parts=match.split(' – ');if(parts.length!==2)return;
+  const home=parts[0].toLowerCase().includes('galatasaray');
+  const opponent=parts.find(t=>!t.toLowerCase().includes('galatasaray'));
+  const key=normTeam(opponent||'');if(!key)return;
+  const exists=games.some(x=>{
+   if(x[2]!==i)return false;
+   const name=normTeam(x[3]);const sameOpponent=name.includes(key);
+   const sameHome=x[3].toLocaleLowerCase('tr-TR').startsWith('galatasaray')===home;
+   return sameOpponent&&sameHome;
+  });
+  if(!exists)games.push([d,!time||/belirli değil|belli değil/i.test(time)?'belli değil':time,i,match,league]);
+ });
 });
 branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
