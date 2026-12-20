@@ -1,0 +1,39 @@
+name: Refresh completed match results
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    paths:
+      - "scripts/update_results.py"
+      - ".github/workflows/results-data.yml"
+      - "results.json"
+concurrency:
+  group: gim-results-refresh
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect completed Galatasaray results
+        run: python scripts/update_results.py
+      - name: Publish verified results
+        run: |
+          git add results.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git fetch origin main
+            git reset --soft origin/main
+            git add results.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Refresh completed Galatasaray match results"
+              git push origin HEAD:main
+            fi
+          fi
