@@ -50,9 +50,8 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
             if not re.match(r"^\d+$", vals[0]):
                 continue
             if kind == "volleyball" and len(vals) > 3:
-                first_team = re.sub(r"^Image:\s*", "", vals[1], flags=re.I).strip().casefold()
-                second_team = vals[2].strip().casefold()
-                if first_team and first_team == second_team:
+                # TVF tables often have a logo cell and then the actual club name.
+                if vals[1].lower().startswith("image:") and len(vals) > 2:
                     vals.pop(1)
             found.append(vals)
         if found:
@@ -68,8 +67,8 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
     for v in found:
         v = v + [""] * max(0, 10-len(v))
         if kind == "volleyball":
-            # S, Takım, O, G, M, P, A, V, SAV, ...
-            rows.append(row(v[0],v[1],v[2],v[3],"",v[4],v[6] if len(v)>6 else "",v[7] if len(v)>7 else "",v[8] if len(v)>8 else "",v[5]))
+            # S, Takım, O, G, M, P, A, V, SAV
+            rows.append(row(v[0],v[1],v[2],v[3],"",v[4],v[6],v[7],v[8],v[5]))
         else:
             # TFF: sıra, takım, O, G, B, M, A, Y, AV, P
             rows.append(row(v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7],v[8],v[9] if len(v)>9 else ""))
