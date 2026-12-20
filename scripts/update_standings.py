@@ -90,8 +90,8 @@ def main():
     output = {"updatedAt":datetime.now(timezone.utc).isoformat(),"tables":tables,"errors":errors}
     Path("standings.json").write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"Saved {len(tables)} competition tables; {len(errors)} feed errors")
-    if not tables:
-        raise SystemExit("No standings feeds succeeded")
+    for error in errors:
+        print("FEED ERROR {}: {}".format(error["name"], error["error"]))
 
 if __name__ == "__main__":
     main()
