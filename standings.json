@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:48:38.820469+00:00",
+  "updatedAt": "2026-12-20T18:56:06.223288+00:00",
   "tables": [
     {
       "branch": 0,
@@ -10,30 +10,6 @@
         {
           "name": "Trendyol Süper Lig",
           "rows": [
-            {
-              "rank": "1",
-              "team": "Devre",
-              "played": "1",
-              "wins": "2",
-              "draws": "3",
-              "losses": "4",
-              "for": "5",
-              "against": "6",
-              "difference": "7",
-              "points": "8"
-            },
-            {
-              "rank": "2",
-              "team": "Devre",
-              "played": "18",
-              "wins": "19",
-              "draws": "20",
-              "losses": "21",
-              "for": "22",
-              "against": "23",
-              "difference": "24",
-              "points": "25"
-            },
             {
               "rank": "1",
               "team": "GALATASARAY A.Ş.",
@@ -264,30 +240,6 @@
         {
           "name": "Suwen Kadın Futbol Süper Ligi",
           "rows": [
-            {
-              "rank": "1",
-              "team": "Devre",
-              "played": "1",
-              "wins": "2",
-              "draws": "3",
-              "losses": "4",
-              "for": "5",
-              "against": "6",
-              "difference": "7",
-              "points": "8"
-            },
-            {
-              "rank": "2",
-              "team": "Devre",
-              "played": "16",
-              "wins": "17",
-              "draws": "18",
-              "losses": "19",
-              "for": "20",
-              "against": "21",
-              "difference": "22",
-              "points": "23"
-            },
             {
               "rank": "1",
               "team": "FENERBAHÇE ARSAVEV KADIN FUTBOL TAKIMI",
