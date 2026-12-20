@@ -236,10 +236,10 @@ function renderStandings(){
  const groups=standData?.tables||[];
  const selected=sb.value==='all'?branches.map((_,i)=>i):[Number(sb.value)];
  selected.forEach(i=>{
+  const comps=groups.filter(t=>t.branch===i&&(t.groups||[]).some(group=>(group.rows||[]).length>0));
+  if(!comps.length)return;
   const section=document.createElement('article');sl.append(section);
   const heading=document.createElement('h3');heading.textContent=branches[i];section.append(heading);
-  const comps=groups.filter(t=>t.branch===i);
-  if(!comps.length){const p=document.createElement('p');p.textContent='Bu branşın puan cetveli otomatik veri kaynağından henüz alınamadı. Yeni veri kontrolünde tekrar denenecek.';section.append(p);return}
   comps.forEach(comp=>{
    const title=document.createElement('h4');title.textContent=(comp.group==='Avrupa'?'Avrupa · ':'Lig · ')+comp.name;section.append(title);
    (comp.groups||[]).forEach(group=>{
