@@ -174,11 +174,11 @@ const plan=[
 branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
 if(plan[i].firstHalfRemaining&&plan[i].firstHalfRemaining.length){
-const first=document.createElement('section'),fh=document.createElement('h3');fh.textContent=branch+' · 2026-27 ilk devre kalan maçlar';first.append(fh);
-plan[i].firstHalfRemaining.forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=n+'. hafta · İlk devre';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);first.append(card)});
+const first=document.createElement('section'),fh=document.createElement('h3');fh.textContent=branch+' · 2026-27 1. DEVRE (KALAN MAÇLAR)';first.append(fh);
+plan[i].firstHalfRemaining.forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent='1. Devre · '+n+'. hafta';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);first.append(card)});
 target.append(first);
 }
-const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · '+plan[i].league;section.append(h);
+const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · 2026-27 2. DEVRE';section.append(h);
 if(!plan[i].rounds.length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
 plan[i].rounds.forEach(([n,match,date,time])=>{if(i===5&&n===14&&match==='Galatasaray Daikin – Türk Hava Yolları')return;const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Maç':n+'. hafta');card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);section.append(card)});
 target.append(section);
