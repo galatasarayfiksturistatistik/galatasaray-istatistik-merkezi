@@ -346,4 +346,21 @@ async function loadCompletedResults(){
 }
 loadCompletedResults();
 setInterval(loadCompletedResults,5*60*1000);
+
+function removeUnavailableStandingsNotices(){
+ const root=document.getElementById('standList');
+ if(!root)return;
+ const phrases=['Bu branşın puan cetveli otomatik veri kaynağından henüz alınamadı. Yeni veri kontrolünde tekrar denenecek.','Bu branşın puan cetveli otomatik veri kaynağından henüz alınamadı'];
+ root.querySelectorAll('*').forEach(el=>{
+  if(el.children.length===0 && phrases.some(p=>(el.textContent||'').includes(p))){
+   const card=el.closest('article')||el.parentElement;
+   if(card && root.contains(card))card.remove();
+  }
+ });
+}
+const standingsRoot=document.getElementById('standList');
+if(standingsRoot){
+ new MutationObserver(removeUnavailableStandingsNotices).observe(standingsRoot,{childList:true,subtree:true,characterData:true});
+ removeUnavailableStandingsNotices();
+}
 </script></html>
