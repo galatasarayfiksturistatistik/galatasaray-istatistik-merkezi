@@ -108,15 +108,14 @@ def sofascore(feed):
 
 def main():
     # Football: official TFF league table.
-    add_table("https://www.tff.org/Default.aspx?pageId=198",0,"football","Trendyol Süper Lig","Lig","TFF",["takım","o","g","b","m","puan"])
-    add_table("https://www.tff.org/Default.aspx?macId=320705&pageId=1000",1,"football","Suwen Kadın Futbol Süper Ligi","Lig","TFF",["takım","o","g","b","m","puan"])
+    add_table("https://www.tff.org/Default.aspx?hafta=16&pageId=198",0,"football","Trendyol Süper Lig","Lig","TFF",["takım","o","g","b","m","puan"])
+    add_table("https://www.tff.org/Default.aspx?pageId=1000",1,"football","Suwen Kadın Futbol Süper Ligi","Lig","TFF",["takım","o","g","b","m","puan"])
     # Volleyball: official TVF league pages.
     add_table("https://tvf.org.tr/lig/efeler-ligi",4,"volleyball","SMS Grup Efeler Ligi","Lig","TVF",["takım adı","o","g","m","p"])
     add_table("https://tvf.org.tr/lig/sultanlar-ligi",5,"volleyball","Vodafone Sultanlar Ligi","Lig","TVF",["takım adı","o","g","m","p"])
     # Other domestic and European competitions remain on the public scoreboard feed until their federation pages are mapped.
     feeds=[
       (0,"football","UEFA Şampiyonlar Ligi",7,"Avrupa"),
-      (1,"football","Suwen Kadın Futbol Süper Ligi",23427,"Lig"),
       (2,"basketball","Türkiye Sigorta Basketbol Süper Ligi",519,"Lig"),
       (3,"basketball","Halkbank Kadınlar Basketbol Süper Ligi",1532,"Lig"),
       (3,"basketball","EuroLeague Women",1167,"Avrupa"),
