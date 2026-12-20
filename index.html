@@ -152,7 +152,7 @@ if(!['fixture','weekly','archive','rounds'].includes(tab))tab='fixture';
 fixture.hidden=tab!=='fixture';weekly.hidden=tab!=='weekly';rounds.hidden=tab!=='rounds';archivePanel.hidden=tab!=='archive';
 if(tab==='fixture'){fixture.append(count,gamesEl);mode='upcoming';b.value='all';d.value='';render()}
 if(tab==='archive'){archivePanel.append(count,gamesEl);mode='archive';b.value='all';d.value='';render()}
-if(tab==='weekly')weekly();
+if(tab==='weekly')document.getElementById('showweek').click();
 navButtons.forEach(btn=>{if(btn.dataset.tab===tab)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
 window.scrollTo(0,0);
 }
