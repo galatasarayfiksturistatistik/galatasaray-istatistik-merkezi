@@ -113,7 +113,7 @@ const games=[
 ['2026-12-12','13.00',5,'Galatasaray Daikin 3-0 Sinnada Hotels Afyon Belediye Yüntaş','Sultanlar Ligi'],
 ['2026-12-18','19.00',2,'Trabzonspor 80-78 Galatasaray MCT Technic','Basketbol Süper Ligi'],
 ['2026-12-15','22.00',2,'SIG Strasbourg 88-95 Galatasaray MCT Technic','Basketbol Şampiyonlar Ligi · Tamamlandı'],
-['2026-12-20','19.00',5,'Galatasaray Daikin – Türk Hava Yolları','Vodafone Sultanlar Ligi · TRT Spor Yıldız'],
+['2026-12-20','19.00',5,'Galatasaray Daikin 0-3 Türk Hava Yolları','Vodafone Sultanlar Ligi · TRT Spor Yıldız'],
 ['2026-12-22','16.30',4,'Galatasaray Madeş Mobilya – Altekma','Efeler Ligi'],
 ['2026-12-23','20.00',2,'Galatasaray MCT Technic – Cibona Zagreb','Basketbol Şampiyonlar Ligi'],
 ['Belirli değil','Belirli değil',1,'Galatasaray – Giresun Sanayispor','Suwen Kadın Futbol Süper Ligi · 15. hafta'],
@@ -174,7 +174,7 @@ branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
 const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · '+plan[i].league;section.append(h);
 if(!plan[i].rounds.length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
-plan[i].rounds.forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Maç':n+'. hafta');card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);section.append(card)});
+plan[i].rounds.forEach(([n,match,date,time])=>{if(i===5&&n===14&&match==='Galatasaray Daikin – Türk Hava Yolları')return;const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Maç':n+'. hafta');card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);section.append(card)});
 target.append(section);
 });
 }
