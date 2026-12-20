@@ -4,6 +4,7 @@ Only events explicitly marked FINISHED are published. Unknown fixtures are never
 """
 import json, re, time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 import requests
 
@@ -47,10 +48,9 @@ def main():
             try:
                 root=get_json(BASE+"/search/all?q="+requests.utils.quote(query))
                 for item in root.get("results",[]):
-                    entity=item.get("entity") or {}
-                    if entity.get("type")!="team": continue
-                    team=entity.get("entity") or {}
-                    if team.get("sport",{}).get("slug") not in (cfg["sport"],"basketball"): continue
+                    if item.get("type")!="team": continue
+                    team=item.get("entity") or {}
+                    if team.get("sport",{}).get("slug") != cfg["sport"]: continue
                     if is_gs(team.get("name"),branch): found_ids.add(team.get("id"))
             except Exception as exc: errors.append(str(exc)[:180])
         for team_id in found_ids:
@@ -60,6 +60,7 @@ def main():
                     for event in root.get("events",[]):
                         home=event.get("homeTeam") or {}; away=event.get("awayTeam") or {}
                         if not (is_gs(home.get("name"),branch) or is_gs(away.get("name"),branch)): continue
+                        tournament=(event.get("tournament") or {}).get("name","")
                         status=(event.get("status") or {}).get("type","").lower()
                         if status!="finished": continue
                         hs=(event.get("homeScore") or {}).get("current")
@@ -67,10 +68,10 @@ def main():
                         if hs is None or aw is None: continue
                         ts=event.get("startTimestamp")
                         if not ts: continue
-                        date=datetime.fromtimestamp(ts,timezone.utc).astimezone().date().isoformat()
+                        date=datetime.fromtimestamp(ts,ZoneInfo("Europe/Istanbul")).date().isoformat()
                         key=f"{branch}|{date}|{norm(home.get('name'))}|{norm(away.get('name'))}"
                         updates[key]={"branch":branch,"date":date,"home":home.get("name"),"away":away.get("name"),
-                          "homeScore":hs,"awayScore":aw,"competition":(event.get("tournament") or {}).get("name",""),
+                          "homeScore":hs,"awayScore":aw,"competition":tournament,
                           "source":"Sofascore","eventId":event.get("id"),"status":"finished"}
                         branch_events+=1
                 except Exception as exc: errors.append(str(exc)[:180])
