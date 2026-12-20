@@ -40,9 +40,12 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
             vals = [x for x in raw if x]
             if len(vals) < 5:
                 continue
+            if kind == "football" and re.match(r"^\d+\.\s*", vals[0]):
+                m = re.match(r"^(\d+)\.\s*(.+)$", vals[0])
+                if m:
+                    vals = [m.group(1), m.group(2)] + vals[1:]
             if not re.match(r"^\d+$", vals[0]):
                 continue
-            # Federation pages may include team logos as separate cells; preserve the team cell by locating a Galatasaray row.
             if any("GALATASARAY" in v.upper() for v in vals):
                 idx = next(i for i,v in enumerate(vals) if "GALATASARAY" in v.upper())
                 if idx + 1 < len(vals) and re.match(r"^\d+$", vals[idx+1]):
