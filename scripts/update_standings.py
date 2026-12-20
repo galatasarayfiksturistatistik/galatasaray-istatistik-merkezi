@@ -30,6 +30,7 @@ def sofasc_table(feed):
     if not season:
         season = next((s for s in seasons if "2026" in str(s.get("year",""))), None)
     if not season:
+        print("SOFASCORE SEASONS DEBUG", feed["id"], "root keys", list(root.keys()), "seasons sample", seasons[:3])
         raise RuntimeError("2026-27 season not listed")
     data = SESSION.get(f"{BASE}/unique-tournament/{feed['id']}/season/{season['id']}/standings/total", timeout=25).json()
     groups = []
@@ -75,6 +76,12 @@ def wheelchair_table():
         if rows:
             return {"branch":6,"kind":"wheelchair","name":"Tekerlekli Sandalye Basketbol Süper Ligi","group":"Lig","groups":[{"name":"2026-27 Süper Lig","rows":rows}],"source":"Türkiye Bedensel Engelliler Spor Federasyonu"}
     script_sources = [tag.get("src") for tag in soup.find_all("script") if tag.get("src")]
+    try:
+        js_url = "https://www.tbesf.org.tr/assets/js/takim.js?v=2.0.0"
+        js_text = SESSION.get(js_url, timeout=20).text
+        print("TBESF TEAM JS HINTS:", [line.strip()[:500] for line in js_text.splitlines() if any(k in line.lower() for k in ["api", "lig", "puan", "takim"])][:30])
+    except Exception as exc:
+        print("TBESF JS ERROR:", str(exc))
     print("TBESF SCRIPT SOURCES:", script_sources)
     inline = [tag.get_text(" ", strip=True) for tag in soup.find_all("script") if tag.get_text(strip=True)]
     print("TBESF INLINE API HINTS:", [x[:500] for x in inline if "api" in x.lower() or "lig" in x.lower()][:8])
