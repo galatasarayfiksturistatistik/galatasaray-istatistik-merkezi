@@ -120,6 +120,15 @@ def sofascore(feed):
     return {"branch":feed["branch"],"kind":feed["kind"],"name":feed["name"],"group":feed["group"],"groups":groups,"source":"Sofascore"}
 
 def main():
+    # Keep the last verified tables available if a source temporarily fails.
+    previous = {}
+    previous_path = Path("standings.json")
+    if previous_path.exists():
+        try:
+            previous = json.loads(previous_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print("WARNING: previous standings.json could not be read:", str(exc)[:180])
+
     # Football: official TFF league table.
     add_table("https://www.tff.org/Default.aspx?hafta=16&pageId=198",0,"football","Trendyol Süper Lig","Lig","TFF",["takım","o","g","b","m","puan"])
     add_table("https://www.tff.org/Default.aspx?pageId=1000",1,"football","Suwen Kadın Futbol Süper Ligi","Lig","TFF",["takım","o","g","b","m","puan"])
@@ -166,9 +175,20 @@ def main():
             ERRORS.append({"name":"Tekerlekli Sandalye Basketbol Süper Ligi","error":"TBESF API yanıtında Süper Lig bulunamadı."})
     except Exception as e:
         ERRORS.append({"name":"Tekerlekli Sandalye Basketbol Süper Ligi","error":"TBESF API: "+str(e)})
-    output={"updatedAt":datetime.now(timezone.utc).isoformat(),"tables":TABLES,"errors":ERRORS}
+    # Preserve every previously published competition table whose refresh failed.
+    # A temporary HTTP/API error must never erase a table from the live site.
+    successful = {(int(t.get("branch",-1)), norm(t.get("name")), norm(t.get("group"))) for t in TABLES}
+    preserved = 0
+    for old_table in previous.get("tables", []):
+        key = (int(old_table.get("branch",-1)), norm(old_table.get("name")), norm(old_table.get("group")))
+        if key not in successful:
+            TABLES.append(old_table)
+            preserved += 1
+
+    output={"updatedAt":datetime.now(timezone.utc).isoformat(),"tables":TABLES,"errors":ERRORS,
+            "preservedPreviousTables":preserved}
     Path("standings.json").write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("SAVED",len(TABLES),"tables;",len(ERRORS),"errors")
+    print("SAVED",len(TABLES),"tables;",preserved,"previous tables preserved;",len(ERRORS),"errors")
 
 if __name__=="__main__":
     main()
