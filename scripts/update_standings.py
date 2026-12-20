@@ -26,7 +26,7 @@ SESSION.headers.update({"User-Agent":"Mozilla/5.0 (compatible; GalatasarayIstati
 def sofasc_table(feed):
     root = SESSION.get(f"{BASE}/unique-tournament/{feed['id']}/seasons", timeout=25).json()
     seasons = root.get("seasons", [])
-    season = next((s for s in seasons if re.search(r"2026/2027|26/27", str(s.get("name",""))+" "+str(s.get("year","")))), None)
+    season = next((s for s in seasons if re.search(r"2026/2027|2026/27|26/27", str(s.get("name",""))+" "+str(s.get("year","")))), None)
     if not season:
         season = next((s for s in seasons if "2026" in str(s.get("year",""))), None)
     if not season:
@@ -74,6 +74,10 @@ def wheelchair_table():
             rows.append({"rank":raw[0],"team":raw[1],"played":raw[2],"wins":raw[3],"draws":"","losses":raw[4],"for":raw[5],"against":raw[6],"difference":raw[7],"points":raw[8] if len(raw)>8 else ""})
         if rows:
             return {"branch":6,"kind":"wheelchair","name":"Tekerlekli Sandalye Basketbol Süper Ligi","group":"Lig","groups":[{"name":"2026-27 Süper Lig","rows":rows}],"source":"Türkiye Bedensel Engelliler Spor Federasyonu"}
+    script_sources = [tag.get("src") for tag in soup.find_all("script") if tag.get("src")]
+    print("TBESF SCRIPT SOURCES:", script_sources)
+    inline = [tag.get_text(" ", strip=True) for tag in soup.find_all("script") if tag.get_text(strip=True)]
+    print("TBESF INLINE API HINTS:", [x[:500] for x in inline if "api" in x.lower() or "lig" in x.lower()][:8])
     raise RuntimeError("TBESF standings table not found")
 
 def main():
