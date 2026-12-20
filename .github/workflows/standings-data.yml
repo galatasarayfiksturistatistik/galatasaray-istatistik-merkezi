@@ -7,6 +7,9 @@ on:
     paths:
       - "scripts/update_standings.py"
       - ".github/workflows/standings-data.yml"
+concurrency:
+  group: gim-standings-refresh
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -27,7 +30,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Refresh live league standings"
-            git pull --rebase origin main
-            git push
+            git fetch origin main
+            git reset --soft origin/main
+            git add standings.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Refresh live league standings"
+              git push origin HEAD:main
+            fi
           fi
