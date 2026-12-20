@@ -228,13 +228,13 @@ document.getElementById('saveSocialImage').onclick=()=>{if(!socialImageUrl){aler
 document.getElementById('closeSocialPreview').onclick=()=>{document.getElementById('imagePreview').hidden=true};
 
 const sb=document.getElementById('standBranch'),sl=document.getElementById('standList');
-sb.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>sb.add(new Option(v,i)));
+function setStandingsBranchOptions(){const previous=sb.value;const available=[...new Set((standData?.tables||[]).filter(t=>(t.groups||[]).some(g=>(g.rows||[]).length>0)).map(t=>Number(t.branch)))].filter(i=>Number.isInteger(i)&&branches[i]);sb.replaceChildren(new Option('Tüm branşlar','all'));available.forEach(i=>sb.add(new Option(branches[i],String(i))));sb.value=available.includes(Number(previous))?previous:'all';}
 let standVersion=0,standData=null;
 function standCell(row,keys){for(const key of keys){if(row[key]!==undefined&&row[key]!==null&&row[key]!=='')return row[key]}return '—'}
 function renderStandings(){
  const version=++standVersion;sl.replaceChildren();
  const groups=standData?.tables||[];
- const selected=sb.value==='all'?branches.map((_,i)=>i):[Number(sb.value)];
+ const available=[...new Set(groups.filter(t=>(t.groups||[]).some(group=>(group.rows||[]).length>0)).map(t=>Number(t.branch)))].filter(i=>Number.isInteger(i)&&branches[i]);const selected=sb.value==='all'?available:[Number(sb.value)].filter(i=>available.includes(i));
  selected.forEach(i=>{
   const comps=groups.filter(t=>t.branch===i&&(t.groups||[]).some(group=>(group.rows||[]).length>0));
   if(!comps.length)return;
@@ -273,7 +273,7 @@ async function loadStandings(){
   const data=await response.json();
   if(version!==standVersion)return;
   if(!Array.isArray(data.tables))throw new Error('Geçersiz tablo verisi');
-  standData=data;renderStandings();
+  standData=data;setStandingsBranchOptions();renderStandings();
  }catch(error){
   if(version!==standVersion)return;
   if(!standData){sl.replaceChildren();const p=document.createElement('p');p.textContent='Puan tabloları için ilk otomatik veri güncellemesi bekleniyor. Sayfa hazır olduğunda tablolar burada doğrudan görünecek.';sl.append(p)}
