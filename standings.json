@@ -1,18 +1,557 @@
 {
-  "updatedAt": "2026-12-20T18:41:56.632050+00:00",
-  "tables": [],
+  "updatedAt": "2026-12-20T18:42:47.338374+00:00",
+  "tables": [
+    {
+      "branch": 4,
+      "kind": "volleyball",
+      "name": "SMS Grup Efeler Ligi",
+      "group": "Lig",
+      "groups": [
+        {
+          "name": "SMS Grup Efeler Ligi",
+          "rows": [
+            {
+              "rank": "1",
+              "team": "ZİRAAT BANKKART",
+              "played": "11",
+              "wins": "10",
+              "draws": "",
+              "losses": "1",
+              "for": "32",
+              "against": "9",
+              "difference": "3.556",
+              "points": "29"
+            },
+            {
+              "rank": "2",
+              "team": "HALKBANK",
+              "played": "11",
+              "wins": "10",
+              "draws": "",
+              "losses": "1",
+              "for": "30",
+              "against": "9",
+              "difference": "3.333",
+              "points": "28"
+            },
+            {
+              "rank": "3",
+              "team": "FENERBAHÇE MEDICANA",
+              "played": "11",
+              "wins": "9",
+              "draws": "",
+              "losses": "2",
+              "for": "29",
+              "against": "12",
+              "difference": "2.417",
+              "points": "26"
+            },
+            {
+              "rank": "4",
+              "team": "GALATASARAY MADEŞ MOBİLYA",
+              "played": "7",
+              "wins": "4",
+              "draws": "",
+              "losses": "23",
+              "for": "14",
+              "against": "1.857",
+              "difference": "945",
+              "points": "26"
+            },
+            {
+              "rank": "5",
+              "team": "GEBZE BELEDİYESİ SPOR",
+              "played": "11",
+              "wins": "7",
+              "draws": "",
+              "losses": "4",
+              "for": "23",
+              "against": "17",
+              "difference": "1.353",
+              "points": "20"
+            },
+            {
+              "rank": "6",
+              "team": "SPOR TOTO",
+              "played": "11",
+              "wins": "7",
+              "draws": "",
+              "losses": "4",
+              "for": "27",
+              "against": "23",
+              "difference": "1.174",
+              "points": "19"
+            },
+            {
+              "rank": "7",
+              "team": "İBB SPOR KULÜBÜ",
+              "played": "11",
+              "wins": "5",
+              "draws": "",
+              "losses": "6",
+              "for": "21",
+              "against": "22",
+              "difference": "0.955",
+              "points": "16"
+            },
+            {
+              "rank": "8",
+              "team": "ON HOTELS ALANYA BELEDİYESPOR",
+              "played": "11",
+              "wins": "4",
+              "draws": "",
+              "losses": "7",
+              "for": "21",
+              "against": "23",
+              "difference": "0.913",
+              "points": "15"
+            },
+            {
+              "rank": "9",
+              "team": "ALTEKMA",
+              "played": "11",
+              "wins": "4",
+              "draws": "",
+              "losses": "7",
+              "for": "17",
+              "against": "27",
+              "difference": "0.630",
+              "points": "11"
+            },
+            {
+              "rank": "10",
+              "team": "SULTANBEYLİ BELEDİYE SPOR",
+              "played": "11",
+              "wins": "4",
+              "draws": "",
+              "losses": "7",
+              "for": "16",
+              "against": "26",
+              "difference": "0.615",
+              "points": "9"
+            },
+            {
+              "rank": "11",
+              "team": "GAZİANTEP GENÇLİK SPOR",
+              "played": "11",
+              "wins": "3",
+              "draws": "",
+              "losses": "8",
+              "for": "16",
+              "against": "28",
+              "difference": "0.571",
+              "points": "10"
+            },
+            {
+              "rank": "12",
+              "team": "AKEDAŞ ONİKİŞUBAT BELEDİYE SPOR",
+              "played": "11",
+              "wins": "3",
+              "draws": "",
+              "losses": "8",
+              "for": "16",
+              "against": "30",
+              "difference": "0.533",
+              "points": "9"
+            },
+            {
+              "rank": "13",
+              "team": "İSTANBUL GENÇLİK",
+              "played": "11",
+              "wins": "3",
+              "draws": "",
+              "losses": "8",
+              "for": "14",
+              "against": "29",
+              "difference": "0.483",
+              "points": "8"
+            },
+            {
+              "rank": "14",
+              "team": "SUNGURLU BELEDİYESİ SPOR",
+              "played": "11",
+              "wins": "1",
+              "draws": "",
+              "losses": "10",
+              "for": "11",
+              "against": "30",
+              "difference": "0.367",
+              "points": "5"
+            }
+          ]
+        }
+      ],
+      "source": "TVF"
+    },
+    {
+      "branch": 5,
+      "kind": "volleyball",
+      "name": "Vodafone Sultanlar Ligi",
+      "group": "Lig",
+      "groups": [
+        {
+          "name": "Vodafone Sultanlar Ligi",
+          "rows": [
+            {
+              "rank": "1",
+              "team": "FENERBAHÇE MEDICANA",
+              "played": "12",
+              "wins": "12",
+              "draws": "",
+              "losses": "0",
+              "for": "36",
+              "against": "5",
+              "difference": "7.200",
+              "points": "35"
+            },
+            {
+              "rank": "2",
+              "team": "VAKIFBANK",
+              "played": "12",
+              "wins": "12",
+              "draws": "",
+              "losses": "0",
+              "for": "36",
+              "against": "8",
+              "difference": "4.500",
+              "points": "33"
+            },
+            {
+              "rank": "3",
+              "team": "TÜRK HAVA YOLLARI",
+              "played": "13",
+              "wins": "10",
+              "draws": "",
+              "losses": "3",
+              "for": "31",
+              "against": "15",
+              "difference": "2.067",
+              "points": "29"
+            },
+            {
+              "rank": "4",
+              "team": "ECZACIBAŞI PERON İSTANBUL",
+              "played": "12",
+              "wins": "9",
+              "draws": "",
+              "losses": "3",
+              "for": "31",
+              "against": "12",
+              "difference": "2.583",
+              "points": "27"
+            },
+            {
+              "rank": "5",
+              "team": "GALATASARAY DAIKIN",
+              "played": "8",
+              "wins": "6",
+              "draws": "",
+              "losses": "26",
+              "for": "23",
+              "against": "1.217",
+              "difference": "1150",
+              "points": "28"
+            },
+            {
+              "rank": "6",
+              "team": "ARAS KARGO",
+              "played": "12",
+              "wins": "7",
+              "draws": "",
+              "losses": "5",
+              "for": "25",
+              "against": "22",
+              "difference": "1.136",
+              "points": "19"
+            },
+            {
+              "rank": "7",
+              "team": "NİLÜFER BELEDİYESPOR EKER",
+              "played": "14",
+              "wins": "6",
+              "draws": "",
+              "losses": "8",
+              "for": "28",
+              "against": "29",
+              "difference": "0.966",
+              "points": "20"
+            },
+            {
+              "rank": "8",
+              "team": "GÖZTEPE YUPPO",
+              "played": "14",
+              "wins": "6",
+              "draws": "",
+              "losses": "8",
+              "for": "22",
+              "against": "31",
+              "difference": "0.710",
+              "points": "17"
+            },
+            {
+              "rank": "9",
+              "team": "BEŞİKTAŞ",
+              "played": "14",
+              "wins": "5",
+              "draws": "",
+              "losses": "9",
+              "for": "26",
+              "against": "32",
+              "difference": "0.813",
+              "points": "18"
+            },
+            {
+              "rank": "10",
+              "team": "KUZEYBORU",
+              "played": "14",
+              "wins": "5",
+              "draws": "",
+              "losses": "9",
+              "for": "22",
+              "against": "34",
+              "difference": "0.647",
+              "points": "14"
+            },
+            {
+              "rank": "11",
+              "team": "İLBANK",
+              "played": "14",
+              "wins": "4",
+              "draws": "",
+              "losses": "10",
+              "for": "18",
+              "against": "34",
+              "difference": "0.529",
+              "points": "12"
+            },
+            {
+              "rank": "12",
+              "team": "SİNNADA HOTELS AFYON BELEDİYE YÜNTAŞ",
+              "played": "13",
+              "wins": "4",
+              "draws": "",
+              "losses": "9",
+              "for": "17",
+              "against": "31",
+              "difference": "0.548",
+              "points": "10"
+            },
+            {
+              "rank": "13",
+              "team": "ZEREN SPOR",
+              "played": "14",
+              "wins": "3",
+              "draws": "",
+              "losses": "11",
+              "for": "17",
+              "against": "37",
+              "difference": "0.459",
+              "points": "11"
+            },
+            {
+              "rank": "14",
+              "team": "MANİSA BÜYÜKŞEHİR BELEDİYE SPOR",
+              "played": "12",
+              "wins": "1",
+              "draws": "",
+              "losses": "11",
+              "for": "10",
+              "against": "34",
+              "difference": "0.294",
+              "points": "5"
+            }
+          ]
+        }
+      ],
+      "source": "TVF"
+    },
+    {
+      "branch": 6,
+      "kind": "wheelchair",
+      "name": "Tekerlekli Sandalye Basketbol Süper Ligi",
+      "group": "Lig",
+      "groups": [
+        {
+          "name": "TSB Süper Lig",
+          "rows": [
+            {
+              "rank": 1,
+              "team": "Fenerbahçe İstanbul Jet ",
+              "played": 9,
+              "wins": 9,
+              "draws": 0,
+              "losses": 0,
+              "for": 834,
+              "against": 511,
+              "difference": 323,
+              "points": 18
+            },
+            {
+              "rank": 2,
+              "team": "Galatasaray Fuzul",
+              "played": 9,
+              "wins": 9,
+              "draws": 0,
+              "losses": 0,
+              "for": 768,
+              "against": 462,
+              "difference": 306,
+              "points": 18
+            },
+            {
+              "rank": 3,
+              "team": "Beşiktaş Viennalife",
+              "played": 9,
+              "wins": 7,
+              "draws": 0,
+              "losses": 2,
+              "for": 733,
+              "against": 564,
+              "difference": 169,
+              "points": 16
+            },
+            {
+              "rank": 4,
+              "team": "Pamukkale Belediye Spor Kulübü",
+              "played": 9,
+              "wins": 7,
+              "draws": 0,
+              "losses": 2,
+              "for": 661,
+              "against": 572,
+              "difference": 89,
+              "points": 16
+            },
+            {
+              "rank": 5,
+              "team": "Amedspor Kulübü",
+              "played": 9,
+              "wins": 6,
+              "draws": 0,
+              "losses": 3,
+              "for": 743,
+              "against": 665,
+              "difference": 78,
+              "points": 15
+            },
+            {
+              "rank": 6,
+              "team": "KKTC Vakıflar Tekerlekli Sandalye Basketbol Takımı",
+              "played": 9,
+              "wins": 5,
+              "draws": 0,
+              "losses": 4,
+              "for": 665,
+              "against": 612,
+              "difference": 53,
+              "points": 14
+            },
+            {
+              "rank": 7,
+              "team": "İskenderun Belediyesi Engelliler Spor Kulübü",
+              "played": 9,
+              "wins": 4,
+              "draws": 0,
+              "losses": 5,
+              "for": 617,
+              "against": 662,
+              "difference": -45,
+              "points": 13
+            },
+            {
+              "rank": 8,
+              "team": "Bağcılar Belediyesi Engelliler Spor Kulübü",
+              "played": 9,
+              "wins": 3,
+              "draws": 0,
+              "losses": 6,
+              "for": 582,
+              "against": 643,
+              "difference": -61,
+              "points": 12
+            },
+            {
+              "rank": 9,
+              "team": "Gazişehir Gaziantep ",
+              "played": 9,
+              "wins": 3,
+              "draws": 0,
+              "losses": 6,
+              "for": 562,
+              "against": 631,
+              "difference": -69,
+              "points": 12
+            },
+            {
+              "rank": 10,
+              "team": "Şanlıurfa Büyükşehir Belediye Engelliler Spor Kulübü",
+              "played": 9,
+              "wins": 3,
+              "draws": 0,
+              "losses": 6,
+              "for": 615,
+              "against": 687,
+              "difference": -72,
+              "points": 12
+            },
+            {
+              "rank": 11,
+              "team": "İzmir Büyükşehir Belediyesi Spor Kulübü",
+              "played": 9,
+              "wins": 3,
+              "draws": 0,
+              "losses": 6,
+              "for": 553,
+              "against": 649,
+              "difference": -96,
+              "points": 12
+            },
+            {
+              "rank": 12,
+              "team": "Ordu Büyükşehir Belediyesi Spor Kulübü",
+              "played": 9,
+              "wins": 3,
+              "draws": 0,
+              "losses": 6,
+              "for": 570,
+              "against": 735,
+              "difference": -165,
+              "points": 12
+            },
+            {
+              "rank": 13,
+              "team": "Karabük Demir Kartal Spor Kulübü",
+              "played": 9,
+              "wins": 1,
+              "draws": 0,
+              "losses": 8,
+              "for": 418,
+              "against": 714,
+              "difference": -296,
+              "points": 10
+            },
+            {
+              "rank": 14,
+              "team": "TSK Rehabilitasyon Merkezi Engelliler Spor Kulübü",
+              "played": 9,
+              "wins": 0,
+              "draws": 0,
+              "losses": 9,
+              "for": 399,
+              "against": 613,
+              "difference": -214,
+              "points": 9
+            }
+          ]
+        }
+      ],
+      "source": "Türkiye Bedensel Engelliler Spor Federasyonu"
+    }
+  ],
   "errors": [
     {
       "name": "Trendyol Süper Lig",
       "error": "Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP 200 / sayfa başlığı: Trendyol Süper Lig Fikstürü ve Puan Cetveli TFF"
-    },
-    {
-      "name": "SMS Grup Efeler Ligi",
-      "error": "Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP 200 / sayfa başlığı: SMS Grup Efeler Ligi - Türkiye Voleybol Federasyonu | TVF"
-    },
-    {
-      "name": "Vodafone Sultanlar Ligi",
-      "error": "Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP 200 / sayfa başlığı: Vodafone Sultanlar Ligi - Türkiye Voleybol Federasyonu | TVF"
     },
     {
       "name": "UEFA Şampiyonlar Ligi",
@@ -41,10 +580,6 @@
     {
       "name": "CEV Şampiyonlar Ligi Kadınlar",
       "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
-    },
-    {
-      "name": "Tekerlekli Sandalye Basketbol Süper Ligi",
-      "error": "TBESF canlı tablo API'si henüz eşleştirilmedi; veri uydurulmadı."
     }
   ]
 }
