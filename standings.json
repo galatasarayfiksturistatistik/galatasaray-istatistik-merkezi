@@ -1,6 +1,490 @@
 {
-  "updatedAt": "2026-12-20T18:44:04.282442+00:00",
+  "updatedAt": "2026-12-20T18:46:26.134202+00:00",
   "tables": [
+    {
+      "branch": 0,
+      "kind": "football",
+      "name": "Trendyol Süper Lig",
+      "group": "Lig",
+      "groups": [
+        {
+          "name": "Trendyol Süper Lig",
+          "rows": [
+            {
+              "rank": "1",
+              "team": "Devre",
+              "played": "1",
+              "wins": "2",
+              "draws": "3",
+              "losses": "4",
+              "for": "5",
+              "against": "6",
+              "difference": "7",
+              "points": "8"
+            },
+            {
+              "rank": "2",
+              "team": "Devre",
+              "played": "18",
+              "wins": "19",
+              "draws": "20",
+              "losses": "21",
+              "for": "22",
+              "against": "23",
+              "difference": "24",
+              "points": "25"
+            },
+            {
+              "rank": "1",
+              "team": "GALATASARAY A.Ş.",
+              "played": "16",
+              "wins": "12",
+              "draws": "3",
+              "losses": "1",
+              "for": "38",
+              "against": "20",
+              "difference": "18",
+              "points": "39"
+            },
+            {
+              "rank": "2",
+              "team": "BEŞİKTAŞ A.Ş.",
+              "played": "16",
+              "wins": "11",
+              "draws": "2",
+              "losses": "3",
+              "for": "40",
+              "against": "18",
+              "difference": "22",
+              "points": "35"
+            },
+            {
+              "rank": "3",
+              "team": "TRABZONSPOR A.Ş.",
+              "played": "15",
+              "wins": "11",
+              "draws": "1",
+              "losses": "3",
+              "for": "32",
+              "against": "11",
+              "difference": "21",
+              "points": "34"
+            },
+            {
+              "rank": "4",
+              "team": "AMED SPORTİF FAALİYETLER",
+              "played": "16",
+              "wins": "10",
+              "draws": "3",
+              "losses": "3",
+              "for": "38",
+              "against": "19",
+              "difference": "19",
+              "points": "33"
+            },
+            {
+              "rank": "5",
+              "team": "FENERBAHÇE A.Ş.",
+              "played": "16",
+              "wins": "8",
+              "draws": "4",
+              "losses": "4",
+              "for": "39",
+              "against": "15",
+              "difference": "24",
+              "points": "28"
+            },
+            {
+              "rank": "6",
+              "team": "KASIMPAŞA A.Ş.",
+              "played": "16",
+              "wins": "7",
+              "draws": "7",
+              "losses": "2",
+              "for": "23",
+              "against": "16",
+              "difference": "7",
+              "points": "28"
+            },
+            {
+              "rank": "7",
+              "team": "KOCAELİSPOR",
+              "played": "15",
+              "wins": "8",
+              "draws": "3",
+              "losses": "4",
+              "for": "20",
+              "against": "14",
+              "difference": "6",
+              "points": "27"
+            },
+            {
+              "rank": "8",
+              "team": "İSTANBUL BAŞAKŞEHİR FK",
+              "played": "16",
+              "wins": "7",
+              "draws": "4",
+              "losses": "5",
+              "for": "31",
+              "against": "25",
+              "difference": "6",
+              "points": "25"
+            },
+            {
+              "rank": "9",
+              "team": "ÇAYKUR RİZESPOR A.Ş.",
+              "played": "16",
+              "wins": "7",
+              "draws": "2",
+              "losses": "7",
+              "for": "22",
+              "against": "24",
+              "difference": "-2",
+              "points": "23"
+            },
+            {
+              "rank": "10",
+              "team": "GÖZTEPE A.Ş.",
+              "played": "16",
+              "wins": "6",
+              "draws": "4",
+              "losses": "6",
+              "for": "27",
+              "against": "25",
+              "difference": "2",
+              "points": "22"
+            },
+            {
+              "rank": "11",
+              "team": "GENÇLERBİRLİĞİ",
+              "played": "16",
+              "wins": "5",
+              "draws": "3",
+              "losses": "8",
+              "for": "17",
+              "against": "27",
+              "difference": "-10",
+              "points": "18"
+            },
+            {
+              "rank": "12",
+              "team": "TÜMOSAN KONYASPOR",
+              "played": "16",
+              "wins": "5",
+              "draws": "2",
+              "losses": "9",
+              "for": "14",
+              "against": "22",
+              "difference": "-8",
+              "points": "17"
+            },
+            {
+              "rank": "13",
+              "team": "ARCA ÇORUM FK",
+              "played": "16",
+              "wins": "5",
+              "draws": "1",
+              "losses": "10",
+              "for": "24",
+              "against": "35",
+              "difference": "-11",
+              "points": "16"
+            },
+            {
+              "rank": "14",
+              "team": "ERZURUMSPOR FK",
+              "played": "16",
+              "wins": "4",
+              "draws": "4",
+              "losses": "8",
+              "for": "13",
+              "against": "25",
+              "difference": "-12",
+              "points": "16"
+            },
+            {
+              "rank": "15",
+              "team": "CORENDON ALANYASPOR",
+              "played": "16",
+              "wins": "3",
+              "draws": "5",
+              "losses": "8",
+              "for": "14",
+              "against": "26",
+              "difference": "-12",
+              "points": "14"
+            },
+            {
+              "rank": "16",
+              "team": "SAMSUNSPOR A.Ş.",
+              "played": "16",
+              "wins": "4",
+              "draws": "2",
+              "losses": "10",
+              "for": "20",
+              "against": "37",
+              "difference": "-17",
+              "points": "14"
+            },
+            {
+              "rank": "17",
+              "team": "GAZİANTEP FUTBOL KULÜBÜ A.Ş.",
+              "played": "16",
+              "wins": "2",
+              "draws": "3",
+              "losses": "11",
+              "for": "12",
+              "against": "28",
+              "difference": "-16",
+              "points": "9"
+            },
+            {
+              "rank": "18",
+              "team": "EYÜPSPOR",
+              "played": "16",
+              "wins": "1",
+              "draws": "1",
+              "losses": "14",
+              "for": "4",
+              "against": "41",
+              "difference": "-37",
+              "points": "4"
+            }
+          ]
+        }
+      ],
+      "source": "TFF"
+    },
+    {
+      "branch": 1,
+      "kind": "football",
+      "name": "Suwen Kadın Futbol Süper Ligi",
+      "group": "Lig",
+      "groups": [
+        {
+          "name": "Suwen Kadın Futbol Süper Ligi",
+          "rows": [
+            {
+              "rank": "1",
+              "team": "Devre",
+              "played": "1",
+              "wins": "2",
+              "draws": "3",
+              "losses": "4",
+              "for": "5",
+              "against": "6",
+              "difference": "7",
+              "points": "8"
+            },
+            {
+              "rank": "2",
+              "team": "Devre",
+              "played": "16",
+              "wins": "17",
+              "draws": "18",
+              "losses": "19",
+              "for": "20",
+              "against": "21",
+              "difference": "22",
+              "points": "23"
+            },
+            {
+              "rank": "1",
+              "team": "FENERBAHÇE ARSAVEV KADIN FUTBOL TAKIMI",
+              "played": "13",
+              "wins": "11",
+              "draws": "2",
+              "losses": "0",
+              "for": "57",
+              "against": "2",
+              "difference": "55",
+              "points": "35"
+            },
+            {
+              "rank": "2",
+              "team": "GALATASARAY A.Ş.",
+              "played": "14",
+              "wins": "10",
+              "draws": "3",
+              "losses": "1",
+              "for": "58",
+              "against": "8",
+              "difference": "50",
+              "points": "33"
+            },
+            {
+              "rank": "3",
+              "team": "TRABZONSPOR A.Ş.",
+              "played": "14",
+              "wins": "9",
+              "draws": "5",
+              "losses": "0",
+              "for": "40",
+              "against": "8",
+              "difference": "32",
+              "points": "32"
+            },
+            {
+              "rank": "4",
+              "team": "BEŞİKTAŞ A.Ş.",
+              "played": "14",
+              "wins": "9",
+              "draws": "3",
+              "losses": "2",
+              "for": "33",
+              "against": "10",
+              "difference": "23",
+              "points": "30"
+            },
+            {
+              "rank": "5",
+              "team": "ANKARA BÜYÜKŞEHİR BELEDİYESİ FOMGET SPOR KULÜBÜ",
+              "played": "14",
+              "wins": "9",
+              "draws": "2",
+              "losses": "3",
+              "for": "60",
+              "against": "14",
+              "difference": "46",
+              "points": "29"
+            },
+            {
+              "rank": "6",
+              "team": "HAKKARİGÜCÜ SPOR",
+              "played": "13",
+              "wins": "8",
+              "draws": "4",
+              "losses": "1",
+              "for": "25",
+              "against": "10",
+              "difference": "15",
+              "points": "28"
+            },
+            {
+              "rank": "7",
+              "team": "YÜKSEKOVA SPOR KULÜBÜ",
+              "played": "13",
+              "wins": "6",
+              "draws": "5",
+              "losses": "2",
+              "for": "28",
+              "against": "9",
+              "difference": "19",
+              "points": "23"
+            },
+            {
+              "rank": "8",
+              "team": "KARADEMİR GRUP KAYSERİ KADIN FUTBOL KULÜBÜ",
+              "played": "14",
+              "wins": "5",
+              "draws": "3",
+              "losses": "6",
+              "for": "26",
+              "against": "31",
+              "difference": "-5",
+              "points": "18"
+            },
+            {
+              "rank": "9",
+              "team": "AMED SPORTİF FAALİYETLER",
+              "played": "14",
+              "wins": "5",
+              "draws": "2",
+              "losses": "7",
+              "for": "24",
+              "against": "21",
+              "difference": "3",
+              "points": "17"
+            },
+            {
+              "rank": "10",
+              "team": "SULTANBEYLİ GÜCÜ SPOR KULÜBÜ",
+              "played": "13",
+              "wins": "5",
+              "draws": "1",
+              "losses": "7",
+              "for": "23",
+              "against": "32",
+              "difference": "-9",
+              "points": "16"
+            },
+            {
+              "rank": "11",
+              "team": "HAYMANA SPOR KULÜBÜ",
+              "played": "14",
+              "wins": "3",
+              "draws": "4",
+              "losses": "7",
+              "for": "30",
+              "against": "32",
+              "difference": "-2",
+              "points": "13"
+            },
+            {
+              "rank": "12",
+              "team": "SAFİ MCL BENTONİT ÜNYE KADIN SPOR KULÜBÜ",
+              "played": "14",
+              "wins": "3",
+              "draws": "4",
+              "losses": "7",
+              "for": "23",
+              "against": "30",
+              "difference": "-7",
+              "points": "13"
+            },
+            {
+              "rank": "13",
+              "team": "1207 ANTALYASPOR KADIN FUTBOL KULÜBÜ",
+              "played": "14",
+              "wins": "2",
+              "draws": "4",
+              "losses": "8",
+              "for": "15",
+              "against": "41",
+              "difference": "-26",
+              "points": "10"
+            },
+            {
+              "rank": "14",
+              "team": "BAKIRKÖY KADIN FUTBOL SPOR KULÜBÜ",
+              "played": "14",
+              "wins": "2",
+              "draws": "1",
+              "losses": "11",
+              "for": "15",
+              "against": "38",
+              "difference": "-23",
+              "points": "4"
+            },
+            {
+              "rank": "15",
+              "team": "ŞİLE BİLGİDOĞA SPORTİF YATIRIM HİZMETLERİ A.Ş",
+              "played": "14",
+              "wins": "1",
+              "draws": "1",
+              "losses": "12",
+              "for": "7",
+              "against": "92",
+              "difference": "-85",
+              "points": "1"
+            },
+            {
+              "rank": "16",
+              "team": "GİRESUN SANAYİSPOR",
+              "played": "14",
+              "wins": "0",
+              "draws": "0",
+              "losses": "14",
+              "for": "2",
+              "against": "88",
+              "difference": "-86",
+              "points": "0"
+            }
+          ]
+        }
+      ],
+      "source": "TFF"
+    },
     {
       "branch": 4,
       "kind": "volleyball",
@@ -49,14 +533,14 @@
             {
               "rank": "4",
               "team": "GALATASARAY MADEŞ MOBİLYA",
-              "played": "7",
-              "wins": "4",
+              "played": "11",
+              "wins": "7",
               "draws": "",
-              "losses": "23",
-              "for": "14",
-              "against": "1.857",
-              "difference": "945",
-              "points": "26"
+              "losses": "4",
+              "for": "26",
+              "against": "14",
+              "difference": "1.857",
+              "points": "23"
             },
             {
               "rank": "5",
@@ -243,14 +727,14 @@
             {
               "rank": "5",
               "team": "GALATASARAY DAIKIN",
-              "played": "8",
-              "wins": "6",
+              "played": "14",
+              "wins": "8",
               "draws": "",
-              "losses": "26",
-              "for": "23",
-              "against": "1.217",
-              "difference": "1150",
-              "points": "28"
+              "losses": "6",
+              "for": "28",
+              "against": "23",
+              "difference": "1.217",
+              "points": "26"
             },
             {
               "rank": "6",
@@ -549,14 +1033,6 @@
     }
   ],
   "errors": [
-    {
-      "name": "Trendyol Süper Lig",
-      "error": "list index out of range"
-    },
-    {
-      "name": "Suwen Kadın Futbol Süper Ligi",
-      "error": "list index out of range"
-    },
     {
       "name": "UEFA Şampiyonlar Ligi",
       "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
