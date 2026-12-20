@@ -1,0 +1,50 @@
+{
+  "updatedAt": "2026-12-20T18:35:10.112584+00:00",
+  "tables": [],
+  "errors": [
+    {
+      "name": "Trendyol Süper Lig",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "UEFA Şampiyonlar Ligi",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "Suwen Kadın Futbol Süper Ligi",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "Türkiye Sigorta Basketbol Süper Ligi",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "Halkbank Kadınlar Basketbol Süper Ligi",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "EuroLeague Women",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "SMS Grup Efeler Ligi",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "CEV Şampiyonlar Ligi",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "Vodafone Sultanlar Ligi",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "CEV Şampiyonlar Ligi Kadınlar",
+      "error": "2026-27 season not listed"
+    },
+    {
+      "name": "Tekerlekli Sandalye Basketbol Süper Ligi",
+      "error": "TBESF standings table not found"
+    }
+  ]
+}
