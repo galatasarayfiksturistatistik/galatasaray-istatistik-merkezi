@@ -51,8 +51,9 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
                     vals = [m.group(1), m.group(2)] + vals[1:]
             if not re.match(r"^\d+$", vals[0]):
                 continue
-            # TFF puan tablosunda "Devre" başlıklı ara dönem satırları takım değildir.
-            if len(vals) > 1 and re.search("devre", norm(vals[1]), re.IGNORECASE):
+            # TFF'nin "Devre" ara başlıklarını, takım adı hangi hücreye
+            # kaymış olursa olsun puan cetveline alma.
+            if any(re.search(r"devre", cell, re.IGNORECASE) for cell in vals):
                 continue
             if kind == "volleyball" and len(vals) > 3:
                 # TVF tables often have a logo cell and then the actual club name.
