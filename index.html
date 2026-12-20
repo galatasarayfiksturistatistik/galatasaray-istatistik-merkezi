@@ -250,7 +250,7 @@ function renderStandings(){
     const headers=isVolley?['Sıra','Takım','O','G','M','Set A','Set V','Set Avr.','P']:['Sıra','Takım','O','G','B','M','Atılan','Yenilen','Averaj','P'];
     const head=table.createTHead().insertRow();headers.forEach((label,j)=>{const th=document.createElement('th');th.textContent=label;th.style.cssText='padding:9px 6px;text-align:center;background:#3a2025;color:#ffd34e;border-bottom:2px solid #a90020;white-space:nowrap';head.append(th)});
     const body=table.createTBody();
-    (group.rows||[]).filter(row=>!/(^|\\b)devre(\\b|$)/i.test(String(row.team||'').normalize('NFKC'))).forEach(row=>{
+    (group.rows||[]).filter(row=>!/devre/i.test(String(row.team||'').normalize('NFKC'))).forEach(row=>{
      const tr=body.insertRow(),name=String(row.team||'—');
      if(/galatasaray/i.test(name)){tr.style.background='#692034';tr.style.fontWeight='700';tr.style.outline='1px solid #f5bc00'}
      const values=isVolley
