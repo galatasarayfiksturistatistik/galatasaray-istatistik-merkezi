@@ -1,0 +1,32 @@
+name: Refresh league standings
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    paths:
+      - "scripts/update_standings.py"
+      - ".github/workflows/standings-data.yml"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Fetch current standings
+        run: python scripts/update_standings.py
+      - name: Publish updated JSON
+        run: |
+          if ! git diff --quiet -- standings.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add standings.json
+            git commit -m "Refresh live league standings"
+            git push
+          fi
