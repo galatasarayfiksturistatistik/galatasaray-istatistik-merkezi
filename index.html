@@ -246,13 +246,16 @@ function renderStandings(){
     if((comp.groups||[]).length>1){const sub=document.createElement('h5');sub.textContent=group.name||'';section.append(sub)}
     const wrap=document.createElement('div');wrap.style.cssText='overflow-x:auto;margin:8px 0 18px';section.append(wrap);
     const table=document.createElement('table');table.style.cssText='width:100%;min-width:680px;border-collapse:collapse;font-size:13px;background:#1d1d1d';wrap.append(table);
-    const headers=['Sıra','Takım','O','G','B','M','Atılan','Yenilen','Averaj','P'];
+    const isVolley=comp.kind==='volleyball';
+    const headers=isVolley?['Sıra','Takım','O','G','M','Set A','Set V','Set Avr.','P']:['Sıra','Takım','O','G','B','M','Atılan','Yenilen','Averaj','P'];
     const head=table.createTHead().insertRow();headers.forEach((label,j)=>{const th=document.createElement('th');th.textContent=label;th.style.cssText='padding:9px 6px;text-align:center;background:#3a2025;color:#ffd34e;border-bottom:2px solid #a90020;white-space:nowrap';head.append(th)});
     const body=table.createTBody();
     (group.rows||[]).forEach(row=>{
      const tr=body.insertRow(),name=String(row.team||'—');
      if(/galatasaray/i.test(name)){tr.style.background='#692034';tr.style.fontWeight='700';tr.style.outline='1px solid #f5bc00'}
-     const values=[standCell(row,['rank','position']),name,standCell(row,['played','matches']),standCell(row,['wins']),standCell(row,['draws']),standCell(row,['losses']),standCell(row,['for','scoresFor']),standCell(row,['against','scoresAgainst']),standCell(row,['difference','scoreDiffFormatted']),standCell(row,['points'])];
+     const values=isVolley
+      ?[standCell(row,['rank','position']),name,standCell(row,['played','matches']),standCell(row,['wins']),standCell(row,['losses']),standCell(row,['for','scoresFor']),standCell(row,['against','scoresAgainst']),standCell(row,['difference','scoreDiffFormatted']),standCell(row,['points'])]
+      :[standCell(row,['rank','position']),name,standCell(row,['played','matches']),standCell(row,['wins']),standCell(row,['draws']),standCell(row,['losses']),standCell(row,['for','scoresFor']),standCell(row,['against','scoresAgainst']),standCell(row,['difference','scoreDiffFormatted']),standCell(row,['points'])];
      values.forEach((value,j)=>{const td=tr.insertCell();td.textContent=String(value);td.style.cssText='padding:8px 6px;border-bottom:1px solid #444;text-align:'+(j===1?'left':'center')+';white-space:nowrap';if(j===1)td.style.minWidth='155px'});
     });
    });
