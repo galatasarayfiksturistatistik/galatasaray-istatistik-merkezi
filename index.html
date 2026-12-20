@@ -306,7 +306,7 @@ function renderStandings(){
  const groups=standData?.tables||[];
  const available=[...new Set(groups.filter(t=>(t.groups||[]).some(group=>(group.rows||[]).length>0)).map(t=>Number(t.branch)))].filter(i=>Number.isInteger(i)&&branches[i]);const selected=sb.value==='all'?available:[Number(sb.value)].filter(i=>available.includes(i));
  selected.forEach(i=>{
-  const comps=groups.filter(t=>t.branch===i&&(sg.value==='all'||t.group===sg.value)&&(t.groups||[]).some(group=>(group.rows||[]).length>0));
+  const comps=groups.filter(t=>Number(t.branch)===i&&(sg.value==='all'||t.group===sg.value)&&(t.groups||[]).some(group=>(group.rows||[]).length>0));
   if(!comps.length)return;
   const section=document.createElement('article');sl.append(section);
   const heading=document.createElement('h3');heading.textContent=branches[i];section.append(heading);
@@ -398,7 +398,7 @@ document.getElementById('fixturePanel').prepend(liveWheel);
 function showWheelLive(data){
  liveWheel.replaceChildren();
  const age=Date.now()-Date.parse(data.updatedAt||'');
- const live=Object.values(data.live||{}).filter(x=>x.branch===6&&x.status==='inprogress');
+ const live=Object.values(data.live||{}).filter(x=>Number(x.branch)===6&&x.status==='inprogress');
  liveWheel.hidden=!live.length||!Number.isFinite(age)||age>20*60*1000;
  if(liveWheel.hidden)return;
  const h=document.createElement('h3');h.textContent='🔴 Canlı · Tekerlekli Sandalye Basketbol';liveWheel.append(h);
