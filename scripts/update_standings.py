@@ -70,8 +70,12 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
         print("GALATASARAY CONTEXT", norm(soup.get_text(" ",strip=True))[0:1800])
         raise RuntimeError("Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP {} / sayfa başlığı: {}".format(r.status_code, norm(soup.title.get_text() if soup.title else "")[:100]))
     rows = []
-    for v in found:
+    for index, v in enumerate(found, 1):
         v = v + [""] * max(0, 10-len(v))
+        # Futbol cetvellerinde "Devre" ara satırları takım değildir;
+        # ayıklandıktan sonra gerçek takımlar 1'den başlayarak sıralanır.
+        if kind == "football":
+            v[0] = str(index)
         if kind == "volleyball":
             # S, Takım, O, G, M, P, A, V, SAV
             rows.append(row(v[0],v[1],v[2],v[3],"",v[4],v[6],v[7],v[8],v[5]))
