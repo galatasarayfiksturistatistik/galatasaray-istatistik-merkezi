@@ -313,4 +313,37 @@ document.getElementById('shareWeek').onclick=()=>{
  const close=document.createElement('button');close.textContent='Önizlemeyi kapat';close.onclick=()=>preview.hidden=true;actions.append(close);
  const msg=document.createElement('p');msg.setAttribute('aria-live','polite');msg.textContent='PNG olarak indirmek için kırmızı indirme düğmesine dokun. iPhone’da görsele basılı tutup Fotoğraflar’a kaydet seçeneğini de kullanabilirsin.';preview.append(msg);preview.scrollIntoView({behavior:'smooth',block:'start'});
 };
+
+async function loadCompletedResults(){
+ try{
+  const response=await fetch('./results.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  const records=Object.values(data.updates||{});
+  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+  let changed=false;
+  records.forEach(result=>{
+   if(result.status!=='finished'||!Number.isFinite(Number(result.homeScore))||!Number.isFinite(Number(result.awayScore)))return;
+   const candidates=games.filter(x=>x[2]===Number(result.branch)&&x[0]===result.date);
+   const home=clean(result.home),away=clean(result.away);
+   const match=candidates.find(x=>{
+    const text=clean(x[3]);
+    return text.includes(home)&&text.includes(away);
+   });
+   if(!match)return;
+   const score=result.home+' '+result.homeScore+'-'+result.awayScore+' '+result.away;
+   if(match[3]!==score){match[3]=score;changed=true}
+  });
+  if(changed)render();
+  const status=document.createElement('small');
+  status.textContent=' · Sonuç verisi kontrolü: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('tr-TR'):'bekleniyor');
+  status.style.cssText='display:block;color:#aaa;margin:8px 0';
+  const panel=document.getElementById('fixturePanel');
+  const old=document.getElementById('resultRefreshStatus');
+  if(old)old.remove();
+  status.id='resultRefreshStatus';panel.append(status);
+ }catch(error){console.warn('Sonuç verileri yüklenemedi:',error)}
+}
+loadCompletedResults();
+setInterval(loadCompletedResults,5*60*1000);
 </script></html>
