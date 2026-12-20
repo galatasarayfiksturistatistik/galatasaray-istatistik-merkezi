@@ -155,7 +155,7 @@ branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
 const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · '+plan[i].league;section.append(h);
 if(!plan[i].rounds.length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
-plan[i].rounds.forEach(([n,match])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=n===null?'Gelecek maç':n+'. hafta';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);section.append(card)});
+plan[i].rounds.forEach(([n,match])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Gelecek maç':n+'. hafta')+' · '+plan[i].league;card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);section.append(card)});
 target.append(section);
 });
 }
