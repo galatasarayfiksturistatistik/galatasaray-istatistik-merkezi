@@ -1,50 +1,50 @@
 {
-  "updatedAt": "2026-12-20T18:36:20.927463+00:00",
+  "updatedAt": "2026-12-20T18:41:11.294207+00:00",
   "tables": [],
   "errors": [
     {
       "name": "Trendyol Süper Lig",
-      "error": "2026-27 season not listed"
-    },
-    {
-      "name": "UEFA Şampiyonlar Ligi",
-      "error": "2026-27 season not listed"
-    },
-    {
-      "name": "Suwen Kadın Futbol Süper Ligi",
-      "error": "2026-27 season not listed"
-    },
-    {
-      "name": "Türkiye Sigorta Basketbol Süper Ligi",
-      "error": "2026-27 season not listed"
-    },
-    {
-      "name": "Halkbank Kadınlar Basketbol Süper Ligi",
-      "error": "2026-27 season not listed"
-    },
-    {
-      "name": "EuroLeague Women",
-      "error": "2026-27 season not listed"
+      "error": "Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP 200 / sayfa başlığı: Trendyol Süper Lig Fikstürü ve Puan Cetveli TFF"
     },
     {
       "name": "SMS Grup Efeler Ligi",
-      "error": "2026-27 season not listed"
-    },
-    {
-      "name": "CEV Şampiyonlar Ligi",
-      "error": "2026-27 season not listed"
+      "error": "Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP 200 / sayfa başlığı: SMS Grup Efeler Ligi - Türkiye Voleybol Federasyonu | TVF"
     },
     {
       "name": "Vodafone Sultanlar Ligi",
-      "error": "2026-27 season not listed"
+      "error": "Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP 200 / sayfa başlığı: Vodafone Sultanlar Ligi - Türkiye Voleybol Federasyonu | TVF"
+    },
+    {
+      "name": "UEFA Şampiyonlar Ligi",
+      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+    },
+    {
+      "name": "Suwen Kadın Futbol Süper Ligi",
+      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+    },
+    {
+      "name": "Türkiye Sigorta Basketbol Süper Ligi",
+      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+    },
+    {
+      "name": "Halkbank Kadınlar Basketbol Süper Ligi",
+      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+    },
+    {
+      "name": "EuroLeague Women",
+      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+    },
+    {
+      "name": "CEV Şampiyonlar Ligi",
+      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
     },
     {
       "name": "CEV Şampiyonlar Ligi Kadınlar",
-      "error": "2026-27 season not listed"
+      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
     },
     {
       "name": "Tekerlekli Sandalye Basketbol Süper Ligi",
-      "error": "TBESF standings table not found"
+      "error": "TBESF canlı tablo API'si henüz eşleştirilmedi; veri uydurulmadı."
     }
   ]
 }
