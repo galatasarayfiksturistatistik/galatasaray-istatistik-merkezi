@@ -49,6 +49,11 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
                     vals = [m.group(1), m.group(2)] + vals[1:]
             if not re.match(r"^\d+$", vals[0]):
                 continue
+            if kind == "volleyball" and len(vals) > 3:
+                first_team = re.sub(r"^Image:\s*", "", vals[1], flags=re.I).strip().casefold()
+                second_team = vals[2].strip().casefold()
+                if first_team and first_team == second_team:
+                    vals.pop(1)
             found.append(vals)
         if found:
             break
