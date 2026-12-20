@@ -33,10 +33,13 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
         matrix = [x for x in matrix if x]
         if len(matrix) < 2:
             continue
-        joined = " ".join(matrix[0]).lower()
-        if not any(k in joined for k in header_aliases):
+        if kind == "volleyball":
+            header = next((i for i, rr in enumerate(matrix) if {"S","TAKIM ADI","O","G","M","P","A","V","SAV"}.issubset({x.upper() for x in rr})), None)
+        else:
+            header = next((i for i, rr in enumerate(matrix) if {"O","G","B","M","A","Y","AV","P"}.issubset({x.upper() for x in rr})), None)
+        if header is None:
             continue
-        for raw in matrix[1:]:
+        for raw in matrix[header+1:]:
             vals = [x for x in raw if x]
             if len(vals) < 5:
                 continue
@@ -62,6 +65,7 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
         raise RuntimeError("Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP {} / sayfa başlığı: {}".format(r.status_code, norm(soup.title.get_text() if soup.title else "")[:100]))
     rows = []
     for v in found:
+        v = v + [""] * max(0, 10-len(v))
         if kind == "volleyball":
             # S, Takım, O, G, M, P, A, V, SAV, ...
             rows.append(row(v[0],v[1],v[2],v[3],"",v[4],v[6] if len(v)>6 else "",v[7] if len(v)>7 else "",v[8] if len(v)>8 else "",v[5]))
