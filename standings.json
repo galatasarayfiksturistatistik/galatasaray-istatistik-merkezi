@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T20:48:05.538756+00:00",
+  "updatedAt": "2026-12-20T20:55:40.035839+00:00",
   "tables": [
     {
       "branch": 0,
@@ -1017,5 +1017,6 @@
       "name": "CEV Şampiyonlar Ligi Kadınlar",
       "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
     }
-  ]
+  ],
+  "preservedPreviousTables": 0
 }
