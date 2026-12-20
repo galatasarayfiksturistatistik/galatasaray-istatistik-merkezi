@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:42:47.338374+00:00",
+  "updatedAt": "2026-12-20T18:44:04.282442+00:00",
   "tables": [
     {
       "branch": 4,
@@ -551,7 +551,11 @@
   "errors": [
     {
       "name": "Trendyol Süper Lig",
-      "error": "Federasyon sayfasında puan tablosu ayrıştırılamadı; HTTP 200 / sayfa başlığı: Trendyol Süper Lig Fikstürü ve Puan Cetveli TFF"
+      "error": "list index out of range"
+    },
+    {
+      "name": "Suwen Kadın Futbol Süper Ligi",
+      "error": "list index out of range"
     },
     {
       "name": "UEFA Şampiyonlar Ligi",
