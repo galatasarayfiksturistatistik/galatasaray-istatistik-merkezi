@@ -144,18 +144,18 @@ const plan=[
 {league:'Trendyol Süper Lig · 2026-27 ikinci devre',rounds:[
 [18,'Çorum FK – Galatasaray'],[19,'Galatasaray – Erzurumspor'],[20,'Göztepe – Galatasaray'],[21,'Galatasaray – Başakşehir'],[22,'Kocaelispor – Galatasaray'],[23,'Galatasaray – Trabzonspor']
 ]},
-{league:'Suwen Kadın Futbol Süper Ligi',rounds:[]},
-{league:'Türkiye Sigorta Basketbol Süper Ligi',rounds:[[12,'Trabzonspor 80-78 Galatasaray MCT Technic']]},
-{league:'Halkbank Kadınlar Basketbol Süper Ligi',rounds:[[11,'Galatasaray Çağdaş Faktoring 103-56 OGM Ormanspor']]},
+{league:'Suwen Kadın Futbol Süper Ligi',rounds:[[15,'Galatasaray – Giresun Sanayispor · 23 Aralık 2026 · 13.00']]},
+{league:'Türkiye Sigorta Basketbol Süper Ligi',rounds:[[13,'Galatasaray MCT Technic – Türk Telekom · 26 Aralık 2026 · 15.30'],[14,'Fenerbahçe – Galatasaray MCT Technic · 2 Ocak 2027']]},
+{league:'Halkbank Kadınlar Basketbol Süper Ligi',rounds:[[null,'Galatasaray Çağdaş Faktoring – İstanbul Gençlik · 30 Aralık 2026 · 18.30']]},
 {league:'SMS Grup Efeler Ligi',rounds:[[12,'Galatasaray Madeş Mobilya – Altekma · 22 Aralık 2026 · 16.30'],[13,'Galatasaray Madeş Mobilya – Spor Toto · 26 Aralık 2026 · 19.00']]},
-{league:'Vodafone Sultanlar Ligi',rounds:[[14,'Galatasaray Daikin – Türk Hava Yolları · 20 Aralık 2026 · 19.00'],[15,'Nilüfer Belediyespor Eker – Galatasaray Daikin · 3 Ocak 2027 · 16.00']]},
-{league:'Tekerlekli Sandalye Basketbol Süper Ligi',rounds:[[9,'Beşiktaş Viennalife 58-68 Galatasaray Fuzul'],[10,'Galatasaray Fuzul – Fenerbahçe İstanbul Jet · 26 Aralık 2026 · 15.00']]}
-];
+{league:'Vodafone Sultanlar Ligi',rounds:[[14,'Galatasaray Daikin – Türk Hava Yolları · 20 Aralık 2026 · 19.00'],[15,'Nilüfer Belediyespor Eker – Galatasaray Daikin · 3 Ocak 2027']]},
+{league:'Tekerlekli Sandalye Basketbol Süper Ligi',rounds:[[null,'Galatasaray Fuzul – Fenerbahçe İstanbul Jet · 26 Aralık 2026 · 15.00']]}
+]
 branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
 const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · '+plan[i].league;section.append(h);
 if(!plan[i].rounds.length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
-plan[i].rounds.forEach(([n,match])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=n+'. hafta';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);section.append(card)});
+plan[i].rounds.forEach(([n,match])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=n===null?'Gelecek maç':n+'. hafta';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);section.append(card)});
 target.append(section);
 });
 }
