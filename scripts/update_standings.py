@@ -35,6 +35,8 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
             continue
         if kind == "volleyball":
             header = next((i for i, rr in enumerate(matrix) if {"S","TAKIM ADI","O","G","M","P","A","V","SAV"}.issubset({x.upper() for x in rr})), None)
+        elif kind == "basketball":
+            header = next((i for i, rr in enumerate(matrix) if {"O","G","M","A","Y","AV","P"}.issubset({x.upper() for x in rr})), None)
         else:
             header = next((i for i, rr in enumerate(matrix) if {"O","G","B","M","A","Y","AV","P"}.issubset({x.upper() for x in rr})), None)
         if header is None:
@@ -69,6 +71,9 @@ def table_from_html(url, branch, kind, name, group, source, header_aliases, team
         if kind == "volleyball":
             # S, Takım, O, G, M, P, A, V, SAV
             rows.append(row(v[0],v[1],v[2],v[3],"",v[4],v[6],v[7],v[8],v[5]))
+        elif kind == "basketball":
+            # S, Takım, O, G, M, A, Y, AV, P
+            rows.append(row(v[0],v[1],v[2],v[3],"",v[4],v[5],v[6],v[7],v[8]))
         else:
             # TFF: sıra, takım, O, G, B, M, A, Y, AV, P
             rows.append(row(v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7],v[8],v[9] if len(v)>9 else ""))
@@ -110,6 +115,9 @@ def main():
     # Football: official TFF league table.
     add_table("https://www.tff.org/Default.aspx?hafta=16&pageId=198",0,"football","Trendyol Süper Lig","Lig","TFF",["takım","o","g","b","m","puan"])
     add_table("https://www.tff.org/Default.aspx?pageId=1000",1,"football","Suwen Kadın Futbol Süper Ligi","Lig","TFF",["takım","o","g","b","m","puan"])
+    # Basketball: official TBF league pages.
+    add_table("https://www.tbf.org.tr/ligler/bsl-2026-2027",2,"basketball","Türkiye Sigorta Basketbol Süper Ligi","Lig","TBF",["o","g","m","a","y","av","p"])
+    add_table("https://www.tbf.org.tr/ligler/15311",3,"basketball","Halkbank Kadınlar Basketbol Süper Ligi","Lig","TBF",["o","g","m","a","y","av","p"])
     # Volleyball: official TVF league pages.
     add_table("https://tvf.org.tr/lig/efeler-ligi",4,"volleyball","SMS Grup Efeler Ligi","Lig","TVF",["takım adı","o","g","m","p"])
     add_table("https://tvf.org.tr/lig/sultanlar-ligi",5,"volleyball","Vodafone Sultanlar Ligi","Lig","TVF",["takım adı","o","g","m","p"])
