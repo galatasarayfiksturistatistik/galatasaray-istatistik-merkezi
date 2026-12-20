@@ -239,19 +239,30 @@ const sb=document.getElementById('standBranch'),sl=document.getElementById('stan
 sb.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>sb.add(new Option(v,i)));
 function drawStand(){sl.replaceChildren();standings.forEach((r,i)=>{if(sb.value!=='all'&&Number(sb.value)!==i)return;let a=document.createElement('article');let h=document.createElement('h3');h.textContent=branches[i];a.append(h);for(let [label,url] of [['Lig · '+r[0],r[1]],['Avrupa · '+r[2],r[3]]]){if(!url)continue;let p=document.createElement('p'),l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener noreferrer';l.style.color='#ffd34e';l.textContent=label+' — resmî sayfa';p.append(l);a.append(p)}if(!r[2]){let p=document.createElement('p');p.textContent='Avrupa: katılım kaydı yok';a.append(p)}sl.append(a)})}sb.onchange=drawStand;drawStand();
 
-document.getElementById('shareWeek').onclick=async()=>{
-const selected=wd.value||today(),start=weekStart(selected),end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
-const list=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&outcome(x)!=='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
-const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=1080; c.width=W;c.height=Math.max(1350,380+list.length*130+100);
-ctx.fillStyle='#171717';ctx.fillRect(0,0,W,c.height);ctx.fillStyle='#a90020';ctx.fillRect(0,0,W,22);ctx.fillStyle='#f5bc00';ctx.fillRect(0,22,W,8);
-ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 36px Arial';ctx.fillText('★ ★ ★ ★ ★',W/2,90);ctx.fillStyle='white';ctx.font='bold 48px Arial';ctx.fillText('GALATASARAY',W/2,155);ctx.font='bold 38px Arial';ctx.fillText('HAFTALIK ÖZET',W/2,210);
-ctx.fillStyle='#ffd34e';ctx.font='26px Arial';ctx.fillText(start.toLocaleDateString('tr-TR',{timeZone:'UTC'})+' – '+end.toLocaleDateString('tr-TR',{timeZone:'UTC'}),W/2,260);
-const n=counts(list);ctx.fillText(list.length+' maç · '+n.w+' galibiyet · '+n.d+' beraberlik · '+n.l+' mağlubiyet',W/2,310);
-ctx.textAlign='left';
-list.forEach((x,i)=>{let y=360+i*130;ctx.fillStyle='#292929';ctx.fillRect(40,y,1000,116);ctx.fillStyle='#f5bc00';ctx.fillRect(40,y,7,116);ctx.font='22px Arial';ctx.fillText(branches[x[2]]+' · '+x[0],65,y+30);ctx.fillStyle='white';ctx.font='bold 27px Arial';let line='',lines=[];for(const word of x[3].split(' ')){let t=line?line+' '+word:word;if(ctx.measureText(t).width>940&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);lines.slice(0,2).forEach((l,j)=>ctx.fillText(l,65,y+65+j*32))});
-const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)return;
-const file=new File([blob],'galatasaray-haftalik-ozet-'+iso(start)+'.png',{type:'image/png'});
-if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Galatasaray haftalık özet'});return}catch(e){if(e.name==='AbortError')return}}
-const preview=document.getElementById('weekSharePreview');preview.replaceChildren();preview.hidden=false;const img=document.createElement('img');img.src=c.toDataURL('image/png');img.style.cssText='width:100%;max-width:540px';img.alt='Haftalık özet';preview.append(img);const a=document.createElement('a');a.href=img.src;a.download=file.name;a.textContent='Görseli indir';a.style.color='#ffd34e';preview.append(a);const close=document.createElement('button');close.textContent='Kapat';close.onclick=()=>preview.hidden=true;preview.append(close);
+document.getElementById('shareWeek').onclick=()=>{
+ const selected=wd.value||today(),start=weekStart(selected),end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
+ const list=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&outcome(x)!=='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+ const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=1080;
+ const wrap=(str,max)=>{let lines=[],line='';for(const word of String(str).split(' ')){let t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);return lines};
+ ctx.font='bold 30px Arial';const rows=list.map(x=>({x,lines:wrap(x[3],930)}));
+ c.width=W;c.height=Math.max(1350,420+rows.reduce((a,r)=>a+85+r.lines.length*38,0)+110);
+ const grad=ctx.createLinearGradient(0,0,W,c.height);grad.addColorStop(0,'#3d0710');grad.addColorStop(1,'#171717');ctx.fillStyle=grad;ctx.fillRect(0,0,W,c.height);
+ ctx.fillStyle='#a90020';ctx.fillRect(0,0,W,20);ctx.fillStyle='#f5bc00';ctx.fillRect(0,20,W,8);
+ ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 42px Arial';ctx.fillText('★ ★ ★ ★ ★',W/2,95);
+ ctx.fillStyle='#fff';ctx.font='bold 52px Arial';ctx.fillText('GALATASARAY',W/2,165);ctx.font='bold 42px Arial';ctx.fillText('HAFTALIK ÖZET',W/2,220);
+ ctx.fillStyle='#ffd34e';ctx.font='27px Arial';ctx.fillText(start.toLocaleDateString('tr-TR',{timeZone:'UTC'})+' – '+end.toLocaleDateString('tr-TR',{timeZone:'UTC'}),W/2,272);
+ const n=counts(list);ctx.font='bold 25px Arial';ctx.fillText(list.length+' maç · '+n.w+' G · '+n.d+' B · '+n.l+' M',W/2,325);
+ let y=385;ctx.textAlign='left';
+ if(!rows.length){ctx.fillStyle='#fff';ctx.font='28px Arial';ctx.fillText('Bu hafta kayıtlı sonuç yok.',60,y)}
+ rows.forEach(({x,lines})=>{const h=75+lines.length*38;ctx.fillStyle='#292323';ctx.fillRect(40,y,1000,h);ctx.fillStyle='#f5bc00';ctx.fillRect(40,y,8,h);ctx.font='22px Arial';ctx.fillText(branches[x[2]]+' · '+x[0],65,y+30);ctx.fillStyle='#fff';ctx.font='bold 30px Arial';lines.forEach((l,j)=>ctx.fillText(l,65,y+68+j*38));y+=h+14});
+ ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 23px Arial';ctx.fillText('GALATASARAY İSTATİSTİK MERKEZİ',W/2,c.height-40);
+ const preview=document.getElementById('weekSharePreview');preview.replaceChildren();preview.hidden=false;
+ const img=document.createElement('img');img.src=c.toDataURL('image/png');img.alt='Haftalık özet sosyal medya görseli';img.style.cssText='display:block;width:100%;max-width:540px;margin:auto;border-radius:10px';preview.append(img);
+ const name='galatasaray-haftalik-ozet-'+iso(start)+'.png';
+ const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;justify-content:center';preview.append(actions);
+ const share=document.createElement('button');share.textContent='Sosyal medyada paylaş';share.onclick=async()=>{try{const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error();const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Galatasaray haftalık özet'});return}msg.textContent='Bu tarayıcı doğrudan paylaşımı desteklemiyor. Görseli indirip paylaşabilirsin.'}catch(e){if(e.name!=='AbortError')msg.textContent='Paylaşım açılamadı. Görseli indirip paylaşabilirsin.'}};actions.append(share);
+ const a=document.createElement('a');a.href=img.src;a.download=name;a.textContent='PNG indir';a.style.cssText='display:inline-block;padding:12px;color:#ffd34e';actions.append(a);
+ const close=document.createElement('button');close.textContent='Önizlemeyi kapat';close.onclick=()=>preview.hidden=true;actions.append(close);
+ const msg=document.createElement('p');msg.setAttribute('aria-live','polite');preview.append(msg);preview.scrollIntoView({behavior:'smooth',block:'start'});
 };
 </script></html>
