@@ -246,14 +246,17 @@ document.getElementById('shareWeek').onclick=()=>{
  const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=1080;
  const wrap=(str,max)=>{let lines=[],line='';for(const word of String(str).split(' ')){let t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);return lines};
  ctx.font='bold 30px Arial';const rows=list.map(x=>({x,lines:wrap(x[3],930)}));
- c.width=W;c.height=Math.max(1350,420+rows.reduce((a,r)=>a+85+r.lines.length*38,0)+110);
+ c.width=W;c.height=Math.max(1500,520+rows.reduce((a,r)=>a+85+r.lines.length*38,0)+110);
  const grad=ctx.createLinearGradient(0,0,W,c.height);grad.addColorStop(0,'#3d0710');grad.addColorStop(1,'#171717');ctx.fillStyle=grad;ctx.fillRect(0,0,W,c.height);
  ctx.fillStyle='#a90020';ctx.fillRect(0,0,W,20);ctx.fillStyle='#f5bc00';ctx.fillRect(0,20,W,8);
  ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 42px Arial';ctx.fillText('★ ★ ★ ★ ★',W/2,95);
  ctx.fillStyle='#fff';ctx.font='bold 52px Arial';ctx.fillText('GALATASARAY',W/2,165);ctx.font='bold 42px Arial';ctx.fillText('HAFTALIK ÖZET',W/2,220);
  ctx.fillStyle='#ffd34e';ctx.font='27px Arial';ctx.fillText(start.toLocaleDateString('tr-TR',{timeZone:'UTC'})+' – '+end.toLocaleDateString('tr-TR',{timeZone:'UTC'}),W/2,272);
- const n=counts(list);ctx.font='bold 25px Arial';ctx.fillText(list.length+' maç · '+n.w+' G · '+n.d+' B · '+n.l+' M',W/2,325);
- let y=385;ctx.textAlign='left';
+ const n=counts(list);ctx.font='bold 28px Arial';ctx.fillStyle='#fff';ctx.fillText(list.length+' maç',W/2,322);
+ const boxes=[['GALİBİYET',n.w,'#69d58a'],['BERABERLİK',n.d,'#ffd34e'],['MAĞLUBİYET',n.l,'#ff7777']];
+ boxes.forEach(([label,num,color],i)=>{const x=40+i*337;ctx.fillStyle='#292323';ctx.fillRect(x,345,326,108);ctx.textAlign='center';ctx.fillStyle=color;ctx.font='bold 38px Arial';ctx.fillText(String(num),x+163,390);ctx.font='bold 22px Arial';ctx.fillText(label,x+163,429)});
+ ctx.textAlign='left';
+ let y=490;ctx.textAlign='left';
  if(!rows.length){ctx.fillStyle='#fff';ctx.font='28px Arial';ctx.fillText('Bu hafta kayıtlı sonuç yok.',60,y)}
  rows.forEach(({x,lines})=>{const h=75+lines.length*38;ctx.fillStyle='#292323';ctx.fillRect(40,y,1000,h);ctx.fillStyle='#f5bc00';ctx.fillRect(40,y,8,h);ctx.font='22px Arial';ctx.fillText(branches[x[2]]+' · '+x[0],65,y+30);ctx.fillStyle='#fff';ctx.font='bold 30px Arial';lines.forEach((l,j)=>ctx.fillText(l,65,y+68+j*38));y+=h+14});
  ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 23px Arial';ctx.fillText('GALATASARAY İSTATİSTİK MERKEZİ',W/2,c.height-40);
