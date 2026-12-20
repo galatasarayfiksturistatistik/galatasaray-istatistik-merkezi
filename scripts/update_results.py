@@ -12,13 +12,13 @@ BASE = "https://www.sofascore.com/api/v1"
 S = requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 (compatible; GIM-results/1.0)","Accept":"application/json"})
 BRANCHES = {
-  0: {"name":"Erkek Futbol","sport":"football","queries":["Galatasaray"]},
-  1: {"name":"Kadın Futbol","sport":"football","queries":["Galatasaray Women","Galatasaray kadın"]},
-  2: {"name":"Erkek Basketbol","sport":"basketball","queries":["Galatasaray"]},
-  3: {"name":"Kadın Basketbol","sport":"basketball","queries":["Galatasaray Women","Galatasaray women basketball"]},
-  4: {"name":"Erkek Voleybol","sport":"volleyball","queries":["Galatasaray"]},
-  5: {"name":"Kadın Voleybol","sport":"volleyball","queries":["Galatasaray Women","Galatasaray"]},
-  6: {"name":"Tekerlekli Sandalye Basketbol","sport":"basketball","queries":["Galatasaray Fuzul","Galatasaray"]},
+  0: {"name":"Erkek Futbol","sport":"football","queries":["Galatasaray"],"terms":["super lig","champions league","turkiye kupasi"]},
+  1: {"name":"Kadın Futbol","sport":"football","queries":["Galatasaray Women","Galatasaray kadın"],"terms":["women","kadin","suwen"]},
+  2: {"name":"Erkek Basketbol","sport":"basketball","queries":["Galatasaray"],"terms":["basketball super league","basketbol super ligi","champions league"]},
+  3: {"name":"Kadın Basketbol","sport":"basketball","queries":["Galatasaray Women","Galatasaray women basketball"],"terms":["women","kadin","euroleague women"]},
+  4: {"name":"Erkek Voleybol","sport":"volleyball","queries":["Galatasaray"],"terms":["efeler","cev"]},
+  5: {"name":"Kadın Voleybol","sport":"volleyball","queries":["Galatasaray Women","Galatasaray"],"terms":["sultanlar","women","kadin","cev"]},
+  6: {"name":"Tekerlekli Sandalye Basketbol","sport":"basketball","queries":["Galatasaray Fuzul"],"terms":["wheelchair","tekerlekli"]},
 }
 ALIASES = {
   0:["galatasaray"],1:["galatasaray"],2:["galatasaray"],3:["galatasaray"],
@@ -61,6 +61,8 @@ def main():
                         home=event.get("homeTeam") or {}; away=event.get("awayTeam") or {}
                         if not (is_gs(home.get("name"),branch) or is_gs(away.get("name"),branch)): continue
                         tournament=(event.get("tournament") or {}).get("name","")
+                        tournament_norm=norm(tournament)
+                        if cfg.get("terms") and not any(norm(term) in tournament_norm for term in cfg["terms"]): continue
                         status=(event.get("status") or {}).get("type","").lower()
                         if status!="finished": continue
                         hs=(event.get("homeScore") or {}).get("current")
