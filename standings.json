@@ -1168,6 +1168,92 @@
           ]
         }
       ]
+    },
+    {
+      "branch": 3,
+      "kind": "basketball",
+      "name": "EuroLeague Women",
+      "group": "Avrupa",
+      "source": "FIBA · 16.12.2026 (son doğrulanan tablo)",
+      "groups": [
+        {
+          "name": "E Grubu – İkinci tur",
+          "rows": [
+            {
+              "rank": 1,
+              "team": "Casademont Zaragoza",
+              "played": 7,
+              "wins": 7,
+              "draws": "",
+              "losses": 0,
+              "for": 580,
+              "against": 480,
+              "difference": "+100",
+              "points": 14
+            },
+            {
+              "rank": 2,
+              "team": "Beretta Famila Schio",
+              "played": 7,
+              "wins": 6,
+              "draws": "",
+              "losses": 1,
+              "for": 519,
+              "against": 442,
+              "difference": "+77",
+              "points": 13
+            },
+            {
+              "rank": 3,
+              "team": "KKZ Crvena Zvezda",
+              "played": 7,
+              "wins": 4,
+              "draws": "",
+              "losses": 3,
+              "for": 531,
+              "against": 536,
+              "difference": "-5",
+              "points": 11
+            },
+            {
+              "rank": 4,
+              "team": "Galatasaray Çağdaş Faktoring",
+              "played": 7,
+              "wins": 4,
+              "draws": "",
+              "losses": 3,
+              "for": 512,
+              "against": 480,
+              "difference": "+32",
+              "points": 11
+            },
+            {
+              "rank": 5,
+              "team": "Kibirkstis-TOKS",
+              "played": 7,
+              "wins": 3,
+              "draws": "",
+              "losses": 4,
+              "for": 529,
+              "against": 510,
+              "difference": "+19",
+              "points": 10
+            },
+            {
+              "rank": 6,
+              "team": "Basket Landes",
+              "played": 7,
+              "wins": 2,
+              "draws": "",
+              "losses": 5,
+              "for": 490,
+              "against": 495,
+              "difference": "-5",
+              "points": 9
+            }
+          ]
+        }
+      ]
     }
   ],
   "errors": [
@@ -1189,10 +1275,6 @@
     },
     {
       "name": "Halkbank Kadınlar Basketbol Süper Ligi",
-      "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
-    },
-    {
-      "name": "EuroLeague Women",
       "error": "Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
     }
   ],
