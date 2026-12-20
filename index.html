@@ -198,7 +198,7 @@ plan.forEach((entry,i)=>{
  const league=entry.league.split(' · ')[0];
  const entries=[...(entry.firstHalfRemaining||[]),...entry.rounds];
  entries.forEach(([n,match,date,time])=>{
-  if(i===5&&n===14&&match==='Galatasaray Daikin – Türk Hava Yolları')return;
+  
   const d=dateISO(date);if(d!=='belli değil'&&d<today())return;
   const parts=match.split(' – ');if(parts.length!==2)return;
   const home=parts[0].toLowerCase().includes('galatasaray');
@@ -222,7 +222,7 @@ target.append(first);
 }
 const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · 2026-27 2. DEVRE';section.append(h);
 if(!plan[i].rounds.length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
-plan[i].rounds.forEach(([n,match,date,time])=>{if(i===5&&n===14&&match==='Galatasaray Daikin – Türk Hava Yolları')return;const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Maç':n+'. hafta');card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);section.append(card)});
+plan[i].rounds.forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Maç':n+'. hafta');card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);section.append(card)});
 target.append(section);
 });
 }
@@ -244,7 +244,7 @@ show('fixture');
 })();
 let socialImageUrl='';
 function buildSocialImage(){
- const list=games.filter(x=>(mode==="all"||(mode==="archive"?x[0]<today():x[0]>=today()))&&(b.value==='all'||x[2]===Number(b.value))&&(!d.value||x[0]===d.value)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+ const list=games.filter(x=>(mode==="all"||(mode==="archive"?outcome(x)!=="u":outcome(x)==="u"))&&(b.value==='all'||x[2]===Number(b.value))&&(!d.value||x[0]===d.value)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
  if(!list.length){alert('Seçiminizde görsele aktarılacak maç bulunamadı.');return}
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const W=1080, rowH=104, top=340, footer=130;
