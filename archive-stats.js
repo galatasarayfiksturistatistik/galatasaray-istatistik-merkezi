@@ -145,7 +145,7 @@ verifiedArchiveStats.push(
 ["2026-11-01",1,"İlk 11: Morais, İrem, Eda, Costa, Gbedjissi, Foederer, Ebru, Jessica, Melike Ö., Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-3-1-safi-mcl-bentonit-unye/61280"],
 ["2026-11-07",1,"İlk 11: Morais, Elif, Eda, Costa, Gbedjissi, Foederer, Ebru, Jessica, Melike Ö., Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/fenerbahce-arsavev-1-0-galatasaray/61338"],
 ["2026-11-14",1,"İlk 11: Morais, İrem, Eda, Costa, Gbedjissi, Domin, Ebru, Chang, Marta, Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-4-1-k-g-kayseri-kadin-fk/61379"],
-["2026-12-09",1,"İlk 11: Aprile, İrem, Eda, Costa, Gbedjissi, Domin, Chang, Ebru, Diawara, Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/haymana-spor-1-2-galatasaray/61595"]
+["2026-12-09",1,"İlk 11: Roberta Aprile, Eda Karataş, Chang Jang, Cristina Martín Prieto, Melike Pekel, Lahna Youma Diawara, Carole da Silva Costa, Ebru Topçu, İrem Eren, Oliwia Joanna Domin, Aude Gbedjissi · Yedekler: Patricia Morais, Vitoria de Almeida, Marta Cintra, Sıla Besra Tetik, Narin Yakut, Arzu Akkurt, Elif Keskin, Melike Öztürk · Değişiklikler: Domin 40′ çıktı, Melike Öztürk girdi; İrem Eren 46′ çıktı, Vitoria de Almeida girdi; Chang Jang 74′ çıktı, Marta Cintra girdi · Goller: Ebru Topçu 87′, Eda Karataş 90+4′","https://www.tff.org/Default.aspx?macId=320683&pageID=528"]
 );
 
 verifiedArchiveStats.push(
