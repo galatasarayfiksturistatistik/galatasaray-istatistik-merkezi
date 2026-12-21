@@ -81,3 +81,12 @@ verifiedArchiveStats.push(
 ["2026-11-25",3,"İlk 5: Derin Erdoğan, Sevgi Uzun, Janelle Salaün, Dorka Juhász, Awak Kuier","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-80-59-kangoeroes-basket-mechelen/61476"],
 ["2026-11-28",3,"İlk 5: Derin Erdoğan, Sevgi Uzun, Janelle Salaün, Dorka Juhász, Awak Kuier","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-73-69-fenerbahce-tarfin/61500"]
 );
+
+verifiedArchiveStats.push(
+["2026-10-12",2,"İlk 5: Şehmus Hazer, Aleksej Nikolic, Dyshawn Pierre, Oumar Ballo, Chimezie Metu","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/galatasaray-mct-technic-88-93-bursaspor-basketbol/61124"],
+["2026-10-18",2,"İlk 5: Dyshawn Pierre, Şehmus Hazer, Aleksej Nikolic, Oumar Ballo, Chimezie Metu","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/besiktas-83-80-galatasaray-mct-technic/61173"],
+["2026-10-20",2,"İlk 5: Dyshawn Pierre, Şehmus Hazer, Aleksej Nikolic, Oumar Ballo, Chimezie Metu","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/galatasaray-mct-technic-83-77-strasbourg/61186"],
+["2026-10-31",2,"İlk 5: Dyshawn Pierre, Şehmus Hazer, Aleksej Nikolic, Chimezie Metu, Oumar Ballo","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/yukatel-denizli-basket-74-87-galatasaray-mct-technic/61278"],
+["2026-11-04",2,"İlk 5: Aleksej Nikolic, Şehmus Hazer, Dyshawn Pierre, Oumar Ballo, Chimezie Metu","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/legia-varsova-79-72-galatasaray-mct-technic/61311"],
+["2026-11-18",2,"İlk 5: Jerome Robinson, Şehmus Hazer, Aleksej Nikolic, Chimezie Metu, Oumar Ballo","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/galatasaray-mct-technic-88-81-legia-varsova/61403"]
+);
