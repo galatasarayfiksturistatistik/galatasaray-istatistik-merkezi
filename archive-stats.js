@@ -13,7 +13,25 @@ verifiedArchiveStats.push(["2026-12-20",5,"Başlangıç altılısı: Britt Bonga
 verifiedOpponentArchiveStats.push(["2026-12-20",5,"Türk Hava Yolları ilk altılısı: Degradi, Baijens, Sıla Çalışkan, Derya Cebecioğlu, Beyza Arıcı, Anna Lazareva · Maç kadrosunda yer alan diğer oyuncular: Melis Yılmaz, Milenkovic, Daalderop, Bahar Akbay, Eda Kafkas","https://ajansspor.com/haber/voleybol-vodafone-sultanlar-ligi-741406","Türk Hava Yolları"]);
 verifiedArchiveStats.push(["2026-12-12",5,"Başlangıç altılısı: İlkin Aydın, Yasemin Güveli, Alexia Carutasu, Myriam Sylla, Wang Yuanyuan, Britt Bongaerts · Libero: Ayça Aykaç","https://www.galatasaray.org/haber/voleybol/kadin-voleybol/galatasaray-daikin-3-0-sinnada-hotels-afyon-bld-yuntas/61614"]);
 verifiedArchiveStats.push(["2026-12-04",0,"Galatasaray ilk 11: Uğurcan Çakır, Wilfried Singo, Ismail Jakobs, Davinson Sanchez, Abdülkerim Bardakcı, Lucas Torreira, Gabriel Sara, Aleksey Batrakov, Barış Alper Yılmaz, Yunus Akgün, Deniz Gül","https://www.galatasaray.org/haber/futbol/galatasaray-3-2-caykur-rizespor/61547"]);
-verifiedOpponentArchiveStats.push(["2026-12-04",0,"Çaykur Rizespor ilk 11: Zafer Gönen, Mithat Pala, Attila Mocsi, Khusniddin Alikulov, Casper Højer, Taylan Antalyalı, Dal Varesanovic, Ibrahim Olawoyin, Ali Sowe, Qazim Laçi, Khusniddin Ariss","https://www.galatasaray.org/haber/futbol/galatasaray-3-2-caykur-rizespor/61547","Çaykur Rizespor"]);
+verifiedOpponentArchiveStats.push(["2026-12-04",0,"Çaykur Rizespor ilk 11: Zafer Görgen, Attila Mocsi, Ali Sowe, Ibrahim Olawoyin, Mebude, Taylan Antalyalı, Zakaria Ariss, Qazim Laçi, Siaka Bakayoko, Ahmed Kutucu, Mithat Pala","https://www.tff.org/Default.aspx?macID=317907&pageID=29","Çaykur Rizespor"]);
+function archiveStartingLineupOnly(value){
+ const s=String(value||'');
+ const patterns=[
+  /(Galatasaray ilk 11:|İlk 11:|ilk 11:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|Goller|Gol:|Kartlar|Maçın|En skorer|Skor:)|$)/i,
+  /(İlk 5:|başlangıç beşi:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
+  /(Başlangıç altılısı:|İlk altı:|ilk 6:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/i
+ ];
+ for(const re of patterns){
+  const m=s.match(re);
+  if(m){
+   const label=m[1].toLocaleLowerCase('tr-TR').includes('11')?'İlk 11':m[1].toLocaleLowerCase('tr-TR').includes('5')?'İlk 5':'Başlangıç altılısı';
+   let lineup=m[2].trim().replace(/[·,;\\s]+$/,'');
+   const libero=s.match(/Libero:\\s*([^·]+)/i);
+   return label+': '+lineup+(libero&&label==='Başlangıç altılısı'?' · Libero: '+libero[1].trim():'');
+  }
+ }
+ return '';
+}
 function appendVerifiedArchiveStats(card,x){
  const rows=verifiedArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2]));
  const details=document.createElement('section');
@@ -35,17 +53,17 @@ function appendVerifiedArchiveStats(card,x){
  const femaleBranchNames={1:'Galatasaray Kadın Futbol',3:'Galatasaray Kadın Basketbol',5:'Galatasaray Kadın Voleybol'};
  gsHeading.textContent=(femaleBranchNames[branchIndex]||gsTeam)+' kadrosu';
  details.append(gsHeading);
- if(rows.length){
+ if(rows.some(r=>archiveStartingLineupOnly(r[2]))){
   for(const row of rows){
    const p=document.createElement('p');
-   p.textContent=row[2];
+   p.textContent=archiveStartingLineupOnly(row[2]);\n   if(!p.textContent) continue;
    p.style.whiteSpace='normal';
    p.style.cssText='line-height:1.6;margin:10px 0';
    details.append(p);
   }
  }else{
   const p=document.createElement('p');
-  p.textContent='Galatasaray kadrosu: Resmî kaynakta doğrulanmış kadro bilgisi henüz eklenmedi.';
+  p.textContent='Galatasaray başlangıç kadrosu: Resmî kaynakta doğrulanmış ilk kadro henüz eklenmedi.';
   details.append(p);
  }
  const rivalHeading=document.createElement('h4');
@@ -57,7 +75,7 @@ function appendVerifiedArchiveStats(card,x){
  if(rivalRows.length){
   for(const row of rivalRows){
    const p=document.createElement('p');
-   p.textContent=row[2];
+   p.textContent=archiveStartingLineupOnly(row[2]);\n   if(!p.textContent) continue;
    p.style.cssText='line-height:1.6;margin:10px 0';
    details.append(p);
   }
