@@ -17,17 +17,24 @@ verifiedOpponentArchiveStats.push(["2026-12-04",0,"Çaykur Rizespor ilk 11: Zafe
 function archiveStartingLineupOnly(value){
  const s=String(value||'');
  const patterns=[
-  /(Galatasaray ilk 11:|İlk 11:|ilk 11:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|Goller|Gol:|Kartlar|Maçın|En skorer|Skor:)|$)/i,
-  /(İlk 5:|başlangıç beşi:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
-  /(Başlangıç altılısı:|İlk altı:|ilk 6:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/i
+  /(Galatasaray ilk 11:|İlk 11:|ilk 11:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|Goller|Gol:|Kartlar|Maçın|En skorer|Skor:)|$)/i,
+  /(İlk 5:|başlangıç beşi:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
+  /(Başlangıç altılısı:|İlk altı:|ilk 6:|İlk altılı:|ilk altılı:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/
  ];
  for(const re of patterns){
   const m=s.match(re);
   if(m){
-   const label=m[1].toLocaleLowerCase('tr-TR').includes('11')?'İlk 11':m[1].toLocaleLowerCase('tr-TR').includes('5')?'İlk 5':'Başlangıç altılısı';
-   let lineup=m[2].trim().replace(/[·,;\s]+$/,'');
-   const libero=s.match(/Libero:\s*([^·]+)/i);
-   return label+': '+lineup+(libero&&label==='Başlangıç altılısı'?' · Libero: '+libero[1].trim():'');
+   const low=m[1].toLocaleLowerCase('tr-TR');
+   const label=low.includes('11')?'İlk 11':low.includes('5')?'İlk 5':'Başlangıç altılısı';
+   let lineup=m[2].trim().replace(/[·,;\\s]+$/,'');
+   const libero=s.match(/Libero:\\s*([^·]+)/i);
+   let result=label+': '+lineup;
+   if(libero&&label==='Başlangıç altılısı') result+='\\nLibero: '+libero[1].trim();
+   const bench=s.match(/Yedekler:\\s*(.*?)(?=\\s*·\\s*(?:Değişiklik(?:ler)?|Gol(?:ler|lerimiz)?|En skorer|Setler|Çeyrekler|Maçta|Skor:|Kartlar)|$)/i);
+   if(bench&&bench[1].trim()) result+='\\nYedekler: '+bench[1].trim().replace(/[·,;\\s]+$/,'');
+   const changes=s.match(/Değişiklik(?:ler)?:\\s*(.*?)(?=\\s*·\\s*(?:Gol(?:ler|lerimiz)?|En skorer|Setler|Çeyrekler|Maçta|Skor:|Kartlar|Salon:|Seyirci:|Süre:)|$)/i);
+   if(changes&&changes[1].trim()) result+='\\nDeğişiklikler: '+changes[1].trim().replace(/[·,;\\s]+$/,'');
+   return result;
   }
  }
  return '';
