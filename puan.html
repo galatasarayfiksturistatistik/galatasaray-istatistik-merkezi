@@ -277,7 +277,7 @@ window.gimRenderTab=function(tab){
  if(tab==='rounds')renderRounds();
  if(tab==='standings')renderStandings();
 };
-window.gimRenderTab('standings');
+// Puan sayfası başlangıç render'ı, filtre elemanları tanımlandıktan sonra aşağıda yapılır.
 let socialImageUrl='';
 function buildSocialImage(){
  const list=games.filter(x=>(mode==="all"||(mode==="archive"?outcome(x)!=="u":outcome(x)==="u"))&&(b.value==='all'||x[2]===Number(b.value))&&(!d.value||x[0]===d.value)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
