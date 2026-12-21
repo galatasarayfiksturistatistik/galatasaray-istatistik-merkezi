@@ -1,8 +1,6 @@
 name: Refresh league standings
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/30 * * * *"
   push:
     paths:
       - "scripts/update_standings.py"
