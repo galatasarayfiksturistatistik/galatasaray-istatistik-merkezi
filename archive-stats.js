@@ -12,8 +12,8 @@ function appendVerifiedArchiveStats(card,x){
  const details=document.createElement('details');
  details.className='archive-lineup-details';
  details.open=!!window.archiveLineupsVisible;
- details.hidden=!window.archiveLineupsVisible;
- details.style.cssText='margin-top:12px;border:1px solid #705c27;border-radius:8px;padding:10px';
+ details.hidden=false;
+ details.style.cssText='margin-top:12px;border:1px solid #705c27;border-radius:8px;padding:10px;display:'+(window.archiveLineupsVisible?'block':'none')+';';
  const summary=document.createElement('summary');
  summary.textContent='Kadrolar ve maç bilgileri';
  summary.style.cssText='cursor:pointer;color:#ffd34e;font-weight:bold;padding:4px';
