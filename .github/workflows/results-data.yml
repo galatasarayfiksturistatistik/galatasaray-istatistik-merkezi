@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install requests
       - name: Collect completed Galatasaray results
         run: python scripts/update_results.py
       - name: Publish verified results
