@@ -98,3 +98,9 @@ verifiedArchiveStats.push(
 ["2026-11-09",6,"İlk 5: Mete Sarı, Arda Albayrak, Mahdi Abbasi, Burak Aygan, Lee Manning","https://www.galatasaray.org/haber/basketbol/ts-basketbol/galatasaray-fuzul-90-46-sanliurfa-bb/61355"],
 ["2026-11-28",6,"İlk 5: Mustafa Muhittinoğlu, Arda Albayrak, Mahdi Abbasi, Enes Bulut, Burak Aygan","https://www.galatasaray.org/haber/basketbol/ts-basketbol/galatasaray-fuzul-85-43-izmir-buyuksehir-belediyesi/61495"]
 );
+
+verifiedArchiveStats.push(
+["2026-10-17",4,"Başlangıç altılısı: Micah Ma’a, Efe Mandıracı, Faik Samed Güneş, Can Koc, Stephen Maar, Roamy Alonso · Libero: Abdulsamet Yalçın","https://efeler.volleystation.com/tr/phase-6226-lig-etabi/matches/2590398/?stats_team=away"],
+["2026-12-12",4,"Başlangıç altılısı: Micah Ma’a, Stephen Maar, Faik Samed Güneş, Jean Patry, Gökçen Yüksel, Yiğit Savaş Kaplan · Libero: Fatih Yörümez","https://efeler.volleystation.com/tr/matches/2602745/?stats_team=away"],
+["2026-12-19",4,"Başlangıç altılısı: Micah Ma’a, Jean Patry, Faik Samed Güneş, Stephen Maar, Yiğit Savaş Kaplan, Efe Mandıracı · Libero: Abdulsamet Yalçın","https://efeler.volleystation.com/en/phase-6226-lig-etabi/matches/2602752/?stats_team=away"]
+);
