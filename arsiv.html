@@ -172,7 +172,7 @@ const europeanFixtures=[
 europeanFixtures.forEach(m=>{if(!games.some(x=>x[0]===m[0]&&x[2]===m[2]&&x[3]===m[3]))games.push(m);});
 const b=document.getElementById('branch'),d=document.getElementById('date'),g=document.getElementById('games');
 const archiveBranch=document.getElementById('archiveBranch');
-b.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>b.add(new Option(v,i)));
+// Branş seçenekleri HTML içinde tanımlı; burada yeniden ekleyerek çoğaltma.
 archiveBranch.value='all';
 function applyArchiveBranch(){b.value=archiveBranch.value;render()}
 archiveBranch.addEventListener('change',applyArchiveBranch);
