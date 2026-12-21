@@ -424,7 +424,7 @@ function showWheelLive(data){
 function statValueForPlayer(branch,player,key){
  const value=player.stats?.[key];
  if(typeof value!=='number')return null;
- const name=String(player.name||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,' ');
+ const name=String(player.name||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,' ');
  // Ayça Aykaç is a libero: count at most one verified point per match, never invent points.
  if(Number(branch)===5&&key==='points'&&name.includes('ayca aykac'))return Math.min(value,1);
  return value;
@@ -498,7 +498,7 @@ async function loadCompletedResults(){
   showWheelLive(data);
   const records=Object.values(data.updates||{});
   matchStatsData={...data.updates,...data.live};document.dispatchEvent(new Event('stats-data-updated'));
-  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
   let changed=false;
   records.forEach(result=>{
    if(result.status!=='finished'||!Number.isFinite(Number(result.homeScore))||!Number.isFinite(Number(result.awayScore)))return;
@@ -608,7 +608,7 @@ function renderTeam(){
 }
 function renderMatch(){
  const branch=Number(branchSelect.value),key=metricSelect.value,totals=new Map();let covered=0;
- const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+ const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
  const add=(name,n)=>{name=String(name||'').trim();if(name&&Number.isFinite(n)&&n>0)totals.set(name,(totals.get(name)||0)+n)};
  for(const match of games){
   if(Number(match[2])!==branch||outcome(match)==='u')continue;
