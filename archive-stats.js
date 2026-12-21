@@ -56,7 +56,8 @@ function appendVerifiedArchiveStats(card,x){
  if(rows.some(r=>archiveStartingLineupOnly(r[2]))){
   for(const row of rows){
    const p=document.createElement('p');
-   p.textContent=archiveStartingLineupOnly(row[2]);\n   if(!p.textContent) continue;
+   p.textContent=archiveStartingLineupOnly(row[2]);
+   if(!p.textContent) continue;
    p.style.whiteSpace='normal';
    p.style.cssText='line-height:1.6;margin:10px 0';
    details.append(p);
@@ -75,7 +76,8 @@ function appendVerifiedArchiveStats(card,x){
  if(rivalRows.length){
   for(const row of rivalRows){
    const p=document.createElement('p');
-   p.textContent=archiveStartingLineupOnly(row[2]);\n   if(!p.textContent) continue;
+   p.textContent=archiveStartingLineupOnly(row[2]);
+   if(!p.textContent) continue;
    p.style.cssText='line-height:1.6;margin:10px 0';
    details.append(p);
   }
