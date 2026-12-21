@@ -420,6 +420,24 @@ function showWheelLive(data){
 }
 
 function appendPlayerStats(card,x){
+ const statHead=document.createElement('h4');
+ statHead.style.cssText='color:#ffd34e;margin:14px 0 4px';
+ statHead.textContent=['Futbol · Oyuncu istatistikleri','Futbol · Oyuncu istatistikleri','Basketbol · Oyuncu istatistikleri','Basketbol · Oyuncu istatistikleri','Voleybol · Oyuncu istatistikleri','Voleybol · Oyuncu istatistikleri','Tekerlekli sandalye basketbol · Oyuncu istatistikleri'][Number(x[2])];
+ card.append(statHead);
+ const statFields=[['Gol atanlar','Asist yapanlar','En çok gol atan','En çok asist yapan'],['Gol atanlar','Asist yapanlar','En çok gol atan','En çok asist yapan'],['En skorer','Ribaund lideri','Asist lideri','Blok lideri','Top çalma lideri'],['En skorer','Ribaund lideri','Asist lideri','Blok lideri','Top çalma lideri'],['En skorer','Ace lideri','Blok lideri'],['En skorer','Ace lideri','Blok lideri'],['Sayı','Ribaund','Asist','Blok','Top çalma']][Number(x[2])];
+ const statBox=document.createElement('details');statBox.open=true;
+ const statTitle=document.createElement('summary');statTitle.textContent='İstatistik başlıkları';statBox.append(statTitle);
+ for(const field of statFields){const p=document.createElement('p');p.textContent=field+' · ';const val=document.createElement('span');val.textContent='Veri bekleniyor';p.append(val);statBox.append(p);}
+ card.append(statBox);
+ const showStat=(field,value)=>{for(const p of statBox.querySelectorAll('p'))if(p.firstChild.textContent===field+' · '){p.lastChild.textContent=value;break;}};
+ const norm=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+ const statMatch=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===Number(x[2])&&v.date===x[0]&&norm(x[3]).includes(norm(v.home))&&norm(x[3]).includes(norm(v.away)));
+ if(statMatch){const d=statMatch.details||{},b=Number(x[2]);
+ if(b<2){const goals=(d.goals||[]).filter(g=>!g.ownGoal);if(goals.length){showStat('Gol atanlar',goals.map(g=>g.player).filter(Boolean).join(', '));showStat('Asist yapanlar',goals.map(g=>g.assist).filter(Boolean).join(', ')||'Kayıt yok');for(const [key,label] of [['player','En çok gol atan'],['assist','En çok asist yapan']]){const c={};goals.forEach(g=>{if(g[key])c[g[key]]=(c[g[key]]||0)+1});const m=Math.max(0,...Object.values(c));if(m)showStat(label,Object.keys(c).filter(k=>c[k]===m).join(', ')+' ('+m+')');}}}
+ else {const fields=b===2||b===3?[['points','En skorer'],['rebounds','Ribaund lideri'],['assists','Asist lideri'],['blocks','Blok lideri'],['steals','Top çalma lideri']]:b===4||b===5?[['points','En skorer'],['aces','Ace lideri'],['blocks','Blok lideri']]:[['points','Sayı'],['rebounds','Ribaund'],['assists','Asist'],['blocks','Blok'],['steals','Top çalma']];
+ for(const [key,label] of fields){const rows=(d.players||[]).filter(p=>typeof p.stats?.[key]==='number');if(!rows.length)continue;const m=Math.max(...rows.map(p=>p.stats[key]));showStat(label,rows.filter(p=>p.stats[key]===m).map(p=>p.name).join(', ')+' ('+m+')');}}
+ }
+
  const archiveReports=[
  {date:'2026-12-18',branch:2,opponent:'Trabzonspor',lines:['Nikola Ivanovic: 16 sayı, 2 asist','KJ Simpson: 14 sayı','Chimezie Metu: 13 sayı, 3 ribaund, 6 asist','Rakip en skorer: Marcus Keene: 24 sayı'],url:'https://www.galatasaray.org/haber/basketbol/erkek-basketbol/trabzonspor-80-78-galatasaray-mct-technic/61667'},
  {date:'2026-12-19',branch:6,opponent:'Beşiktaş',lines:['En skorer: Enes Bulut: 37 sayı','Arda Albayrak: 8 sayı','Mete Sarı: 6 sayı','Deniz Acar: 6 sayı','Mahdi Abbasi: 4 sayı','Ferit Gümüş: 4 sayı','Lee Manning: 3 sayı'],url:'https://www.galatasaray.org/haber/basketbol/ts-basketbol/besiktas-viennalife-58-68-galatasaray-fuzul/61670'},
