@@ -41,7 +41,9 @@ function appendVerifiedArchiveStats(card,x){
  const rivalHeading=document.createElement('h4');
  rivalHeading.textContent=rivalTeam+' kadrosu';
  details.append(rivalHeading);
- const rivalRows=verifiedOpponentArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2])&&(!r[4]||String(r[4]).toLocaleLowerCase('tr-TR')===rivalTeam.toLocaleLowerCase('tr-TR')));
+ // Rakip kadrosu yalnızca maç kaydında rakip takım adı açıkça eşleşiyorsa gösterilir.
+ // Tarih ve branşın aynı olması tek başına yeterli değildir; başka rakibin kadrosu karışmamalıdır.
+ const rivalRows=verifiedOpponentArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2])&&r[4]&&String(r[4]).trim().toLocaleLowerCase('tr-TR')===rivalTeam.trim().toLocaleLowerCase('tr-TR'));
  if(rivalRows.length){
   for(const row of rivalRows){
    const p=document.createElement('p');
@@ -85,9 +87,18 @@ function appendVerifiedArchiveStats(card,x){
   a.style.cssText='display:block;color:#ffd34e;margin:6px 0';
   details.append(a);
  }
- const opponentSource=document.createElement('p');
- opponentSource.textContent='Rakip takımın resmî X hesabındaki ilk 11 / ilk beş / ilk altı, yedek ve oyuncu değişikliği paylaşımları da maç özelinde ayrıca doğrulanmalıdır.';
+ const opponentAccount=(window.opponentOfficialAccounts||{})[rivalTeam.trim().toLocaleLowerCase('tr-TR')];
+ const opponentSource=document.createElement('div');
  opponentSource.style.cssText='line-height:1.5;margin:8px 0;color:#ddd';
+ if(opponentAccount && opponentAccount.branches && opponentAccount.branches.includes(Number(x[2])) && opponentAccount.url){
+  const link=document.createElement('a');
+  link.href=opponentAccount.url;link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent=rivalTeam+' · bu branşın resmî hesabı';
+  link.style.cssText='display:block;color:#ffd34e;margin:6px 0';
+  opponentSource.append(link);
+ }else{
+  opponentSource.textContent='Rakip kulübün bu branşta resmî takımı ve ona ait resmî hesabı ayrıca doğrulanmadan başka branşın hesabı kullanılmaz. Bu maç için doğrulanmış rakip kadrosu bulunamadı.';
+ }
  details.append(opponentSource);
  card.append(details);
 }
