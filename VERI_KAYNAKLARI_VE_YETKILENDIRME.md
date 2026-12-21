@@ -54,3 +54,20 @@ Anahtarlar ve parolalar Git deposuna yazılmamalı; onaylandıktan sonra GitHub 
 ## Entegrasyonun açılma şartı
 
 Her sağlayıcı için yazılı onay/API sözleşmesi veya açıkça izin veren resmî API şartları, test hesabı ve teknik dokümantasyon temin edilince ilgili branş için ayrı adaptör geliştirilebilir. Bir sağlayıcının izni diğer branş veya liglere otomatik olarak genişletilmez.
+
+## GS+ resmî uygulaması — fikstür doğrulama kaynağı
+
+Galatasaray Sportif A.Ş.'nin resmî GS+ uygulaması, takım güncellemeleri kapsamında maç fikstürü ve anlık istatistik sunduğunu belirtmektedir. Bu nedenle GİM'de GS+ uygulamasında görülen maç bilgileri, erişilebilir ve doğrulanabilir olduğunda resmî kulüp kaynağı olarak dikkate alınacaktır.
+
+- Kaynak: https://apps.apple.com/tr/app/gsplus/id6741429936
+- Google Play: https://play.google.com/store/apps/details?id=com.gsplus.GSPlus
+- Destek: gsplus@galatasaray.org
+- Uygulama mağazası açıklaması fikstür ve canlı istatistik özelliğini doğrular; ancak herkese açık bir geliştirici API'si, dışarıdan otomatik erişim yöntemi veya GİM'de yeniden yayımlama izni doğrulanmış değildir.
+
+### GS+ bilgileriyle güncelleme kuralı
+
+1. GS+ ekranında görülen maç, rakip ve organizasyon bilgileri doğrulanmış fikstür girdisi olarak kaydedilir.
+2. GS+ üzerinde tarih veya saat sonradan değişirse yalnızca değişen alan güncellenir; diğer doğrulanmış alanlar korunur.
+3. Tarih/saat uygulamada açıklanmamışsa ilgili alan tam olarak **belli değil** gösterilir; tahminî değer yazılmaz.
+4. Ertelenen, saati değişen veya yeri/organizasyonu güncellenen maçlar yeni bilgiyle düzeltilir; eski değerler oynanmış maç arşivindeki kayıtları etkilemez.
+5. GS+ uygulaması kullanıcı oturumu gerektirdiğinden, uygulama içeriğine bu depo veya GitHub Actions tarafından doğrudan erişilebildiği varsayılmaz. Resmî, belgelenmiş ve izinli bir entegrasyon sağlanmadan otomatik uygulama/API bağlantısı etkinleştirilmez.
