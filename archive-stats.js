@@ -104,3 +104,7 @@ verifiedArchiveStats.push(
 ["2026-12-12",4,"Başlangıç altılısı: Micah Ma’a, Stephen Maar, Faik Samed Güneş, Jean Patry, Gökçen Yüksel, Yiğit Savaş Kaplan · Libero: Fatih Yörümez","https://efeler.volleystation.com/tr/matches/2602745/?stats_team=away"],
 ["2026-12-19",4,"Başlangıç altılısı: Micah Ma’a, Jean Patry, Faik Samed Güneş, Stephen Maar, Yiğit Savaş Kaplan, Efe Mandıracı · Libero: Abdulsamet Yalçın","https://efeler.volleystation.com/en/phase-6226-lig-etabi/matches/2602752/?stats_team=away"]
 );
+
+verifiedArchiveStats.push(
+["2026-10-04",5,"Başlangıç altılısı: Britt Bongaerts, İlkin Aydın, Yasemin Güveli, Vita Akimova, Myriam Sylla, Janset Cemre Erkul · Libero: Ayça Aykaç","https://sultanlar.volleystation.com/en/phase-6225-lig-etabi/matches/2585655/?stats_team=away"]
+);
