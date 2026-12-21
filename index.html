@@ -401,16 +401,12 @@ document.getElementById('fixturePanel').prepend(liveWheel);
 function showWheelLive(data){
  liveWheel.replaceChildren();
  const age=Date.now()-Date.parse(data.updatedAt||'');
- const live=Object.values(data.live||{}).filter(x=>x.status==='inprogress'&&Number.isInteger(Number(x.branch))&&branches[Number(x.branch)]);
- liveWheel.hidden=!live.length||!Number.isFinite(age)||age>30*60*1000;
+ const live=Object.values(data.live||{}).filter(x=>Number(x.branch)===6&&x.status==='inprogress');
+ liveWheel.hidden=!live.length||!Number.isFinite(age)||age>20*60*1000;
  if(liveWheel.hidden)return;
- const h=document.createElement('h3');h.textContent='🔴 Canlı maçlar';liveWheel.append(h);
- live.forEach(x=>{
-  const p=document.createElement('p');
-  p.textContent=branches[Number(x.branch)]+' · '+x.home+' '+x.homeScore+'-'+x.awayScore+' '+x.away+' · '+x.competition;
-  liveWheel.append(p);
- });
- const note=document.createElement('small');note.textContent='Son veri kontrolü: '+new Date(data.updatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · Veri kaynağına göre gecikme olabilir';liveWheel.append(note);
+ const h=document.createElement('h3');h.textContent='🔴 Canlı · Tekerlekli Sandalye Basketbol';liveWheel.append(h);
+ live.forEach(x=>{const p=document.createElement('p');p.textContent=x.home+' '+x.homeScore+'-'+x.awayScore+' '+x.away+' · '+x.competition;liveWheel.append(p)});
+ const note=document.createElement('small');note.textContent='Son veri kontrolü: '+new Date(data.updatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · 15 dakikada bir kontrol';liveWheel.append(note);
 }
 async function loadCompletedResults(){
  try{

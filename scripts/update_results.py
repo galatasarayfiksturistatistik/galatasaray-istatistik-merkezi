@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect completed and live Galatasaray match results from public score feeds.
+"""Collect completed Galatasaray match results from public score feeds.
 Only events explicitly marked FINISHED are published. Unknown fixtures are never invented.
 """
 import json, re, time
@@ -65,7 +65,7 @@ def main():
                         tournament_norm=norm(tournament)
                         if cfg.get("terms") and not any(norm(term) in tournament_norm for term in cfg["terms"]): continue
                         status=(event.get("status") or {}).get("type","").lower()
-                        if status!="finished" and status!="inprogress": continue
+                        if status!="finished" and not (branch==6 and status=="inprogress"): continue
                         hs=(event.get("homeScore") or {}).get("current")
                         aw=(event.get("awayScore") or {}).get("current")
                         if hs is None or aw is None: continue

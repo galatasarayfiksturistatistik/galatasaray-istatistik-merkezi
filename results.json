@@ -1,6 +1,74 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-21T08:20:59.622949+00:00",
   "updates": {},
-  "checks": [],
-  "note": "İlk otomatik kontrol bekleniyor."
+  "live": {},
+  "checks": [
+    {
+      "branch": 0,
+      "name": "Erkek Futbol",
+      "teamsFound": 0,
+      "finishedResults": 0,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray"
+      ]
+    },
+    {
+      "branch": 1,
+      "name": "Kadın Futbol",
+      "teamsFound": 0,
+      "finishedResults": 0,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray%20Women",
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray%20kad%C4%B1n"
+      ]
+    },
+    {
+      "branch": 2,
+      "name": "Erkek Basketbol",
+      "teamsFound": 0,
+      "finishedResults": 0,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray"
+      ]
+    },
+    {
+      "branch": 3,
+      "name": "Kadın Basketbol",
+      "teamsFound": 0,
+      "finishedResults": 0,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray%20Women",
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray%20women%20basketball"
+      ]
+    },
+    {
+      "branch": 4,
+      "name": "Erkek Voleybol",
+      "teamsFound": 0,
+      "finishedResults": 0,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray"
+      ]
+    },
+    {
+      "branch": 5,
+      "name": "Kadın Voleybol",
+      "teamsFound": 0,
+      "finishedResults": 0,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray%20Women",
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray"
+      ]
+    },
+    {
+      "branch": 6,
+      "name": "Tekerlekli Sandalye Basketbol",
+      "teamsFound": 0,
+      "finishedResults": 0,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/search/all?q=Galatasaray%20Fuzul"
+      ]
+    }
+  ],
+  "note": "Yalnızca sağlayıcı tarafından FINISHED olarak işaretlenen maçlar; skor yoksa kayıt eklenmez."
 }
