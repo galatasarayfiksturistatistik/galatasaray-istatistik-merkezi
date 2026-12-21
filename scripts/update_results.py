@@ -73,10 +73,19 @@ def main():
                         if not ts: continue
                         date=datetime.fromtimestamp(ts,ZoneInfo("Europe/Istanbul")).date().isoformat()
                         key=f"{branch}|{date}|{norm(home.get('name'))}|{norm(away.get('name'))}"
+                        details={}
+                        if status=="inprogress" and branch<6:
+                            try:
+                                details["statistics"]=get_json(f"{BASE}/event/{event.get('id')}/statistics").get("statistics",[])
+                            except Exception:
+                                pass
                         target=live if status=="inprogress" else updates
                         target[key]={"branch":branch,"date":date,"home":home.get("name"),"away":away.get("name"),
                           "homeScore":hs,"awayScore":aw,"competition":tournament,
-                          "source":"Sofascore","eventId":event.get("id"),"status":status}
+                          "source":"Sofascore","eventId":event.get("id"),"status":status,
+                          "homePeriods":{k:v for k,v in (event.get("homeScore") or {}).items() if k.startswith("period")},
+                          "awayPeriods":{k:v for k,v in (event.get("awayScore") or {}).items() if k.startswith("period")},
+                          "time":event.get("time",{}),"details":details}
                         branch_events+=1
                 except Exception as exc: errors.append(str(exc)[:180])
         checks.append({"branch":branch,"name":cfg["name"],"teamsFound":len(found_ids),"finishedResults":branch_events,"errors":errors[:2]})
