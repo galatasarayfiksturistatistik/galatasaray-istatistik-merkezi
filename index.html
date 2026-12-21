@@ -130,7 +130,7 @@ const games=[
 ['2026-12-26','15.30',2,'Galatasaray MCT Technic – Türk Telekom','Basketbol Süper Ligi · beIN Sports 5'],
 ['2026-12-26','19.00',4,'Galatasaray Madeş Mobilya – Spor Toto','Efeler Ligi · TRT Spor Yıldız'],
 ['2026-12-30','18.30',3,'Galatasaray Çağdaş Faktoring – İstanbul Gençlik','Kadınlar Basketbol Süper Ligi · TBF TV'],
-['2027-01-03','Belirli değil',5,'Nilüfer Belediyespor Eker – Galatasaray Daikin','Sultanlar Ligi'],
+['2027-01-03','16.00',5,'Nilüfer Belediyespor Eker – Galatasaray Daikin','Sultanlar Ligi'],
 ['2026-12-12','16.00',4,'Galatasaray Madeş Mobilya 3-0 İBB Spor Kulübü','Efeler Ligi'],
 ['2026-12-12','13.00',5,'Galatasaray Daikin 3-0 Sinnada Hotels Afyon Belediye Yüntaş','Sultanlar Ligi'],
 ['2026-12-18','19.00',2,'Trabzonspor 80-78 Galatasaray MCT Technic','Basketbol Süper Ligi'],
@@ -169,6 +169,13 @@ const europeanFixtures=[
 ['2027-02-10','21.00',4,'Panathinaikos – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi'],
 ['2027-02-17','21.00',4,'Berlin Recycling Volleys – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi']
 ];
+const confirmed2027Fixtures=[
+['2027-01-10','13.00',1,'Trabzonspor – Galatasaray','Suwen Kadın Futbol Süper Ligi'],
+['2027-01-11','19.00',4,'Galatasaray Madeş Mobilya – Halkbank','Efeler Ligi'],
+['2027-01-17','13.00',1,'Galatasaray – Hakkarigücü Spor','Suwen Kadın Futbol Süper Ligi'],
+['2027-01-24','14.00',1,'Ankara Büyükşehir Belediyesi FOMGET – Galatasaray','Suwen Kadın Futbol Süper Ligi']
+];
+confirmed2027Fixtures.forEach(m=>{if(!games.some(x=>x[0]===m[0]&&x[2]===m[2]&&x[3]===m[3]))games.push(m);});
 europeanFixtures.forEach(m=>{if(!games.some(x=>x[0]===m[0]&&x[2]===m[2]&&x[3]===m[3]))games.push(m);});
 const b=document.getElementById('branch'),d=document.getElementById('date'),g=document.getElementById('games');
 const archiveBranch=document.getElementById('archiveBranch');
