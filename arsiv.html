@@ -647,7 +647,7 @@ fillMetrics();
  const count=document.getElementById('count');
  if(!select||!list||!count||typeof games==='undefined')return;
  function completed(match){
-  return /\\d+\\s*[-–:]\\s*\\d+/.test(String(match[3]||'')) &&
+  return /\d+\\s*[-–:]\\s*\d+/.test(String(match[3]||'')) &&
    /galatasaray/i.test(String(match[3]||''));
  }
  function drawArchive(){
@@ -661,7 +661,7 @@ fillMetrics();
    const card=document.createElement('article');
    const title=document.createElement('strong');title.textContent=x[3];card.append(title);
    const date=document.createElement('p');
-   date.textContent=(/^\\d{4}-\\d{2}-\\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'belli değil')+' · '+(/belirli değil/i.test(x[1])?'belli değil':x[1]);
+   date.textContent=(/^\d{4}-\d{2}-\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'belli değil')+' · '+(/belirli değil/i.test(x[1])?'belli değil':x[1]);
    card.append(date);
    const meta=document.createElement('small');meta.textContent=(branches[Number(x[2])]||'')+' · '+x[4]+' · Arşiv';card.append(meta);
    list.append(card);
