@@ -41,7 +41,7 @@ function appendVerifiedArchiveStats(card,x){
  const rivalHeading=document.createElement('h4');
  rivalHeading.textContent=rivalTeam+' kadrosu';
  details.append(rivalHeading);
- const rivalRows=verifiedOpponentArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2]));
+ const rivalRows=verifiedOpponentArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2])&&(!r[4]||String(r[4]).toLocaleLowerCase('tr-TR')===rivalTeam.toLocaleLowerCase('tr-TR')));
  if(rivalRows.length){
   for(const row of rivalRows){
    const p=document.createElement('p');
@@ -55,12 +55,12 @@ function appendVerifiedArchiveStats(card,x){
   details.append(rivalStatus);
  }
  const seenLinks=new Set();
- for(const row of rows){
+ for(const row of [...rows,...rivalRows]){
   if(row[3]&&!seenLinks.has(row[3])){
    seenLinks.add(row[3]);
    const a=document.createElement('a');
    a.href=row[3];a.target='_blank';a.rel='noopener noreferrer';
-   a.textContent='Resmî maç raporu / kaynak';
+   a.textContent=row===undefined?'Maç kaynağı':'Kadroyu doğrulayan maç kaynağı';
    a.style.cssText='display:block;color:#ffd34e;margin:6px 0';
    details.append(a);
   }
