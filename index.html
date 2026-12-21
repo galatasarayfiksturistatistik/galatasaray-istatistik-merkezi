@@ -417,7 +417,7 @@ const verifiedVolley={
 function appendPlayerStats(card,x){
  const v=Number(x[2])===4?verifiedVolley[x[0]]:null;
  if(v){
-  const det=document.createElement('details'),sum=document.createElement('summary');sum.textContent='Oyuncu istatistikleri';det.append(sum);
+  const det=document.createElement('details'),sum=document.createElement('summary');sum.textContent='Oyuncu istatistikleri';det.open=true;det.append(sum);
   v.players.forEach(([name,points])=>{const p=document.createElement('p');p.textContent=name+' · '+points+' sayı';det.append(p)});
   if(v.team){const p=document.createElement('p');p.textContent='Takım istatistikleri: '+Object.entries(v.team).map(([k,n])=>k+' '+n).join(' · ');det.append(p)}
   const link=document.createElement('a');link.href=v.detail||v.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ayrıntılı maç istatistikleri';link.style.color='#ffd34e';det.append(link);card.append(det);
@@ -439,7 +439,7 @@ function appendPlayerStats(card,x){
   for(const [key,label] of metrics){const rows=(d.players||[]).filter(p=>typeof p.stats?.[key]==='number');if(!rows.length)continue;const max=Math.max(...rows.map(p=>p.stats[key]));lines.push(label+': '+rows.filter(p=>p.stats[key]===max).map(p=>p.name).join(', ')+' ('+max+')');}
  }
  if(!lines.length)return;
- const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Oyuncu istatistikleri';details.append(summary);
+ const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Oyuncu istatistikleri';details.open=true;details.append(summary);
  lines.forEach(line=>{const p=document.createElement('p');p.textContent=line;details.append(p)});card.append(details);
 }
 async function loadCompletedResults(){
