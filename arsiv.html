@@ -676,11 +676,10 @@ function renderOtherLineups(){
  if(!target||!otherLineupBranch)return;
  target.replaceChildren();
  const selected=otherLineupBranch.value||'all';
- const labels='İlk 11:|Galatasaray ilk 11:|İlk 5:|Başlangıç beşi:|Başlangıç altılısı:|İlk altı:';
- const pattern=/(?:İlk 11:|Galatasaray ilk 11:|İlk 5:|Başlangıç beşi:|Başlangıç altılısı:|İlk altı:)\s*[^·]*/g;
+ const rowPattern=/(?:İlk 11:|Galatasaray ilk 11:|İlk 5:|Başlangıç beşi:|Başlangıç altılısı:|İlk altı:)/;
+ const pattern=/(?:İlk 11:|Galatasaray ilk 11:|İlk 5:|Başlangıç beşi:|Başlangıç altılısı:|İlk altı:)\\s*[^·]*/g;
  const rows=(typeof verifiedArchiveStats!=='undefined'&&Array.isArray(verifiedArchiveStats))
- ?verifiedArchiveStats.filter(row=>(selected==='all'||Number(row[1])===Number(selected))&&pattern.test(row[2])):[];
- pattern.lastIndex=0;
+ ?verifiedArchiveStats.filter(row=>(selected==='all'||Number(row[1])===Number(selected))&&rowPattern.test(row[2])):[];
  const entries=[],seen=new Set();
  rows.forEach(row=>{
   pattern.lastIndex=0;let match;
