@@ -420,6 +420,12 @@ function showWheelLive(data){
 }
 
 function appendPlayerStats(card,x){
+ if(Number(x[2])===5 && x[0]==='2026-12-20' && x[3].includes('Türk Hava Yolları')){
+  const d=document.createElement('details');d.open=true;const t=document.createElement('summary');t.textContent='Maç istatistikleri';d.append(t);
+  for(const line of ['En skorer: Vita Akimova — 22 sayı','Galatasaray hücum: 44 · Blok: 7 · Ace: 1','Setler: 23-25 / 19-25 / 28-30']){const p=document.createElement('p');p.textContent=line;d.append(p)}
+  card.append(d);
+ }
+
  const v=Number(x[2])===4?verifiedVolley[x[0]]:null;
  if(v){
   const det=document.createElement('details'),sum=document.createElement('summary');sum.textContent='Oyuncu istatistikleri';det.open=true;det.append(sum);
