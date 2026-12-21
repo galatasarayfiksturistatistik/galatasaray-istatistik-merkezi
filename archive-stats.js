@@ -65,6 +65,30 @@ function appendVerifiedArchiveStats(card,x){
    details.append(a);
   }
  }
+
+ const branchSourceAccounts={
+  0:[['Galatasaray resmî hesabı','https://x.com/GalatasaraySK']],
+  1:[['Galatasaray Kadın Futbol resmî hesabı','https://x.com/kadinfutbolGS']],
+  2:[['Galatasaray Basketbol resmî hesabı','https://x.com/GSBasketbol']],
+  3:[['Galatasaray Basketbol resmî hesabı','https://x.com/GSBasketbol']],
+  4:[['Galatasaray Voleybol resmî hesabı','https://x.com/GSVoleybol1905']],
+  5:[['Galatasaray Voleybol resmî hesabı','https://x.com/GSVoleybol1905']],
+  6:[['Galatasaray Tekerlekli Sandalye Basketbol resmî hesabı','https://x.com/tsbgalatasaray']]
+ };
+ const sourceTitle=document.createElement('h4');
+ sourceTitle.textContent='Kontrol edilecek resmî X hesapları';
+ details.append(sourceTitle);
+ for(const account of (branchSourceAccounts[Number(x[2])]||[])){
+  const a=document.createElement('a');
+  a.href=account[1];a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=account[0]+' (@'+account[1].split('/').pop()+')';
+  a.style.cssText='display:block;color:#ffd34e;margin:6px 0';
+  details.append(a);
+ }
+ const opponentSource=document.createElement('p');
+ opponentSource.textContent='Rakip takımın resmî X hesabındaki ilk 11 / ilk beş / ilk altı, yedek ve oyuncu değişikliği paylaşımları da maç özelinde ayrıca doğrulanmalıdır.';
+ opponentSource.style.cssText='line-height:1.5;margin:8px 0;color:#ddd';
+ details.append(opponentSource);
  card.append(details);
 }
 verifiedArchiveStats.push(
