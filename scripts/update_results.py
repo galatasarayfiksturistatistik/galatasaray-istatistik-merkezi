@@ -31,6 +31,33 @@ def norm(s):
 def is_gs(name, branch):
     n=norm(name)
     return any(norm(a) in n for a in ALIASES[branch])
+def player_details(event_id, sport):
+    result={}
+    try:
+        data=get_json(f"{BASE}/event/{event_id}/lineups")
+        players=[]
+        for side in ("home","away"):
+            for entry in (data.get(side) or {}).get("players",[]):
+                player=entry.get("player") or {}
+                stats=entry.get("statistics") or {}
+                if player.get("name") and stats:
+                    players.append({"name":player["name"],"side":side,"stats":stats})
+        if players: result["players"]=players
+    except Exception: pass
+    if sport=="football":
+        try:
+            incidents=get_json(f"{BASE}/event/{event_id}/incidents").get("incidents",[])
+            goals=[]
+            for item in incidents:
+                if item.get("incidentType")!="goal": continue
+                player=item.get("player") or {}
+                assist=item.get("assist1") or {}
+                if player.get("name"):
+                    goals.append({"player":player["name"],"assist":assist.get("name"),"minute":item.get("time"),"addedTime":item.get("addedTime"),"ownGoal":item.get("incidentClass")=="ownGoal"})
+            if goals: result["goals"]=goals
+        except Exception: pass
+    return result
+
 def main():
     old={}
     p=Path("results.json")
@@ -55,7 +82,7 @@ def main():
                     if is_gs(team.get("name"),branch): found_ids.add(team.get("id"))
             except Exception as exc: errors.append(str(exc)[:180])
         for team_id in found_ids:
-            for endpoint in ("last/0","next/0"):
+            for endpoint in (tuple(f"last/{i}" for i in range(5)) + ("next/0",)):
                 try:
                     root=get_json(f"{BASE}/team/{team_id}/events/{endpoint}")
                     for event in root.get("events",[]):
@@ -74,11 +101,8 @@ def main():
                         date=datetime.fromtimestamp(ts,ZoneInfo("Europe/Istanbul")).date().isoformat()
                         key=f"{branch}|{date}|{norm(home.get('name'))}|{norm(away.get('name'))}"
                         details={}
-                        if status=="inprogress" and branch<6:
-                            try:
-                                details["statistics"]=get_json(f"{BASE}/event/{event.get('id')}/statistics").get("statistics",[])
-                            except Exception:
-                                pass
+                        if branch<6:
+                            details=player_details(event.get("id"), cfg["sport"])
                         target=live if status=="inprogress" else updates
                         target[key]={"branch":branch,"date":date,"home":home.get("name"),"away":away.get("name"),
                           "homeScore":hs,"awayScore":aw,"competition":tournament,
@@ -91,7 +115,12 @@ def main():
         checks.append({"branch":branch,"name":cfg["name"],"teamsFound":len(found_ids),"finishedResults":branch_events,"errors":errors[:2]})
         time.sleep(.25)
     # Keep previously verified results when a temporary provider outage occurs.
-    merged=dict(old.get("updates",{})); merged.update(updates)
+    merged=dict(old.get("updates",{}))
+    for key,value in updates.items():
+        previous=merged.get(key,{})
+        if not value.get("details") and previous.get("details"):
+            value["details"]=previous["details"]
+        merged[key]=value
     output={"updatedAt":datetime.now(timezone.utc).isoformat(),"updates":merged,"live":live,"checks":checks,
             "note":"Yalnızca sağlayıcı tarafından FINISHED olarak işaretlenen maçlar; skor yoksa kayıt eklenmez."}
     p.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
