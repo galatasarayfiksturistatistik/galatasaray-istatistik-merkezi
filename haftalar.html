@@ -1,0 +1,500 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galatasaray İstatistik Merkezi</title><style>body{background:#141414;color:white;font:16px system-ui;margin:0}header{background:linear-gradient(120deg,#a90020,#e0a000);padding:24px}main{max-width:850px;margin:auto;padding:16px}select,input,button{font:inherit;padding:10px;border-radius:8px;margin:4px;max-width:95%}article{background:#252525;border-left:4px solid #f5bc00;padding:14px;margin:10px 0;border-radius:8px}small{color:#ddd}h1{margin:4px 0}button{cursor:pointer}nav{position:sticky;top:0;z-index:10;background:#242424;display:flex;flex-wrap:wrap;gap:6px;padding:10px}nav a{color:#ffd34e;text-decoration:none;border:1px solid #705c27;border-radius:8px;padding:8px;font-size:14px}section,h2{scroll-margin-top:110px}#backtop{display:block;margin:20px auto;background:#a90020;color:white;border:0}[hidden]{display:none!important}#imagePreview{position:fixed;inset:0;z-index:1000;background:#000e;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#imagePreview .previewBox{background:#202020;border:1px solid #66521c;border-radius:14px;padding:12px;max-width:560px;width:100%;max-height:95vh;overflow:auto}#imagePreview img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:8px}#imagePreview .previewActions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#imagePreview button{background:#a90020;color:#fff;border:0}nav button{background:#292929;color:#ffd34e;border:1px solid #705c27;margin:2px;padding:10px;border-radius:8px}nav button[aria-current="page"]{background:#a90020;color:white}.archive-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.archive-tabs button{background:#292929;color:#ffd34e;border:1px solid #705c27;border-radius:8px;padding:9px 12px;margin:0}.archive-tabs button[aria-pressed="true"]{background:#a90020;color:#fff;border-color:#f5bc00}nav{position:sticky;top:0;z-index:10}#home{scroll-margin-top:100px}nav a[aria-current="page"]{background:#a90020;color:white;border-color:#f5bc00}nav a{display:inline-block;cursor:pointer}/* Navigation uses native fragment links, independently of JavaScript. */
+#fixturePanel,#weekly,#archivePanel,#rounds,#standingsPanel,#resultsPanel{display:none}
+#fixturePanel,#resultsPanel{display:block}
+body:has(#weekly:target) #fixturePanel,body:has(#weekly:target) #resultsPanel,
+body:has(#archivePanel:target) #fixturePanel,
+body:has(#rounds:target) #fixturePanel,body:has(#rounds:target) #resultsPanel,
+body:has(#standingsPanel:target) #fixturePanel,body:has(#standingsPanel:target) #resultsPanel{display:none}
+#weekly:target,#archivePanel:target,#rounds:target,#standingsPanel:target{display:block}
+body:has(#archivePanel:target) #resultsPanel{display:block}
+nav a[aria-current="page"]{background:#a90020;color:white}
+section[id]{scroll-margin-top:115px}
+#fixturePanel{display:none!important}#weekly{display:none!important}#archivePanel{display:none!important}#rounds{display:block!important}#standingsPanel{display:none!important}#resultsPanel{display:none!important}</style><header><div>★ ★ ★ ★ ★</div><h1>Galatasaray İstatistik Merkezi</h1></header><nav aria-label="Bölümler"><a href="./index.html">Fikstür</a><a href="./haftalik.html">Haftalık özet</a><a href="./arsiv.html">Maç arşivi</a><a href="./haftalar.html" aria-current="page">Lig haftaları</a><a href="./puan.html">Puan tabloları</a></nav><main id="home"><div id="imagePreview" hidden><div class="previewBox"><h2 style="text-align:center">Sosyal medya görseli</h2><img id="socialPreview" alt="Galatasaray fikstür sosyal medya görseli önizlemesi"><div class="previewActions"><button id="saveSocialImage" type="button">Görseli indir</button><button id="closeSocialPreview" type="button">Kapat</button></div></div></div><section id="fixturePanel"><h2 id="fixture">Fikstür</h2><label>Branş <select id="branch"></select></label><label>Tarih <input type="date" id="date"></label><p><button id="upcoming">Gelecek maçlar</button><button id="archive">Maç arşivi</button><button id="allgames">Tüm maçlar</button></p><button id="downloadImage" type="button">Sosyal medya görseli (PNG)</button></section><section id="weekly"><h2>Haftalık Galatasaray özeti</h2><p>Bir tarih seç: o tarihin bulunduğu haftanın maçları ve sonuçları aşağıda görünür. Maç olmayan günler listelenmez.</p><label>Hafta seç <input type="date" id="weekdate" required></label> <label>Branş <select id="weekBranch"></select></label><button type="button" id="prevweek">Önceki hafta</button><button type="button" id="nextweek">Sonraki hafta</button><button type="button" id="thisweek">Bu hafta</button><button type="button" id="showweek">Özeti göster</button><p id="weekrange" aria-live="polite"></p><button type="button" id="shareWeek">Haftalık özeti görsel olarak hazırla</button><div id="weekSharePreview" hidden style="background:#252525;border:1px solid #705c27;border-radius:12px;padding:12px;margin:12px 0"></div><div id="weekstats"></div><small>Pazartesi–Pazar arası oynanan kayıtlı maçlar. Skoru eksik maçlar toplamda gösterilir, galibiyet ve mağlubiyete eklenmez. Arşiv eksikse özet de eksik olabilir.</small></section><section id="archivePanel"><h2>Maç arşivi</h2><label>Branş: <select id="archiveBranch"></select></label></section><section id="standingsPanel"><h2>Puan tabloları</h2><label>Branş: <select id="standBranch"></select></label> <div id="standGroupBox" style="margin:14px 0;padding:12px;border:2px solid #f5bc00;border-radius:10px;background:#252525"><label for="standGroup">Lig / Avrupa</label> <select id="standGroup" style="background:#fff;color:#141414;border:2px solid #f5bc00"><option value="all">Tümü</option><option value="Lig">Lig</option><option value="Avrupa">Avrupa</option></select></div><p>Puan cetvelleri bu sayfada doğrudan görüntülenir. Lig ve Avrupa tabloları ayrı ayrı listelenir.</p><div id="standList"></div></section><section id="resultsPanel"><p id="count"></p><section id="games"></section></section><section id="rounds"><h2>Lig haftaları</h2><label>Branş: <select id="roundBranch"></select></label><p>Resmî hafta numarası doğrulanmayan maçlar tarih aralığına göre gösterilir.</p><div id="roundlist"></div></section><a href="./index.html" id="backtop">↑ Fikstüre dön</a></main>
+<script>
+let matchStatsData={};
+const verifiedVolley={
+ '2026-12-19':{players:[['Jean Patry',18],['Efe Mandıracı',15],['Stephen Maar',13]],url:'https://www.galatasaray.org/haber/voleybol/erkek-voleybol/gebze-belediye-spor-0-3-galatasaray-mades/61672'},
+ '2026-12-12':{players:[['Stephen Maar',15],['Jean Patry',13],['Yiğit Savaş Kaplan',10]],url:'https://www.galatasaray.org/haber/voleybol/erkek-voleybol/galatasaray-mades-mobilya-3-0-ibb-spor-kulubu/61618',team:{'Hücum':37,'Blok':8,'Servis':5},detail:'https://efeler.volleystation.com/tr/matches/2602745/?stats_set=2&stats_team=away'}
+};
+
+const branches=['Erkek Futbol','Kadın Futbol','Erkek Basketbol','Kadın Basketbol','Erkek Voleybol','Kadın Voleybol','Tekerlekli Sandalye Basketbol'];
+const games=[
+["2027-01-07","22.15",4,"ACH Volley Ljubljana – Galatasaray Madeş Mobilya","CEV Şampiyonlar Ligi"],
+["2026-12-19","13.00",4,"Gebze Belediyesi Spor 0-3 Galatasaray Madeş Mobilya","SMS Grup Efeler Ligi · Tabii Spor"],
+["2026-10-25","13.00",6,"Karabük Demir Kartal 37-112 Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-08-29","17.00",1,"Galatasaray 0-0 Trabzonspor","Suwen Kadın Futbol Süper Ligi"],
+["2026-09-06","13.00",1,"Hakkarigücü Spor 1-1 Galatasaray","Suwen Kadın Futbol Süper Ligi"],
+["2026-09-13","16.30",1,"Galatasaray 6-0 Ankara BB FOMGET","Suwen Kadın Futbol Süper Ligi"],
+["2026-09-19","17.00",1,"Sultanbeyli Gücü Spor 0-5 Galatasaray","Suwen Kadın Futbol Süper Ligi"],
+["2026-09-26","17.00",1,"Galatasaray 4-1 Amed Sportif Faaliyetler","Suwen Kadın Futbol Süper Ligi"],
+["2026-10-17","14.00",1,"1207 Antalyaspor 0-4 Galatasaray","Suwen Kadın Futbol Süper Ligi"],
+["2026-10-29","20.00",3,"Galatasaray Çağdaş Faktoring 68-78 Kızılyıldız","EuroLeague Women"],
+["2026-11-25","20.00",3,"Galatasaray Çağdaş Faktoring 80-59 Kangoeroes Basket Mechelen","EuroLeague Women"],
+["2026-08-14","21.30",0,"Galatasaray 2-2 Arca Çorum FK","Süper Lig"],
+["2026-08-21","21.30",0,"Erzurumspor FK 0-4 Galatasaray","Süper Lig"],
+["2026-08-29","21.30",0,"Galatasaray 3-2 Göztepe","Süper Lig"],
+["2026-09-04","20.00",0,"Başakşehir 2-3 Galatasaray","Süper Lig"],
+["2026-09-09","22.00",0,"Sporting CP 3-1 Galatasaray","Şampiyonlar Ligi"],
+["2026-09-13","20.00",0,"Galatasaray 1-0 Kocaelispor","Süper Lig"],
+["2026-09-19","20.00",0,"Trabzonspor 4-0 Galatasaray","Süper Lig"],
+["2026-10-02","17.30",0,"Pendikspor 3-3 Galatasaray","Hazırlık maçı"],
+["2026-10-09","20.00",0,"Galatasaray 3-1 Kasımpaşa","Süper Lig"],
+["2026-10-13","22.00",0,"Galatasaray 1-4 Barcelona","Şampiyonlar Ligi"],
+["2026-10-17","16.00",0,"Gençlerbirliği 0-1 Galatasaray","Süper Lig"],
+["2026-10-21","19.45",0,"Lille 2-4 Galatasaray","Şampiyonlar Ligi"],
+["2026-10-26","21.30",0,"Galatasaray 2-1 Fenerbahçe","Süper Lig"],
+["2026-10-30","20.00",0,"Konyaspor 0-4 Galatasaray","Süper Lig"],
+["2026-11-03","20.45",0,"Galatasaray 2-0 VfB Stuttgart","Şampiyonlar Ligi"],
+["2026-10-02","19.00",2,"Pınar Karşıyaka 78-71 Galatasaray MCT Technic","Basketbol Süper Ligi"],
+["2026-10-12","19.00",2,"Galatasaray MCT Technic 88-93 Bursaspor","Basketbol Süper Ligi"],
+["2026-10-18","20.30",2,"Beşiktaş 83-80 Galatasaray MCT Technic","Basketbol Süper Ligi"],
+["2026-10-25","20.30",2,"Galatasaray MCT Technic 102-68 Bordo BK","Basketbol Süper Ligi"],
+["2026-10-31","20.30",2,"Denizli Basket 74-87 Galatasaray MCT Technic","Basketbol Süper Ligi"],
+["2026-11-22","18.00",2,"Galatasaray MCT Technic 81-64 Aliağa Petkim Spor","Basketbol Süper Ligi"],
+["2026-12-05","20.30",2,"Tofaş 59-68 Galatasaray MCT Technic","Basketbol Süper Ligi"],
+["2026-10-06","19.00",2,"Cibona Zagreb 96-76 Galatasaray MCT Technic","Basketbol Şampiyonlar Ligi"],
+["2026-10-20","20.00",2,"Galatasaray MCT Technic 83-77 SIG Strasbourg","Basketbol Şampiyonlar Ligi"],
+["2026-11-04","22.00",2,"Legia Varşova 79-72 Galatasaray MCT Technic","Basketbol Şampiyonlar Ligi"],
+["2026-11-18","20.00",2,"Galatasaray MCT Technic 88-81 Legia Varşova","Basketbol Şampiyonlar Ligi"],
+["2026-10-17","16.00",4,"Halkbank 3-1 Galatasaray Madeş Mobilya","Efeler Ligi"],
+["2026-10-24","13.00",4,"Galatasaray Madeş Mobilya 3-0 Akedaş Onikişubat Bld.","Efeler Ligi"],
+["2026-10-27","16.30",4,"Sungurlu Belediyespor 1-3 Galatasaray Madeş Mobilya","Efeler Ligi"],
+["2026-10-31","19.00",4,"Galatasaray Madeş Mobilya 3-0 Sultanbeyli Belediyespor","Efeler Ligi"],
+["2026-11-07","14.00",4,"İstanbul Gençlik Spor 1-3 Galatasaray Madeş Mobilya","Efeler Ligi"],
+["2026-11-11","19.00",4,"Galatasaray Madeş Mobilya 3-0 Gebze Belediyesi Spor","Kupa Voley"],
+["2026-11-14","19.00",4,"Galatasaray Madeş Mobilya 2-3 Fenerbahçe Medicana","Efeler Ligi"],
+["2026-11-21","16.00",4,"Ziraat Bankkart 3-0 Galatasaray Madeş Mobilya","Efeler Ligi"],
+["2026-11-25","Belirli değil",5,"PGE Budowlani Łódź 1-3 Galatasaray Daikin","CEV Şampiyonlar Ligi"],
+["2026-12-03","19.00",5,"Galatasaray Daikin 3-1 VfB Suhl Thüringen","CEV Şampiyonlar Ligi"],
+["2026-10-23","Belirli değil",1,"Galatasaray 22-0 Şile Bilgidoğa","Suwen Kadın Futbol Süper Ligi"],
+["2026-10-28","Belirli değil",1,"Yüksekova 1-1 Galatasaray","Suwen Kadın Futbol Süper Ligi"],
+["2026-11-01","Belirli değil",1,"Galatasaray 3-1 Safi MCL Bentonit Ünye","Suwen Kadın Futbol Süper Ligi"],
+["2026-11-07","Belirli değil",1,"Fenerbahçe ARSAVEV 1-0 Galatasaray","Suwen Kadın Futbol Süper Ligi"],
+["2026-11-14","13.00",1,"Galatasaray 4-1 Karademir Grup Kayseri Kadın FK","Suwen Kadın Futbol Süper Ligi"],
+["2026-10-15","20.00",3,"Galatasaray Çağdaş Faktoring 66-84 Beretta Famila Schio","EuroLeague Women"],
+["2026-10-22","Belirli değil",3,"Kangoeroes Basket Mechelen 50-77 Galatasaray Çağdaş Faktoring","EuroLeague Women"],
+["2026-11-04","22.00",3,"Beretta Famila Schio 51-68 Galatasaray Çağdaş Faktoring","EuroLeague Women"],
+["2026-10-04","14.00",3,"İstanbul Gençlik Spor 83-84 Galatasaray Çağdaş Faktoring","Kadınlar Basketbol Süper Ligi"],
+["2026-10-11","14.00",3,"Galatasaray Çağdaş Faktoring 85-62 Çimsa ÇBK Mersin","Kadınlar Basketbol Süper Ligi"],
+["2026-10-18","14.00",3,"Emlak Konut 67-73 Galatasaray Çağdaş Faktoring","Kadınlar Basketbol Süper Ligi"],
+["2026-10-25","14.00",3,"Galatasaray Çağdaş Faktoring 77-71 Nesibe Aydın","Kadınlar Basketbol Süper Ligi"],
+["2026-11-01","16.00",3,"Melikgazi Kayseri Basketbol 85-65 Galatasaray Çağdaş Faktoring","Kadınlar Basketbol Süper Ligi"],
+["2026-11-07","14.00",3,"Galatasaray Çağdaş Faktoring 83-61 Beşiktaş BOA","Kadınlar Basketbol Süper Ligi"],
+["2026-11-21","18.00",3,"Turgutlu Belediyespor 41-102 Galatasaray Çağdaş Faktoring","Kadınlar Basketbol Süper Ligi"],
+["2026-11-28","19.00",3,"Galatasaray Çağdaş Faktoring 73-69 Fenerbahçe Tarfin","Kadınlar Basketbol Süper Ligi"],
+["2026-12-05","14.00",3,"BOTAŞ 67-97 Galatasaray Çağdaş Faktoring","Kadınlar Basketbol Süper Ligi"],
+["2026-10-31","15.00",6,"Galatasaray Fuzul 82-53 Gazişehir Gaziantep","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-11-07","14.00",6,"Bağcılar Belediyesi 62-80 Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-11-09","13.00",6,"Galatasaray Fuzul 90-46 Şanlıurfa BB","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-11-21","13.00",6,"TSK Rehabilitasyon Merkezi 30-73 Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-11-28","15.00",6,"Galatasaray Fuzul 85-43 İzmir Büyükşehir Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-12-05","13.00",6,"Ordu B.Ş.B 47-83 Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-10-04","19.00",5,"Türk Hava Yolları 3-2 Galatasaray Daikin","Sultanlar Ligi"],
+["2026-10-11","13.00",5,"Galatasaray Daikin 3-1 Nilüfer Belediyespor Eker","Sultanlar Ligi"],
+["2026-10-14","16.00",5,"Aras Kargo 3-2 Galatasaray Daikin","Sultanlar Ligi"],
+["2026-10-18","19.00",5,"Galatasaray Daikin 3-1 İlbank","Sultanlar Ligi"],
+["2026-10-25","14.00",5,"VakıfBank 3-0 Galatasaray Daikin","Sultanlar Ligi"],
+["2026-11-01","19.00",5,"Galatasaray Daikin 0-3 Fenerbahçe Medicana","Sultanlar Ligi"],
+["2026-11-04","16.30",5,"Manisa BBSK 0-3 Galatasaray Daikin","Sultanlar Ligi"],
+["2026-11-08","14.00",5,"Galatasaray Daikin 3-1 Beşiktaş","Sultanlar Ligi"],
+["2026-11-15","16.00",5,"Göztepe 1-3 Galatasaray Daikin","Sultanlar Ligi"],
+["2026-11-22","13.00",5,"Galatasaray Daikin 3-1 Zeren Spor","Sultanlar Ligi"],
+["2026-11-29","18.00",5,"Eczacıbaşı 3-0 Galatasaray Daikin","Sultanlar Ligi"],
+["2026-12-06","16.00",5,"Galatasaray Daikin 3-0 Kuzeyboru","Sultanlar Ligi"],
+["2026-12-04","20.00",0,"Galatasaray 3-2 Çaykur Rizespor","Süper Lig"],
+["2026-11-30","21.00",0,"Beşiktaş 1-1 Galatasaray","Süper Lig"],
+["2026-11-24","20.45",0,"Galatasaray 1-0 Aston Villa","Şampiyonlar Ligi"],
+["2026-11-21","16.00",0,"Galatasaray 2-1 Samsunspor","Süper Lig"],
+["2026-11-07","19.00",0,"Galatasaray 4-3 Amed Sportif","Süper Lig"],
+["2026-11-28","19.00",4,"Galatasaray Madeş Mobilya 3-0 Gaziantep Gençlik Spor","Efeler Ligi"],
+["2026-11-08","18.00",2,"Galatasaray MCT Technic 90-81 Esenler Erokspor","Basketbol Süper Ligi"],
+["2026-11-14","18.00",2,"Glint Körfez Basket 82-81 Galatasaray MCT Technic","Basketbol Süper Ligi"],
+["2026-12-05","Belirli değil",4,"ON Hotels Alanya Bld. 3-2 Galatasaray Madeş Mobilya","Efeler Ligi"],
+["2026-12-08","20.00",4,"Galatasaray Madeş Mobilya 3-0 Panathinaikos","CEV Şampiyonlar Ligi · TRT Spor Yıldız"],
+["2026-12-08","23.00",0,"AEK 3-3 Galatasaray","Şampiyonlar Ligi"],
+["2026-12-09","13.00",1,"Haymana 1-2 Galatasaray","Kadın Futbol Süper Ligi"],
+["2026-12-09","19.00",3,"Fenerbahçe Tarfin 76-72 Galatasaray Çağdaş Faktoring","Cumhurbaşkanlığı Kadınlar Basketbol Kupası"],
+["2026-12-12","15.00",6,"Galatasaray Fuzul 95-86 Amed Spor","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2026-12-12","19.00",0,"Eyüpspor 0-4 Galatasaray","Süper Lig"],
+["2026-12-12","20.30",2,"Galatasaray MCT Technic 63-84 Anadolu Efes","Basketbol Süper Ligi"],
+["2026-12-13","13.00",1,"Galatasaray 2-0 Beşiktaş","Suwen Kadın Futbol Süper Ligi"],
+["2026-12-13","15.00",3,"Galatasaray Çağdaş Faktoring 103-56 OGM Ormanspor","Kadınlar Basketbol Süper Ligi"],
+["2026-12-15","19.00",5,"Galatasaray Daikin 3-0 C.S.O. Voluntari 2005","CEV Şampiyonlar Ligi"],
+["2026-12-19","13.00",4,"Gebze Belediyesi Spor 0-3 Galatasaray Madeş Mobilya","Efeler Ligi · Tabii Spor"],
+["2026-12-19","19.00",0,"Galatasaray 1-1 Corendon Alanyaspor","Süper Lig"],
+['2026-12-19','12.30',6,'Beşiktaş Viennalife 58-68 Galatasaray Fuzul','Tekerlekli Sandalye Basketbol Süper Ligi'],
+['2026-12-19','15.00',1,'Bakırköy Kadın Futbol 1-4 Galatasaray','Suwen Kadın Futbol Süper Ligi · GSPlus / Galatasaray YouTube'],
+['2026-12-23','20.30',0,'Galatasaray – Muşspor','Türkiye Kupası · ATV'],
+['2026-12-25','17.00',3,'Galatasaray Çağdaş Faktoring – BOTAŞ','Kadınlar Türkiye Kupası · HT Spor'],
+['2026-12-26','15.30',2,'Galatasaray MCT Technic – Türk Telekom','Basketbol Süper Ligi · beIN Sports 5'],
+['2026-12-26','19.00',4,'Galatasaray Madeş Mobilya – Spor Toto','Efeler Ligi · TRT Spor Yıldız'],
+['2026-12-30','18.30',3,'Galatasaray Çağdaş Faktoring – İstanbul Gençlik','Kadınlar Basketbol Süper Ligi · TBF TV'],
+['2027-01-03','Belirli değil',5,'Nilüfer Belediyespor Eker – Galatasaray Daikin','Sultanlar Ligi'],
+['2026-12-12','16.00',4,'Galatasaray Madeş Mobilya 3-0 İBB Spor Kulübü','Efeler Ligi'],
+['2026-12-12','13.00',5,'Galatasaray Daikin 3-0 Sinnada Hotels Afyon Belediye Yüntaş','Sultanlar Ligi'],
+['2026-12-18','19.00',2,'Trabzonspor 80-78 Galatasaray MCT Technic','Basketbol Süper Ligi'],
+['2026-12-15','22.00',2,'SIG Strasbourg 88-95 Galatasaray MCT Technic','Basketbol Şampiyonlar Ligi · Tamamlandı'],
+['2026-12-20','19.00',5,'Galatasaray Daikin 0-3 Türk Hava Yolları','Vodafone Sultanlar Ligi · TRT Spor Yıldız'],
+['2026-12-22','16.30',4,'Galatasaray Madeş Mobilya – Altekma','Efeler Ligi · TRT Spor Yıldız'],
+['2026-12-23','20.00',2,'Galatasaray MCT Technic – Cibona Zagreb','Basketbol Şampiyonlar Ligi'],
+['Belirli değil','Belirli değil',1,'Galatasaray – Giresun Sanayispor','Suwen Kadın Futbol Süper Ligi · 15. hafta'],
+['2026-12-26','15.00',6,'Galatasaray Fuzul – Fenerbahçe İstanbul Jet','Tekerlekli Sandalye Basketbol Süper Ligi'],["2027-01-02","14.00",6,"İskenderun Belediyesi – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-01-10","13.00",6,"Pamukkale Belediyesi – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-01-16","15.00",6,"Galatasaray Fuzul – KKTC Vakıflar","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-02-06","15.00",6,"Galatasaray Fuzul – Karabük Demir Kartal","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-02-13","13.00",6,"Gazişehir Gaziantep – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-02-20","15.00",6,"Galatasaray Fuzul – Bağcılar Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-02-27","13.00",6,"Şanlıurfa Büyükşehir Belediyesi – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-03-06","15.00",6,"Galatasaray Fuzul – TSK Rehabilitasyon Merkezi","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-03-20","14.00",6,"İzmir Büyükşehir Belediyesi – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-03-27","13.00",6,"Galatasaray Fuzul – Ordu Büyükşehir Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-04-03","13.00",6,"Amed Spor – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-04-10","15.00",6,"Galatasaray Fuzul – Beşiktaş Viennalife","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-04-18","12.00",6,"Fenerbahçe İstanbul Jet – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-04-24","15.00",6,"Galatasaray Fuzul – İskenderun Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-05-01","15.00",6,"Galatasaray Fuzul – Pamukkale Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
+["2027-05-08","13.00",6,"KKTC Vakıflar – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"]];
+
+// Resmî Avrupa kupası fikstürleri; saatler Türkiye saatidir.
+const europeanFixtures=[
+['2027-01-07','22.15',4,'ACH Volley Ljubljana – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi'],
+['2027-01-13','21.00',5,'VfB Suhl Thüringen – Galatasaray Daikin','CEV Şampiyonlar Ligi'],
+['2027-01-19','20.45',0,'Galatasaray – Feyenoord','UEFA Şampiyonlar Ligi'],
+['2027-01-21','20.00',4,'Galatasaray Madeş Mobilya – Berlin Recycling Volleys','CEV Şampiyonlar Ligi'],
+['2027-01-27','23.00',0,'Paris Saint-Germain – Galatasaray','UEFA Şampiyonlar Ligi'],
+['2027-01-27','20.00',4,'Galatasaray Madeş Mobilya – ACH Volley Ljubljana','CEV Şampiyonlar Ligi'],
+['2027-01-28','19.00',5,'Galatasaray Daikin – PGE Budowlani Łódź','CEV Şampiyonlar Ligi'],
+['2027-02-03','20.00',5,'C.S.O. Voluntari 2005 – Galatasaray Daikin','CEV Şampiyonlar Ligi'],
+['2027-02-10','21.00',4,'Panathinaikos – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi'],
+['2027-02-17','21.00',4,'Berlin Recycling Volleys – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi']
+];
+europeanFixtures.forEach(m=>{if(!games.some(x=>x[0]===m[0]&&x[2]===m[2]&&x[3]===m[3]))games.push(m);});
+const b=document.getElementById('branch'),d=document.getElementById('date'),g=document.getElementById('games');
+const archiveBranch=document.getElementById('archiveBranch');
+b.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>b.add(new Option(v,i)));
+archiveBranch.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>archiveBranch.add(new Option(v,i)));
+archiveBranch.addEventListener('change',()=>{b.value=archiveBranch.value;render()});
+const wd=document.getElementById('weekdate');
+const weekBranch=document.getElementById('weekBranch');
+weekBranch.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>weekBranch.add(new Option(v,String(i))));weekBranch.onchange=weekly;
+function weekBranchOK(x){return weekBranch.value==='all'||Number(x[2])===Number(weekBranch.value)}
+function iso(d){return d.toISOString().slice(0,10)}
+function weekStart(date){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d}
+function outcome(x){let m=x[3].match(/(\d+)\s*[-–:]\s*(\d+)/);if(!m)return 'u';let home=/galatasaray/i.test(x[3].slice(0,m.index)),away=/galatasaray/i.test(x[3].slice(m.index+m[0].length));if(home===away)return 'u';let n=+m[1],o=+m[2];if(away)[n,o]=[o,n];return n===o?'d':n>o?'w':'l'}
+function counts(items){let a={w:0,l:0,d:0,u:0};items.forEach(x=>a[outcome(x)]++);return a}
+function weekly(){
+const preview=document.getElementById('weekSharePreview');preview.hidden=true;preview.replaceChildren();
+let selected=wd.value||today();if(!/^\d{4}-\d{2}-\d{2}$/.test(selected))return;
+let start=weekStart(selected),end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
+let fmt=d=>d.toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('weekrange').textContent=fmt(start)+' – '+fmt(end);
+let list=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)!=='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+let el=document.getElementById('weekstats');el.replaceChildren();
+let a=counts(list);
+let stats=document.createElement('article');stats.style.cssText='border:2px solid #f5bc00;text-align:center';stats.innerHTML='<h3>Haftanın toplamı</h3><p><b>'+list.length+' maç</b></p><p>🟢 '+a.w+' galibiyet · 🔴 '+a.l+' mağlubiyet · 🟡 '+a.d+' beraberlik</p>';if(a.u)stats.append(' · '+a.u+' skor eksik');el.append(stats);
+let heading=document.createElement('h3');heading.textContent='Maçlar ve sonuçları';el.append(heading);
+if(!list.length){let p=document.createElement('p');p.textContent='Bu haftada kayıtlı oynanmış maç yok.';el.append(p)}
+for(let i=0;i<7;i++){let date=new Date(start);date.setUTCDate(date.getUTCDate()+i);let day=iso(date),items=list.filter(x=>x[0]===day);if(!items.length)continue;
+let h=document.createElement('h4');h.textContent=date.toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});el.append(h);
+items.forEach(x=>{let card=document.createElement('article'),p=document.createElement('small');p.textContent=branches[x[2]]+' · '+x[4];card.append(p);let title=document.createElement('p');title.textContent=x[3];card.append(title);let r=document.createElement('b');let k=outcome(x);r.textContent={w:'🟢 Galibiyet',l:'🔴 Mağlubiyet',d:'🟡 Beraberlik',u:'Skor eksik'}[k];card.append(r);el.append(card)})}
+// İlk hafta dahil seçilen haftanın henüz oynanmamış maçlarını da göster.
+let upcoming=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+if(upcoming.length){
+ const h=document.createElement('h3');h.textContent='Haftanın oynanacak maçları';el.append(h);
+ upcoming.forEach(x=>{const card=document.createElement('article'),meta=document.createElement('small'),p=document.createElement('p');meta.textContent=branches[x[2]]+' · '+x[0].split('-').reverse().join('.')+' · '+x[1]+' · '+x[4];p.textContent=x[3];card.append(meta,p);el.append(card)});
+}
+let details=document.createElement('details');let summary=document.createElement('summary');summary.textContent='Branşlara göre dağılım';details.append(summary);branches.forEach((v,i)=>{let sub=list.filter(x=>x[2]===i),c=counts(sub);let p=document.createElement('p');p.textContent=v+': '+sub.length+' maç · '+c.w+' galibiyet · '+c.l+' mağlubiyet · '+c.d+' beraberlik'+(c.u?' · '+c.u+' skor eksik':'');details.append(p)});el.append(details);
+}
+let mode="fixture"; function today(){let p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>p.find(v=>v.type===k).value).join("-")} function render(){weekly();archiveBranch.value=b.value;g.replaceChildren();let list=games.filter(x=>{const status=outcome(x);const statusOK=mode==="archive"?status!=="u":mode==="upcoming"?status==="u":true;const branchOK=b.value==="all"||Number(x[2])===Number(b.value);const dateOK=!d.value||x[0]===d.value;return statusOK&&branchOK&&dateOK}).sort((a,b)=>{const playedA=outcome(a)!=="u",playedB=outcome(b)!=="u";if(mode==="archive")return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);if(mode==="fixture"||mode==="all"){if(playedA!==playedB)return playedA?1:-1;if(playedA)return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);}return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);});document.getElementById('count').textContent=list.length+' maç';if(!list.length)g.textContent='Bu seçimde kayıtlı maç yok.';list.forEach(x=>{let a=document.createElement('article');let h=document.createElement('strong');h.textContent=x[3];a.append(h);if(outcome(x)!=='u'){let status=document.createElement('p');status.textContent='Resmî skor kaydı bulunan maç · Arşiv';status.style.color='#f5bc00';a.append(status)}else{let status=document.createElement('p');status.textContent='Skor doğrulanmadı · Tamamlandı olarak arşivlenmedi';status.style.color='#f5bc00';a.append(status)}let p=document.createElement('p');p.textContent=(/^\d{4}-\d{2}-\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'belli değil')+' · '+(/belirli değil/i.test(x[1])?'belli değil':x[1]);a.append(p);let s=document.createElement('small');s.textContent=branches[x[2]]+' · '+x[4];a.append(s);appendPlayerStats(a,x);if(x[0]==='2026-12-20'&&x[2]===5&&x[3].includes('Türk Hava Yolları')){let link=document.createElement('a');link.href='https://sultanlar.volleystation.com/tr/phase-6225-lig-etabi/matches/2602782/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Maç skoru ve istatistikleri (VolleyStation)';link.style.cssText='display:block;color:#ffd34e;margin-top:10px';a.append(link)}g.append(a)})}document.getElementById("upcoming").onclick=()=>{mode="upcoming";render()};document.getElementById("archive").onclick=()=>{mode="archive";render()};document.getElementById("allgames").onclick=()=>{mode="all";render()};wd.addEventListener("input",weekly);wd.addEventListener("change",weekly);wd.addEventListener("blur",weekly);document.getElementById("showweek").onclick=()=>{weekly();document.getElementById("weekrange").scrollIntoView({behavior:"smooth",block:"center"})};function shiftWeek(n){let t=weekStart(wd.value||today());t.setUTCDate(t.getUTCDate()+n*7);wd.value=iso(t);weekly()}document.getElementById("prevweek").onclick=()=>shiftWeek(-1);document.getElementById("nextweek").onclick=()=>shiftWeek(1);document.getElementById("thisweek").onclick=()=>{wd.value=today();weekly()};wd.value=today();b.onchange=render;d.onchange=render;d.oninput=render;archiveBranch.value=b.value;render();
+const roundBranch=document.getElementById('roundBranch');
+roundBranch.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>roundBranch.add(new Option(v,i)));
+function renderRounds(){
+const target=document.getElementById('roundlist');target.replaceChildren();
+const plan=[
+{league:'Trendyol Süper Lig · 2026-27 ikinci devre',rounds:[
+[17,'Gaziantep FK – Galatasaray','15 Ocak 2027','20.00'],[18,'Çorum FK – Galatasaray','Belirli değil','Belirli değil'],[19,'Galatasaray – Erzurumspor','Belirli değil','Belirli değil'],[20,'Göztepe – Galatasaray','Belirli değil','Belirli değil'],[21,'Galatasaray – Başakşehir','Belirli değil','Belirli değil'],[22,'Kocaelispor – Galatasaray','Belirli değil','Belirli değil'],[23,'Galatasaray – Trabzonspor','Belirli değil','Belirli değil'],[24,'Kasımpaşa – Galatasaray','Belirli değil','Belirli değil'],[25,'Galatasaray – Gençlerbirliği','Belirli değil','Belirli değil'],[26,'Fenerbahçe – Galatasaray','Belirli değil','Belirli değil'],[27,'Galatasaray – Konyaspor','Belirli değil','Belirli değil'],[28,'Amed Sportif Faaliyetler – Galatasaray','Belirli değil','Belirli değil'],[29,'Samsunspor – Galatasaray','Belirli değil','Belirli değil'],[30,'Galatasaray – Beşiktaş','Belirli değil','Belirli değil'],[31,'Çaykur Rizespor – Galatasaray','Belirli değil','Belirli değil'],[32,'Galatasaray – Eyüpspor','Belirli değil','Belirli değil'],[33,'Corendon Alanyaspor – Galatasaray','Belirli değil','Belirli değil'],[34,'Galatasaray – Gaziantep FK','Belirli değil','Belirli değil']
+]},
+{league:'Suwen Kadın Futbol Süper Ligi · 2026-27 ikinci devre',firstHalfRemaining:[[15,'Galatasaray – Giresun Sanayispor','23 Aralık 2026','13.00']],rounds:[
+[16,'Giresun Sanayi SK – Galatasaray','Belirli değil','Belirli değil'],[17,'Galatasaray – Bakırköy Kadın SK','Belirli değil','Belirli değil'],[18,'Beşiktaş – Galatasaray','Belirli değil','Belirli değil'],[19,'Galatasaray – Haymana Spor','Belirli değil','Belirli değil'],[20,'Kayseri Kadın FK – Galatasaray','Belirli değil','Belirli değil'],[21,'Galatasaray – Fenerbahçe arsaVev','Belirli değil','Belirli değil'],[22,'Safi MCL Bentonit Ünye – Galatasaray','Belirli değil','Belirli değil'],[23,'Galatasaray – Yüksekova SK','Belirli değil','Belirli değil'],[24,'Şile Bilgidoğa – Galatasaray','Belirli değil','Belirli değil'],[25,'Galatasaray – 1207 Antalyaspor Kadın FK','Belirli değil','Belirli değil'],[26,'Amed Sportif Faaliyetler – Galatasaray','Belirli değil','Belirli değil'],[27,'Galatasaray – Sultanbeyli Gücü Spor','Belirli değil','Belirli değil'],[28,'Ankara BB FOMGET – Galatasaray','Belirli değil','Belirli değil'],[29,'Galatasaray – Hakkarigücü Spor','Belirli değil','Belirli değil'],[30,'Trabzonspor – Galatasaray','Belirli değil','Belirli değil']
+]},
+{league:'Türkiye Sigorta Basketbol Süper Ligi · 2026-27 ikinci devre',firstHalfRemaining:[[13,'Galatasaray MCT Technic – Türk Telekom','26 Aralık 2026','15.30']],rounds:[
+[16,'Glint Çayırova Belediyesi – Galatasaray MCT Technic','16 Ocak 2027','18.00'],[17,'Galatasaray MCT Technic – Karşıyaka','23 Ocak 2027','Belirli değil'],[18,'Bursaspor – Galatasaray MCT Technic','30 Ocak 2027','Belirli değil'],[19,'Beşiktaş GAIN – Galatasaray MCT Technic','6 Şubat 2027','Belirli değil'],[20,'Galatasaray MCT Technic – Pizzabulls Bordo BK','13 Şubat 2027','Belirli değil'],[21,'Yukatel Denizli Basket – Galatasaray MCT Technic','6 Mart 2027','Belirli değil'],[22,'Galatasaray MCT Technic – Esenler Erokspor','13 Mart 2027','Belirli değil'],[23,'Biotekno Körfez Basket – Galatasaray MCT Technic','20 Mart 2027','Belirli değil'],[24,'Galatasaray MCT Technic – Aliağa Petkim Spor','27 Mart 2027','Belirli değil'],[25,'Tofaş – Galatasaray MCT Technic','3 Nisan 2027','Belirli değil'],[26,'Galatasaray MCT Technic – Anadolu Efes','10 Nisan 2027','Belirli değil'],[27,'Trabzonspor – Galatasaray MCT Technic','17 Nisan 2027','Belirli değil'],[28,'Türk Telekom – Galatasaray MCT Technic','24 Nisan 2027','Belirli değil'],[29,'Galatasaray MCT Technic – Fenerbahçe Tarfin','1 Mayıs 2027','Belirli değil'],[30,'Bahçeşehir Koleji – Galatasaray MCT Technic','8 Mayıs 2027','Belirli değil']
+]},
+{league:'Halkbank Kadınlar Basketbol Süper Ligi · 2026-27 ikinci devre',rounds:[
+[13,'Galatasaray Çağdaş Faktoring – İstanbul Gençlik Spor','30 Aralık 2026','18.30'],[14,'Çimsa ÇBK Mersin – Galatasaray Çağdaş Faktoring','3 Ocak 2027','14.00'],[15,'Galatasaray Çağdaş Faktoring – Emlak Konut','9 Ocak 2027','15.00'],[16,'Nesibe Aydın – Galatasaray Çağdaş Faktoring','16 Ocak 2027','16.00'],[17,'Galatasaray Çağdaş Faktoring – Melikgazi Kayseri Basketbol','23 Ocak 2027','15.00'],[18,'Beşiktaş BOA – Galatasaray Çağdaş Faktoring','31 Ocak 2027','17.00'],[19,'Galatasaray Çağdaş Faktoring – Turgutlu Belediyespor','6 Şubat 2027','15.00'],[20,'Fenerbahçe Tarfin – Galatasaray Çağdaş Faktoring','20 Şubat 2027','14.00'],[21,'Galatasaray Çağdaş Faktoring – BOTAŞ','27 Şubat 2027','15.00'],[22,'OGM Ormanspor – Galatasaray Çağdaş Faktoring','6 Mart 2027','16.00']
+]},
+{league:'SMS Grup Efeler Ligi · 2026-27 ikinci devre',firstHalfRemaining:[[12,'Galatasaray Madeş Mobilya – Altekma','22 Aralık 2026','16.30'],[13,'Galatasaray Madeş Mobilya – Spor Toto','26 Aralık 2026','19.00']],rounds:[
+[14,'Galatasaray Madeş Mobilya – Halkbank','11 Ocak 2027','19.00'],[15,'Akedaş Onikişubat Belediyespor – Galatasaray Madeş Mobilya','17 Ocak 2027','16.00'],[16,'Galatasaray Madeş Mobilya – Sungurlu Belediyespor','Belirli değil','Belirli değil'],[17,'Sultanbeyli Belediyespor – Galatasaray Madeş Mobilya','Belirli değil','Belirli değil'],[18,'Galatasaray Madeş Mobilya – İstanbul Gençlik Spor','Belirli değil','Belirli değil'],[19,'Fenerbahçe Medicana – Galatasaray Madeş Mobilya','Belirli değil','Belirli değil'],[20,'Galatasaray Madeş Mobilya – Ziraat Bankkart','Belirli değil','Belirli değil'],[21,'Gaziantep Gençlik Spor – Galatasaray Madeş Mobilya','Belirli değil','Belirli değil'],[22,'Galatasaray Madeş Mobilya – On Hotels Alanya Belediyespor','Belirli değil','Belirli değil'],[23,'İBB Spor Kulübü – Galatasaray Madeş Mobilya','Belirli değil','Belirli değil'],[24,'Galatasaray Madeş Mobilya – Gebze Belediyespor','Belirli değil','Belirli değil'],[25,'Altekma – Galatasaray Madeş Mobilya','Belirli değil','Belirli değil'],[26,'Spor Toto – Galatasaray Madeş Mobilya','Belirli değil','Belirli değil']
+]},
+{league:'Vodafone Sultanlar Ligi · 2026-27 ikinci devre',rounds:[
+[15,'Nilüfer Belediyespor Eker – Galatasaray Daikin','3 Ocak 2027','16.00'],[16,'Galatasaray Daikin – Aras Kargo','9 Ocak 2027','13.00'],[17,'İlbank – Galatasaray Daikin','Belirli değil','Belirli değil'],[18,'Galatasaray Daikin – VakıfBank','Belirli değil','Belirli değil'],[19,'Fenerbahçe Medicana – Galatasaray Daikin','Belirli değil','Belirli değil'],[20,'Galatasaray Daikin – Manisa Büyükşehir Belediyespor','Belirli değil','Belirli değil'],[21,'Beşiktaş – Galatasaray Daikin','Belirli değil','Belirli değil'],[22,'Galatasaray Daikin – Göztepe Yuppo','Belirli değil','Belirli değil'],[23,'Zeren Spor – Galatasaray Daikin','Belirli değil','Belirli değil'],[24,'Galatasaray Daikin – Eczacıbaşı Peron İstanbul','Belirli değil','Belirli değil'],[25,'Kuzeyboru – Galatasaray Daikin','Belirli değil','Belirli değil'],[26,'Galatasaray Daikin – Sinnada Hotels Afyon Belediye Yüntaş','Belirli değil','Belirli değil']
+]},
+{league:'Tekerlekli Sandalye Basketbol Süper Ligi · 2026-27 ikinci devre',firstHalfRemaining:[[10,"Galatasaray Fuzul – Fenerbahçe İstanbul Jet","26 Aralık 2026","15.00"],[11,"İskenderun Belediyesi – Galatasaray Fuzul","2 Ocak 2027","14.00"],[12,"Pamukkale Belediyesi – Galatasaray Fuzul","10 Ocak 2027","13.00"],[13,"Galatasaray Fuzul – KKTC Vakıflar","16 Ocak 2027","15.00"]],rounds:[[14,"Galatasaray Fuzul – Karabük Demir Kartal","6 Şubat 2027","15.00"],[15,"Gazişehir Gaziantep – Galatasaray Fuzul","13 Şubat 2027","13.00"],[16,"Galatasaray Fuzul – Bağcılar Belediyesi","20 Şubat 2027","15.00"],[17,"Şanlıurfa Büyükşehir Belediyesi – Galatasaray Fuzul","27 Şubat 2027","13.00"],[18,"Galatasaray Fuzul – TSK Rehabilitasyon Merkezi","6 Mart 2027","15.00"],[19,"İzmir Büyükşehir Belediyesi – Galatasaray Fuzul","20 Mart 2027","14.00"],[20,"Galatasaray Fuzul – Ordu Büyükşehir Belediyesi","27 Mart 2027","13.00"],[21,"Amed Spor – Galatasaray Fuzul","3 Nisan 2027","13.00"],[22,"Galatasaray Fuzul – Beşiktaş Viennalife","10 Nisan 2027","15.00"],[23,"Fenerbahçe İstanbul Jet – Galatasaray Fuzul","18 Nisan 2027","12.00"],[24,"Galatasaray Fuzul – İskenderun Belediyesi","24 Nisan 2027","15.00"],[25,"Galatasaray Fuzul – Pamukkale Belediyesi","1 Mayıs 2027","15.00"],[26,"KKTC Vakıflar – Galatasaray Fuzul","8 Mayıs 2027","13.00"]]}
+
+];
+// Lig haftalarındaki bilinen eşleşmeleri fikstüre de aktar.
+const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const dateISO=v=>{const m=String(v||'').match(/^(\d{1,2}) (\S+) (\d{4})$/);if(!m)return 'belli değil';const month=monthNames.indexOf(m[2]);return month<0?'belli değil':m[3]+'-'+String(month+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
+const normTeam=v=>String(v).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+// Bilinen lig eşleşmelerini fikstürle eşleştir; bilinmeyen tarih/saat uydurma.
+plan.forEach((entry,i)=>{
+ const league=entry.league.split(' · ')[0];
+ const entries=[...(entry.firstHalfRemaining||[]),...entry.rounds];
+ entries.forEach(([n,match,date,time])=>{
+  
+  const d=dateISO(date);if(d!=='belli değil'&&d<today())return;
+  const parts=match.split(' – ');if(parts.length!==2)return;
+  const home=parts[0].toLowerCase().includes('galatasaray');
+  const opponent=parts.find(t=>!t.toLowerCase().includes('galatasaray'));
+  const key=normTeam(opponent||'');if(!key)return;
+  const exists=games.some(x=>{
+   if(x[2]!==i)return false;
+   const name=normTeam(x[3]);const sameOpponent=name.includes(key);
+   const sameHome=x[3].toLocaleLowerCase('tr-TR').startsWith('galatasaray')===home;
+   return sameOpponent&&sameHome;
+  });
+  if(!exists)games.push([d,!time||/belirli değil|belli değil/i.test(time)?'belli değil':time,i,match,league,2027]);
+ });
+});
+branches.forEach((branch,i)=>{
+if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
+if(plan[i].firstHalfRemaining&&plan[i].firstHalfRemaining.length){
+const first=document.createElement('section'),fh=document.createElement('h3');fh.textContent=branch+' · 2026-27 1. DEVRE (KALAN MAÇLAR)';first.append(fh);
+plan[i].firstHalfRemaining.forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent='1. Devre · '+n+'. hafta';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);first.append(card)});
+target.append(first);
+}
+const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · 2026-27 2. DEVRE';section.append(h);
+if(!plan[i].rounds.length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
+plan[i].rounds.forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Maç':n+'. hafta');card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);section.append(card)});
+target.append(section);
+});
+}
+roundBranch.onchange=renderRounds;
+window.gimRenderTab=function(tab){
+ if(tab==='fixture'||tab==='archive'){mode=tab==='archive'?'archive':'fixture';b.value='all';d.value='';render()}
+ if(tab==='weekly')weekly();
+ if(tab==='rounds')renderRounds();
+ if(tab==='standings')renderStandings();
+};
+window.gimRenderTab('rounds');
+let socialImageUrl='';
+function buildSocialImage(){
+ const list=games.filter(x=>(mode==="all"||(mode==="archive"?outcome(x)!=="u":outcome(x)==="u"))&&(b.value==='all'||x[2]===Number(b.value))&&(!d.value||x[0]===d.value)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+ if(!list.length){alert('Seçiminizde görsele aktarılacak maç bulunamadı.');return}
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ const W=1080, rowH=104, top=340, footer=130;
+ canvas.width=W;canvas.height=Math.max(1350,top+list.length*rowH+footer);
+ const grad=ctx.createLinearGradient(0,0,W,canvas.height);grad.addColorStop(0,'#101010');grad.addColorStop(.55,'#242020');grad.addColorStop(1,'#111');ctx.fillStyle=grad;ctx.fillRect(0,0,W,canvas.height);
+ ctx.fillStyle='#a90020';ctx.fillRect(0,0,W,18);ctx.fillStyle='#f5bc00';ctx.fillRect(0,18,W,8);
+ ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 38px Arial';ctx.fillText('★  ★  ★  ★  ★',W/2,100);
+ ctx.fillStyle='#fff';ctx.font='bold 58px Arial';ctx.fillText('GALATASARAY',W/2,180);
+ ctx.font='bold 42px Arial';ctx.fillText('FİKSTÜRÜ',W/2,238);
+ ctx.fillStyle='#ffd34e';ctx.font='26px Arial';ctx.fillText(b.value==='all'?'TÜM BRANŞLAR':branches[Number(b.value)].toLocaleUpperCase('tr-TR'),W/2,292);
+ ctx.textAlign='left';
+ const wrap=(text,max)=>{let words=String(text).split(' '),lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines};
+ list.forEach((x,i)=>{
+  const y=top+i*rowH;ctx.fillStyle=i%2?'#282323':'#302727';ctx.beginPath();ctx.roundRect(48,y,W-96,rowH-14,18);ctx.fill();
+  ctx.fillStyle='#f5bc00';ctx.fillRect(48,y,9,rowH-14);
+  ctx.fillStyle='#ffd34e';ctx.font='bold 23px Arial';
+  const date=new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+  ctx.fillText(date+'  ·  '+x[1],78,y+34);
+  ctx.fillStyle='#fff';ctx.font='bold 29px Arial';
+  const lines=wrap(x[3],W-160).slice(0,2);lines.forEach((line,j)=>ctx.fillText(line,78,y+70+j*32));
+  ctx.fillStyle='#cfc7c7';ctx.font='19px Arial';ctx.textAlign='right';ctx.fillText(branches[x[2]],W-78,y+34);ctx.textAlign='left';
+ });
+ const fy=canvas.height-78;ctx.fillStyle='#ffd34e';ctx.font='bold 23px Arial';ctx.textAlign='center';ctx.fillText('GALATASARAY İSTATİSTİK MERKEZİ',W/2,fy);ctx.fillStyle='#ddd';ctx.font='18px Arial';ctx.fillText(new Date().toLocaleDateString('tr-TR')+'  ·  Resmî fikstür bilgileriyle kontrol ediniz',W/2,fy+34);
+ socialImageUrl=canvas.toDataURL('image/png');document.getElementById('socialPreview').src=socialImageUrl;document.getElementById('imagePreview').hidden=false;ctx.textAlign='left';
+}
+document.getElementById('downloadImage').onclick=buildSocialImage;
+document.getElementById('saveSocialImage').onclick=()=>{if(!socialImageUrl){alert('Önce fikstür görselini oluşturun.');return}const a=document.createElement('a');a.href=socialImageUrl;a.download='galatasaray-fikstur-'+today()+'.png';a.style.display='none';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('closeSocialPreview').onclick=()=>{document.getElementById('imagePreview').hidden=true};
+
+const sb=document.getElementById('standBranch'),sl=document.getElementById('standList'),sg=document.getElementById('standGroup');
+function setStandingsBranchOptions(){const previous=sb.value;const available=[...new Set((standData?.tables||[]).filter(t=>(t.groups||[]).some(g=>(g.rows||[]).length>0)).map(t=>Number(t.branch)))].filter(i=>Number.isInteger(i)&&branches[i]);sb.replaceChildren(new Option('Tüm branşlar','all'));available.forEach(i=>sb.add(new Option(branches[i],String(i))));sb.value=available.includes(Number(previous))?previous:'all';}
+let standVersion=0,standData={"updatedAt":"2026-12-20T20:55:40.035839+00:00","tables":[{"branch":0,"kind":"football","name":"Trendyol Süper Lig","group":"Lig","groups":[{"name":"Trendyol Süper Lig","rows":[{"rank":"1","team":"GALATASARAY A.Ş.","played":"16","wins":"12","draws":"3","losses":"1","for":"38","against":"20","difference":"18","points":"39"},{"rank":"2","team":"BEŞİKTAŞ A.Ş.","played":"16","wins":"11","draws":"2","losses":"3","for":"40","against":"18","difference":"22","points":"35"},{"rank":"3","team":"TRABZONSPOR A.Ş.","played":"15","wins":"11","draws":"1","losses":"3","for":"32","against":"11","difference":"21","points":"34"},{"rank":"4","team":"AMED SPORTİF FAALİYETLER","played":"16","wins":"10","draws":"3","losses":"3","for":"38","against":"19","difference":"19","points":"33"},{"rank":"5","team":"FENERBAHÇE A.Ş.","played":"16","wins":"8","draws":"4","losses":"4","for":"39","against":"15","difference":"24","points":"28"},{"rank":"6","team":"KASIMPAŞA A.Ş.","played":"16","wins":"7","draws":"7","losses":"2","for":"23","against":"16","difference":"7","points":"28"},{"rank":"7","team":"KOCAELİSPOR","played":"15","wins":"8","draws":"3","losses":"4","for":"20","against":"14","difference":"6","points":"27"},{"rank":"8","team":"İSTANBUL BAŞAKŞEHİR FK","played":"16","wins":"7","draws":"4","losses":"5","for":"31","against":"25","difference":"6","points":"25"},{"rank":"9","team":"ÇAYKUR RİZESPOR A.Ş.","played":"16","wins":"7","draws":"2","losses":"7","for":"22","against":"24","difference":"-2","points":"23"},{"rank":"10","team":"GÖZTEPE A.Ş.","played":"16","wins":"6","draws":"4","losses":"6","for":"27","against":"25","difference":"2","points":"22"},{"rank":"11","team":"GENÇLERBİRLİĞİ","played":"16","wins":"5","draws":"3","losses":"8","for":"17","against":"27","difference":"-10","points":"18"},{"rank":"12","team":"TÜMOSAN KONYASPOR","played":"16","wins":"5","draws":"2","losses":"9","for":"14","against":"22","difference":"-8","points":"17"},{"rank":"13","team":"ARCA ÇORUM FK","played":"16","wins":"5","draws":"1","losses":"10","for":"24","against":"35","difference":"-11","points":"16"},{"rank":"14","team":"ERZURUMSPOR FK","played":"16","wins":"4","draws":"4","losses":"8","for":"13","against":"25","difference":"-12","points":"16"},{"rank":"15","team":"CORENDON ALANYASPOR","played":"16","wins":"3","draws":"5","losses":"8","for":"14","against":"26","difference":"-12","points":"14"},{"rank":"16","team":"SAMSUNSPOR A.Ş.","played":"16","wins":"4","draws":"2","losses":"10","for":"20","against":"37","difference":"-17","points":"14"},{"rank":"17","team":"GAZİANTEP FUTBOL KULÜBÜ A.Ş.","played":"16","wins":"2","draws":"3","losses":"11","for":"12","against":"28","difference":"-16","points":"9"},{"rank":"18","team":"EYÜPSPOR","played":"16","wins":"1","draws":"1","losses":"14","for":"4","against":"41","difference":"-37","points":"4"}]}],"source":"TFF"},{"branch":1,"kind":"football","name":"Suwen Kadın Futbol Süper Ligi","group":"Lig","groups":[{"name":"Suwen Kadın Futbol Süper Ligi","rows":[{"rank":"1","team":"FENERBAHÇE ARSAVEV KADIN FUTBOL TAKIMI","played":"13","wins":"11","draws":"2","losses":"0","for":"57","against":"2","difference":"55","points":"35"},{"rank":"2","team":"GALATASARAY A.Ş.","played":"14","wins":"10","draws":"3","losses":"1","for":"58","against":"8","difference":"50","points":"33"},{"rank":"3","team":"TRABZONSPOR A.Ş.","played":"14","wins":"9","draws":"5","losses":"0","for":"40","against":"8","difference":"32","points":"32"},{"rank":"4","team":"BEŞİKTAŞ A.Ş.","played":"14","wins":"9","draws":"3","losses":"2","for":"33","against":"10","difference":"23","points":"30"},{"rank":"5","team":"ANKARA BÜYÜKŞEHİR BELEDİYESİ FOMGET SPOR KULÜBÜ","played":"14","wins":"9","draws":"2","losses":"3","for":"60","against":"14","difference":"46","points":"29"},{"rank":"6","team":"HAKKARİGÜCÜ SPOR","played":"13","wins":"8","draws":"4","losses":"1","for":"25","against":"10","difference":"15","points":"28"},{"rank":"7","team":"YÜKSEKOVA SPOR KULÜBÜ","played":"13","wins":"6","draws":"5","losses":"2","for":"28","against":"9","difference":"19","points":"23"},{"rank":"8","team":"KARADEMİR GRUP KAYSERİ KADIN FUTBOL KULÜBÜ","played":"14","wins":"5","draws":"3","losses":"6","for":"26","against":"31","difference":"-5","points":"18"},{"rank":"9","team":"AMED SPORTİF FAALİYETLER","played":"14","wins":"5","draws":"2","losses":"7","for":"24","against":"21","difference":"3","points":"17"},{"rank":"10","team":"SULTANBEYLİ GÜCÜ SPOR KULÜBÜ","played":"13","wins":"5","draws":"1","losses":"7","for":"23","against":"32","difference":"-9","points":"16"},{"rank":"11","team":"HAYMANA SPOR KULÜBÜ","played":"14","wins":"3","draws":"4","losses":"7","for":"30","against":"32","difference":"-2","points":"13"},{"rank":"12","team":"SAFİ MCL BENTONİT ÜNYE KADIN SPOR KULÜBÜ","played":"14","wins":"3","draws":"4","losses":"7","for":"23","against":"30","difference":"-7","points":"13"},{"rank":"13","team":"1207 ANTALYASPOR KADIN FUTBOL KULÜBÜ","played":"14","wins":"2","draws":"4","losses":"8","for":"15","against":"41","difference":"-26","points":"10"},{"rank":"14","team":"BAKIRKÖY KADIN FUTBOL SPOR KULÜBÜ","played":"14","wins":"2","draws":"1","losses":"11","for":"15","against":"38","difference":"-23","points":"4"},{"rank":"15","team":"ŞİLE BİLGİDOĞA SPORTİF YATIRIM HİZMETLERİ A.Ş","played":"14","wins":"1","draws":"1","losses":"12","for":"7","against":"92","difference":"-85","points":"1"},{"rank":"16","team":"GİRESUN SANAYİSPOR","played":"14","wins":"0","draws":"0","losses":"14","for":"2","against":"88","difference":"-86","points":"0"}]}],"source":"TFF"},{"branch":4,"kind":"volleyball","name":"SMS Grup Efeler Ligi","group":"Lig","groups":[{"name":"SMS Grup Efeler Ligi","rows":[{"rank":"1","team":"ZİRAAT BANKKART","played":"11","wins":"10","draws":"","losses":"1","for":"32","against":"9","difference":"3.556","points":"29"},{"rank":"2","team":"HALKBANK","played":"11","wins":"10","draws":"","losses":"1","for":"30","against":"9","difference":"3.333","points":"28"},{"rank":"3","team":"FENERBAHÇE MEDICANA","played":"11","wins":"9","draws":"","losses":"2","for":"29","against":"12","difference":"2.417","points":"26"},{"rank":"4","team":"GALATASARAY MADEŞ MOBİLYA","played":"11","wins":"7","draws":"","losses":"4","for":"26","against":"14","difference":"1.857","points":"23"},{"rank":"5","team":"GEBZE BELEDİYESİ SPOR","played":"11","wins":"7","draws":"","losses":"4","for":"23","against":"17","difference":"1.353","points":"20"},{"rank":"6","team":"SPOR TOTO","played":"11","wins":"7","draws":"","losses":"4","for":"27","against":"23","difference":"1.174","points":"19"},{"rank":"7","team":"İBB SPOR KULÜBÜ","played":"11","wins":"5","draws":"","losses":"6","for":"21","against":"22","difference":"0.955","points":"16"},{"rank":"8","team":"ON HOTELS ALANYA BELEDİYESPOR","played":"11","wins":"4","draws":"","losses":"7","for":"21","against":"23","difference":"0.913","points":"15"},{"rank":"9","team":"ALTEKMA","played":"11","wins":"4","draws":"","losses":"7","for":"17","against":"27","difference":"0.630","points":"11"},{"rank":"10","team":"SULTANBEYLİ BELEDİYE SPOR","played":"11","wins":"4","draws":"","losses":"7","for":"16","against":"26","difference":"0.615","points":"9"},{"rank":"11","team":"GAZİANTEP GENÇLİK SPOR","played":"11","wins":"3","draws":"","losses":"8","for":"16","against":"28","difference":"0.571","points":"10"},{"rank":"12","team":"AKEDAŞ ONİKİŞUBAT BELEDİYE SPOR","played":"11","wins":"3","draws":"","losses":"8","for":"16","against":"30","difference":"0.533","points":"9"},{"rank":"13","team":"İSTANBUL GENÇLİK","played":"11","wins":"3","draws":"","losses":"8","for":"14","against":"29","difference":"0.483","points":"8"},{"rank":"14","team":"SUNGURLU BELEDİYESİ SPOR","played":"11","wins":"1","draws":"","losses":"10","for":"11","against":"30","difference":"0.367","points":"5"}]}],"source":"TVF"},{"branch":5,"kind":"volleyball","name":"Vodafone Sultanlar Ligi","group":"Lig","groups":[{"name":"Vodafone Sultanlar Ligi","rows":[{"rank":"1","team":"FENERBAHÇE MEDICANA","played":"12","wins":"12","draws":"","losses":"0","for":"36","against":"5","difference":"7.200","points":"35"},{"rank":"2","team":"VAKIFBANK","played":"12","wins":"12","draws":"","losses":"0","for":"36","against":"8","difference":"4.500","points":"33"},{"rank":"3","team":"TÜRK HAVA YOLLARI","played":"13","wins":"10","draws":"","losses":"3","for":"31","against":"15","difference":"2.067","points":"29"},{"rank":"4","team":"ECZACIBAŞI PERON İSTANBUL","played":"12","wins":"9","draws":"","losses":"3","for":"31","against":"12","difference":"2.583","points":"27"},{"rank":"5","team":"GALATASARAY DAIKIN","played":"14","wins":"8","draws":"","losses":"6","for":"28","against":"23","difference":"1.217","points":"26"},{"rank":"6","team":"ARAS KARGO","played":"12","wins":"7","draws":"","losses":"5","for":"25","against":"22","difference":"1.136","points":"19"},{"rank":"7","team":"NİLÜFER BELEDİYESPOR EKER","played":"14","wins":"6","draws":"","losses":"8","for":"28","against":"29","difference":"0.966","points":"20"},{"rank":"8","team":"GÖZTEPE YUPPO","played":"14","wins":"6","draws":"","losses":"8","for":"22","against":"31","difference":"0.710","points":"17"},{"rank":"9","team":"BEŞİKTAŞ","played":"14","wins":"5","draws":"","losses":"9","for":"26","against":"32","difference":"0.813","points":"18"},{"rank":"10","team":"KUZEYBORU","played":"14","wins":"5","draws":"","losses":"9","for":"22","against":"34","difference":"0.647","points":"14"},{"rank":"11","team":"İLBANK","played":"14","wins":"4","draws":"","losses":"10","for":"18","against":"34","difference":"0.529","points":"12"},{"rank":"12","team":"SİNNADA HOTELS AFYON BELEDİYE YÜNTAŞ","played":"13","wins":"4","draws":"","losses":"9","for":"17","against":"31","difference":"0.548","points":"10"},{"rank":"13","team":"ZEREN SPOR","played":"14","wins":"3","draws":"","losses":"11","for":"17","against":"37","difference":"0.459","points":"11"},{"rank":"14","team":"MANİSA BÜYÜKŞEHİR BELEDİYE SPOR","played":"12","wins":"1","draws":"","losses":"11","for":"10","against":"34","difference":"0.294","points":"5"}]}],"source":"TVF"},{"branch":6,"kind":"wheelchair","name":"Tekerlekli Sandalye Basketbol Süper Ligi","group":"Lig","groups":[{"name":"TSB Süper Lig","rows":[{"rank":1,"team":"Fenerbahçe İstanbul Jet ","played":9,"wins":9,"draws":0,"losses":0,"for":834,"against":511,"difference":323,"points":18},{"rank":2,"team":"Galatasaray Fuzul","played":9,"wins":9,"draws":0,"losses":0,"for":768,"against":462,"difference":306,"points":18},{"rank":3,"team":"Beşiktaş Viennalife","played":9,"wins":7,"draws":0,"losses":2,"for":733,"against":564,"difference":169,"points":16},{"rank":4,"team":"Pamukkale Belediye Spor Kulübü","played":9,"wins":7,"draws":0,"losses":2,"for":661,"against":572,"difference":89,"points":16},{"rank":5,"team":"Amedspor Kulübü","played":9,"wins":6,"draws":0,"losses":3,"for":743,"against":665,"difference":78,"points":15},{"rank":6,"team":"KKTC Vakıflar Tekerlekli Sandalye Basketbol Takımı","played":9,"wins":5,"draws":0,"losses":4,"for":665,"against":612,"difference":53,"points":14},{"rank":7,"team":"İskenderun Belediyesi Engelliler Spor Kulübü","played":9,"wins":4,"draws":0,"losses":5,"for":617,"against":662,"difference":-45,"points":13},{"rank":8,"team":"Bağcılar Belediyesi Engelliler Spor Kulübü","played":9,"wins":3,"draws":0,"losses":6,"for":582,"against":643,"difference":-61,"points":12},{"rank":9,"team":"Gazişehir Gaziantep ","played":9,"wins":3,"draws":0,"losses":6,"for":562,"against":631,"difference":-69,"points":12},{"rank":10,"team":"Şanlıurfa Büyükşehir Belediye Engelliler Spor Kulübü","played":9,"wins":3,"draws":0,"losses":6,"for":615,"against":687,"difference":-72,"points":12},{"rank":11,"team":"İzmir Büyükşehir Belediyesi Spor Kulübü","played":9,"wins":3,"draws":0,"losses":6,"for":553,"against":649,"difference":-96,"points":12},{"rank":12,"team":"Ordu Büyükşehir Belediyesi Spor Kulübü","played":9,"wins":3,"draws":0,"losses":6,"for":570,"against":735,"difference":-165,"points":12},{"rank":13,"team":"Karabük Demir Kartal Spor Kulübü","played":9,"wins":1,"draws":0,"losses":8,"for":418,"against":714,"difference":-296,"points":10},{"rank":14,"team":"TSK Rehabilitasyon Merkezi Engelliler Spor Kulübü","played":9,"wins":0,"draws":0,"losses":9,"for":399,"against":613,"difference":-214,"points":9}]}],"source":"Türkiye Bedensel Engelliler Spor Federasyonu"},{"branch":5,"kind":"volleyball","name":"CEV Şampiyonlar Ligi Kadınlar","group":"Avrupa","source":"CEV · 15.12.2026 (son doğrulanan tablo)","groups":[{"name":"E Grubu","rows":[{"rank":1,"team":"Galatasaray Daikin","played":3,"wins":3,"draws":"","losses":0,"for":9,"against":2,"difference":"4.500","points":9},{"rank":2,"team":"PGE Budowlani Łódź","played":2,"wins":1,"draws":"","losses":1,"for":4,"against":3,"difference":"1.333","points":3},{"rank":3,"team":"VfB Suhl Thüringen","played":2,"wins":1,"draws":"","losses":1,"for":4,"against":5,"difference":"0.800","points":2},{"rank":4,"team":"C.S.O. Voluntari 2005","played":3,"wins":0,"draws":"","losses":3,"for":2,"against":9,"difference":"0.222","points":1}]}]},{"branch":4,"kind":"volleyball","name":"CEV Şampiyonlar Ligi","group":"Avrupa","source":"CEV · 09.12.2026 (son doğrulanan tablo)","groups":[{"name":"A Grubu","rows":[{"rank":1,"team":"Galatasaray Madeş Mobilya","played":1,"wins":1,"draws":"","losses":0,"for":3,"against":0,"difference":"MAX","points":3},{"rank":2,"team":"Berlin Recycling Volleys","played":1,"wins":1,"draws":"","losses":0,"for":3,"against":1,"difference":"3.000","points":3},{"rank":3,"team":"ACH Volley Ljubljana","played":1,"wins":0,"draws":"","losses":1,"for":1,"against":3,"difference":"0.333","points":0},{"rank":4,"team":"Panathinaikos","played":1,"wins":0,"draws":"","losses":1,"for":0,"against":3,"difference":"0.000","points":0}]}]},{"branch":2,"kind":"basketball","name":"Basketbol Şampiyonlar Ligi","group":"Avrupa","source":"FIBA · 15.12.2026 (son doğrulanan tablo)","groups":[{"name":"B Grubu","rows":[{"rank":1,"team":"Cibona Zagreb","played":5,"wins":3,"draws":"","losses":2,"for":413,"against":400,"difference":"+13","points":8},{"rank":2,"team":"Galatasaray MCT Technic","played":5,"wins":3,"draws":"","losses":2,"for":414,"against":421,"difference":"-7","points":8},{"rank":3,"team":"SIG Strasbourg","played":5,"wins":2,"draws":"","losses":3,"for":439,"against":411,"difference":"+28","points":7},{"rank":4,"team":"Legia Warszawa","played":5,"wins":2,"draws":"","losses":3,"for":372,"against":406,"difference":"-34","points":7}]}]},{"branch":3,"kind":"basketball","name":"EuroLeague Women","group":"Avrupa","source":"FIBA · 16.12.2026 (son doğrulanan tablo)","groups":[{"name":"E Grubu – İkinci tur","rows":[{"rank":1,"team":"Casademont Zaragoza","played":7,"wins":7,"draws":"","losses":0,"for":580,"against":480,"difference":"+100","points":14},{"rank":2,"team":"Beretta Famila Schio","played":7,"wins":6,"draws":"","losses":1,"for":519,"against":442,"difference":"+77","points":13},{"rank":3,"team":"KKZ Crvena Zvezda","played":7,"wins":4,"draws":"","losses":3,"for":531,"against":536,"difference":"-5","points":11},{"rank":4,"team":"Galatasaray Çağdaş Faktoring","played":7,"wins":4,"draws":"","losses":3,"for":512,"against":480,"difference":"+32","points":11},{"rank":5,"team":"Kibirkstis-TOKS","played":7,"wins":3,"draws":"","losses":4,"for":529,"against":510,"difference":"+19","points":10},{"rank":6,"team":"Basket Landes","played":7,"wins":2,"draws":"","losses":5,"for":490,"against":495,"difference":"-5","points":9}]}]},{"branch":2,"kind":"basketball","name":"Türkiye Sigorta Basketbol Süper Ligi","group":"Lig","source":"https://www.turkiyebasket.com/basketbol-puan-durumu/","groups":[{"name":"Türkiye Sigorta Basketbol Süper Ligi","rows":[{"rank":1,"team":"Bahçeşehir Koleji","played":11,"wins":10,"losses":1,"for":1045,"against":920,"difference":125,"points":21},{"rank":2,"team":"Türk Telekom","played":11,"wins":8,"losses":3,"for":942,"against":846,"difference":96,"points":19},{"rank":3,"team":"Fenerbahçe Tarfin","played":11,"wins":8,"losses":3,"for":979,"against":889,"difference":90,"points":19},{"rank":4,"team":"Anadolu Efes","played":11,"wins":8,"losses":3,"for":924,"against":845,"difference":79,"points":19},{"rank":5,"team":"Galatasaray MCT Technic","played":12,"wins":6,"losses":6,"for":991,"against":925,"difference":66,"points":18},{"rank":6,"team":"Beşiktaş Fuzul","played":11,"wins":7,"losses":4,"for":920,"against":914,"difference":6,"points":18},{"rank":7,"team":"Aliağa Petkim Spor","played":12,"wins":6,"losses":6,"for":983,"against":996,"difference":-13,"points":18},{"rank":8,"team":"Karşıyaka","played":12,"wins":6,"losses":6,"for":951,"against":986,"difference":-35,"points":18},{"rank":9,"team":"Biotekno Körfez Basket","played":12,"wins":6,"losses":6,"for":987,"against":1029,"difference":-42,"points":18},{"rank":10,"team":"Trabzonspor","played":12,"wins":5,"losses":7,"for":948,"against":1017,"difference":-69,"points":17},{"rank":11,"team":"Yukatel Denizli Basket","played":12,"wins":4,"losses":8,"for":1004,"against":1048,"difference":-44,"points":16},{"rank":12,"team":"Pizzabulls Bordo Bandırma","played":12,"wins":4,"losses":8,"for":1004,"against":1050,"difference":-46,"points":16},{"rank":13,"team":"Glint Çayırova Belediyesi","played":11,"wins":4,"losses":7,"for":933,"against":970,"difference":-37,"points":15},{"rank":14,"team":"Tofaş","played":11,"wins":4,"losses":7,"for":874,"against":917,"difference":-43,"points":15},{"rank":15,"team":"Esenler Erokspor","played":11,"wins":4,"losses":7,"for":885,"against":950,"difference":-65,"points":15},{"rank":16,"team":"Bursaspor Basketbol","played":12,"wins":2,"losses":10,"for":939,"against":1007,"difference":-68,"points":14}]}]},{"branch":3,"kind":"basketball","name":"Halkbank Kadınlar Basketbol Süper Ligi (6 Aralık verisi)","group":"Lig","source":"https://en.wikipedia.org/wiki/2026%E2%80%9327_Galatasaray_S.K._(women%27s_basketball)_season","groups":[{"name":"6 Aralık 2026 — eski kayıt","rows":[{"rank":1,"team":"Galatasaray Çağdaş Faktoring","played":9,"wins":9,"losses":0,"for":759,"against":586,"difference":173,"points":18},{"rank":2,"team":"Fenerbahçe Tarfin","played":9,"wins":7,"losses":2,"for":781,"against":612,"difference":169,"points":16},{"rank":3,"team":"Nesibe Aydın","played":9,"wins":7,"losses":2,"for":702,"against":619,"difference":83,"points":16},{"rank":4,"team":"Çimsa ÇBK Mersin","played":9,"wins":6,"losses":3,"for":709,"against":586,"difference":123,"points":15},{"rank":5,"team":"Botaş","played":9,"wins":6,"losses":3,"for":665,"against":640,"difference":25,"points":15},{"rank":6,"team":"Beşiktaş BOA","played":9,"wins":5,"losses":4,"for":649,"against":587,"difference":62,"points":14},{"rank":7,"team":"Emlak Konut","played":9,"wins":4,"losses":5,"for":666,"against":673,"difference":-7,"points":13},{"rank":8,"team":"Melikgazi Basketbol","played":10,"wins":2,"losses":8,"for":627,"against":775,"difference":-148,"points":12},{"rank":9,"team":"İstanbul Gençlik Spor","played":9,"wins":2,"losses":7,"for":606,"against":676,"difference":-70,"points":11},{"rank":10,"team":"OGM Ormanspor","played":9,"wins":2,"losses":7,"for":609,"against":727,"difference":-118,"points":11},{"rank":11,"team":"Turgutlu Belediyespor","played":9,"wins":0,"losses":9,"for":473,"against":765,"difference":-292,"points":9}]}]},{"branch":0,"kind":"football","name":"UEFA Şampiyonlar Ligi","group":"Avrupa","source":"UEFA · 6. hafta","groups":[{"name":"Lig aşaması","rows":[{"rank":1,"team":"Real Madrid","played":6,"wins":6,"draws":0,"losses":0,"for":22,"against":10,"difference":12,"points":18},{"rank":2,"team":"Barcelona","played":6,"wins":5,"draws":0,"losses":1,"for":20,"against":8,"difference":12,"points":15},{"rank":3,"team":"Paris Saint-Germain","played":6,"wins":4,"draws":2,"losses":0,"for":23,"against":8,"difference":15,"points":14},{"rank":4,"team":"Como","played":6,"wins":4,"draws":1,"losses":1,"for":20,"against":6,"difference":14,"points":13},{"rank":5,"team":"Real Betis","played":6,"wins":4,"draws":1,"losses":1,"for":10,"against":6,"difference":4,"points":13},{"rank":6,"team":"Borussia Dortmund","played":6,"wins":4,"draws":1,"losses":1,"for":10,"against":7,"difference":3,"points":13},{"rank":7,"team":"Liverpool","played":6,"wins":4,"draws":0,"losses":2,"for":18,"against":12,"difference":6,"points":12},{"rank":8,"team":"Sporting CP","played":6,"wins":3,"draws":2,"losses":1,"for":10,"against":6,"difference":4,"points":11},{"rank":9,"team":"Arsenal","played":6,"wins":3,"draws":2,"losses":1,"for":11,"against":8,"difference":3,"points":11},{"rank":10,"team":"Aston Villa","played":6,"wins":3,"draws":1,"losses":2,"for":13,"against":8,"difference":5,"points":10},{"rank":11,"team":"Manchester City","played":6,"wins":3,"draws":1,"losses":2,"for":15,"against":11,"difference":4,"points":10},{"rank":12,"team":"Galatasaray","played":6,"wins":3,"draws":1,"losses":2,"for":12,"against":12,"difference":0,"points":10},{"rank":13,"team":"Inter","played":6,"wins":3,"draws":0,"losses":3,"for":11,"against":8,"difference":3,"points":9},{"rank":14,"team":"Porto","played":6,"wins":3,"draws":0,"losses":3,"for":9,"against":8,"difference":1,"points":9},{"rank":15,"team":"Club Brugge","played":6,"wins":3,"draws":0,"losses":3,"for":12,"against":12,"difference":0,"points":9},{"rank":16,"team":"Villarreal","played":6,"wins":3,"draws":0,"losses":3,"for":13,"against":16,"difference":-3,"points":9},{"rank":17,"team":"Fenerbahçe","played":6,"wins":2,"draws":3,"losses":1,"for":9,"against":13,"difference":-4,"points":9},{"rank":18,"team":"Bayern München","played":6,"wins":2,"draws":2,"losses":2,"for":16,"against":12,"difference":4,"points":8},{"rank":19,"team":"Atlético Madrid","played":6,"wins":2,"draws":2,"losses":2,"for":7,"against":6,"difference":1,"points":8},{"rank":20,"team":"Manchester United","played":6,"wins":2,"draws":2,"losses":2,"for":11,"against":11,"difference":0,"points":8},{"rank":21,"team":"Shakhtar","played":6,"wins":2,"draws":1,"losses":3,"for":7,"against":5,"difference":2,"points":7},{"rank":22,"team":"LASK","played":6,"wins":2,"draws":1,"losses":3,"for":12,"against":12,"difference":0,"points":7},{"rank":23,"team":"Stuttgart","played":6,"wins":2,"draws":1,"losses":3,"for":7,"against":7,"difference":0,"points":7},{"rank":24,"team":"Viking","played":6,"wins":2,"draws":1,"losses":3,"for":12,"against":14,"difference":-2,"points":7},{"rank":25,"team":"Napoli","played":6,"wins":2,"draws":1,"losses":3,"for":10,"against":14,"difference":-4,"points":7},{"rank":26,"team":"Leipzig","played":6,"wins":2,"draws":1,"losses":3,"for":9,"against":13,"difference":-4,"points":7},{"rank":27,"team":"Lille","played":6,"wins":2,"draws":1,"losses":3,"for":7,"against":11,"difference":-4,"points":7},{"rank":28,"team":"Bodø/Glimt","played":6,"wins":2,"draws":1,"losses":3,"for":5,"against":13,"difference":-8,"points":7},{"rank":29,"team":"Roma","played":6,"wins":1,"draws":3,"losses":2,"for":12,"against":10,"difference":2,"points":6},{"rank":30,"team":"Lens","played":6,"wins":2,"draws":0,"losses":4,"for":9,"against":19,"difference":-10,"points":6},{"rank":31,"team":"PSV","played":6,"wins":1,"draws":2,"losses":3,"for":5,"against":10,"difference":-5,"points":5},{"rank":32,"team":"Slavia Praha","played":6,"wins":1,"draws":1,"losses":4,"for":10,"against":13,"difference":-3,"points":4},{"rank":33,"team":"AEK Athens","played":6,"wins":1,"draws":1,"losses":4,"for":8,"against":15,"difference":-7,"points":4},{"rank":34,"team":"Feyenoord","played":6,"wins":1,"draws":0,"losses":5,"for":6,"against":15,"difference":-9,"points":3},{"rank":35,"team":"Sabah","played":6,"wins":1,"draws":0,"losses":5,"for":7,"against":18,"difference":-11,"points":3},{"rank":36,"team":"Slovan Bratislava","played":6,"wins":0,"draws":0,"losses":6,"for":1,"against":22,"difference":-21,"points":0}]}]}],"errors":[{"name":"Türkiye Sigorta Basketbol Süper Ligi","error":"403 Client Error: Forbidden for url: https://www.tbf.org.tr/ligler/bsl-2026-2027"},{"name":"Halkbank Kadınlar Basketbol Süper Ligi","error":"403 Client Error: Forbidden for url: https://www.tbf.org.tr/ligler/15311"},{"name":"UEFA Şampiyonlar Ligi","error":"Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"},{"name":"Türkiye Sigorta Basketbol Süper Ligi","error":"Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"},{"name":"Halkbank Kadınlar Basketbol Süper Ligi","error":"Sofascore HTTP 403: {\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"}],"preservedPreviousTables":0};
+function standCell(row,keys){for(const key of keys){if(row[key]!==undefined&&row[key]!==null&&row[key]!=='')return row[key]}return '—'}
+function renderStandings(){
+ const version=++standVersion;sl.replaceChildren();
+ const groups=standData?.tables||[];
+ const available=[...new Set(groups.filter(t=>(t.groups||[]).some(group=>(group.rows||[]).length>0)).map(t=>Number(t.branch)))].filter(i=>Number.isInteger(i)&&branches[i]);const selected=sb.value==='all'?available:[Number(sb.value)].filter(i=>available.includes(i));
+ selected.forEach(i=>{
+  const comps=groups.filter(t=>Number(t.branch)===i&&(sg.value==='all'||t.group===sg.value)&&(t.groups||[]).some(group=>(group.rows||[]).length>0));
+  if(!comps.length)return;
+  const section=document.createElement('article');sl.append(section);
+  const heading=document.createElement('h3');heading.textContent=branches[i];section.append(heading);
+  comps.forEach(comp=>{
+   const title=document.createElement('h4');title.textContent=(comp.group==='Avrupa'?'Avrupa · ':'Lig · ')+comp.name;section.append(title);
+   (comp.groups||[]).forEach(group=>{
+    if((comp.groups||[]).length>1){const sub=document.createElement('h5');sub.textContent=group.name||'';section.append(sub)}
+    const wrap=document.createElement('div');wrap.style.cssText='overflow-x:auto;margin:8px 0 18px';section.append(wrap);
+    const table=document.createElement('table');table.style.cssText='width:100%;min-width:680px;border-collapse:collapse;font-size:13px;background:#1d1d1d';wrap.append(table);
+    const isVolley=comp.kind==='volleyball';
+    const headers=isVolley?['Sıra','Takım','O','G','M','Set A','Set V','Set Avr.','P']:comp.kind==='basketball'?['Sıra','Takım','O','G','M','Atılan','Yenilen','Averaj','P']:['Sıra','Takım','O','G','B','M','Atılan','Yenilen','Averaj','P'];
+    const head=table.createTHead().insertRow();headers.forEach((label,j)=>{const th=document.createElement('th');th.textContent=label;th.style.cssText='padding:9px 6px;text-align:center;background:#3a2025;color:#ffd34e;border-bottom:2px solid #a90020;white-space:nowrap';head.append(th)});
+    const body=table.createTBody();
+    (group.rows||[]).filter(row=>{const team=String(row?.team??'').normalize('NFKC').trim();return !/^devre(?:\\s|$)/i.test(team)&&!Object.values(row||{}).some(value=>/^devre$/i.test(String(value??'').normalize('NFKC').trim()));}).forEach(row=>{
+     const tr=body.insertRow(),name=String(row.team||'—');
+     if(/galatasaray/i.test(name)){tr.style.background='#692034';tr.style.fontWeight='700';tr.style.outline='1px solid #f5bc00'}
+     const values=isVolley
+      ?[standCell(row,['rank','position']),name,standCell(row,['played','matches']),standCell(row,['wins']),standCell(row,['losses']),standCell(row,['for','scoresFor']),standCell(row,['against','scoresAgainst']),standCell(row,['difference','scoreDiffFormatted']),standCell(row,['points'])]
+      :comp.kind==='basketball'?[standCell(row,['rank','position']),name,standCell(row,['played','matches']),standCell(row,['wins']),standCell(row,['losses']),standCell(row,['for','scoresFor']),standCell(row,['against','scoresAgainst']),standCell(row,['difference','scoreDiffFormatted']),standCell(row,['points'])]:[standCell(row,['rank','position']),name,standCell(row,['played','matches']),standCell(row,['wins']),standCell(row,['draws']),standCell(row,['losses']),standCell(row,['for','scoresFor']),standCell(row,['against','scoresAgainst']),standCell(row,['difference','scoreDiffFormatted']),standCell(row,['points'])];
+     values.forEach((value,j)=>{const td=tr.insertCell();td.textContent=String(value);td.style.cssText='padding:8px 6px;border-bottom:1px solid #444;text-align:'+(j===1?'left':'center')+';white-space:nowrap';if(j===1)td.style.minWidth='155px'});
+    });
+   });
+  });
+ });
+ const foot=document.createElement('p');foot.style.cssText='color:#bbb;font-size:12px;margin-top:12px';
+ const updated=standData?.updatedAt?new Date(standData.updatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}):'henüz alınmadı';
+ foot.textContent='Son otomatik veri kontrolü: '+updated+' · Tablolar GİM içinde gösterilir; Galatasaray satırı vurgulanır.';sl.append(foot);
+}
+async function loadStandings(){
+ const version=++standVersion;
+ try{
+  const response=await fetch('./standings.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(version!==standVersion)return;
+  if(!Array.isArray(data.tables))throw new Error('Geçersiz tablo verisi');
+  standData=data;setStandingsBranchOptions();syncStandFilters();renderStandings();
+ }catch(error){
+  if(version!==standVersion)return;
+  if(standData){renderStandings();const p=document.createElement('p');p.textContent='Güncel veri alınamadı; son kayıtlı puan tabloları gösteriliyor.';sl.append(p)}else{sl.replaceChildren();const p=document.createElement('p');p.textContent='Puan tabloları için ilk otomatik veri güncellemesi bekleniyor. Sayfa hazır olduğunda tablolar burada doğrudan görünecek.';sl.append(p)}
+ }
+}
+function syncStandFilters(){
+ const matches=(standData?.tables||[]).filter(t=>sb.value==='all'||Number(t.branch)===Number(sb.value));
+ const groups=new Set(matches.filter(t=>(t.groups||[]).some(g=>(g.rows||[]).length)).map(t=>t.group));
+ for(const option of sg.options){option.disabled=option.value!=='all'&&!groups.has(option.value)}
+ if(sg.value!=='all'&&!groups.has(sg.value))sg.value='all';
+}
+sb.onchange=()=>{syncStandFilters();renderStandings()};
+sg.onchange=()=>{syncStandFilters();renderStandings()};
+setStandingsBranchOptions();renderStandings();
+loadStandings();
+setInterval(()=>{if(!document.getElementById('standingsPanel').hidden)loadStandings()},60000);
+
+document.getElementById('shareWeek').onclick=()=>{
+ const selected=wd.value||today(),start=weekStart(selected),end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
+ const list=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)!=='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+ const c=document.createElement('canvas'),ctx=c.getContext('2d'),W=1080;
+ const wrap=(str,max)=>{let lines=[],line='';for(const word of String(str).split(' ')){let t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);return lines};
+ ctx.font='bold 30px Arial';const rows=list.map(x=>({x,lines:wrap(x[3],930)}));
+ c.width=W;c.height=Math.max(1500,520+rows.reduce((a,r)=>a+85+r.lines.length*38,0)+110);
+ const grad=ctx.createLinearGradient(0,0,W,c.height);grad.addColorStop(0,'#3d0710');grad.addColorStop(1,'#171717');ctx.fillStyle=grad;ctx.fillRect(0,0,W,c.height);
+ ctx.fillStyle='#a90020';ctx.fillRect(0,0,W,20);ctx.fillStyle='#f5bc00';ctx.fillRect(0,20,W,8);
+ ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 42px Arial';ctx.fillText('★ ★ ★ ★ ★',W/2,95);
+ ctx.fillStyle='#fff';ctx.font='bold 52px Arial';ctx.fillText('GALATASARAY',W/2,165);ctx.font='bold 42px Arial';ctx.fillText('HAFTALIK ÖZET',W/2,220);
+ ctx.fillStyle='#ffd34e';ctx.font='27px Arial';ctx.fillText(start.toLocaleDateString('tr-TR',{timeZone:'UTC'})+' – '+end.toLocaleDateString('tr-TR',{timeZone:'UTC'}),W/2,272);
+ const n=counts(list);ctx.font='bold 28px Arial';ctx.fillStyle='#fff';ctx.fillText(list.length+' maç',W/2,322);
+ const boxes=[['GALİBİYET',n.w,'#69d58a'],['BERABERLİK',n.d,'#ffd34e'],['MAĞLUBİYET',n.l,'#ff7777']];
+ boxes.forEach(([label,num,color],i)=>{const x=40+i*337;ctx.fillStyle='#292323';ctx.fillRect(x,345,326,108);ctx.textAlign='center';ctx.fillStyle=color;ctx.font='bold 38px Arial';ctx.fillText(String(num),x+163,390);ctx.font='bold 22px Arial';ctx.fillText(label,x+163,429)});
+ ctx.textAlign='left';
+ let y=490;ctx.textAlign='left';
+ if(!rows.length){ctx.fillStyle='#fff';ctx.font='28px Arial';ctx.fillText('Bu hafta kayıtlı sonuç yok.',60,y)}
+ rows.forEach(({x,lines})=>{const h=75+lines.length*38;ctx.fillStyle='#292323';ctx.fillRect(40,y,1000,h);ctx.fillStyle='#f5bc00';ctx.fillRect(40,y,8,h);ctx.font='22px Arial';ctx.fillText(branches[x[2]]+' · '+x[0],65,y+30);ctx.fillStyle='#fff';ctx.font='bold 30px Arial';lines.forEach((l,j)=>ctx.fillText(l,65,y+68+j*38));y+=h+14});
+ ctx.textAlign='center';ctx.fillStyle='#ffd34e';ctx.font='bold 23px Arial';ctx.fillText('GALATASARAY İSTATİSTİK MERKEZİ',W/2,c.height-40);
+ const preview=document.getElementById('weekSharePreview');preview.replaceChildren();preview.hidden=false;
+ const img=document.createElement('img');img.src=c.toDataURL('image/png');img.alt='Haftalık özet sosyal medya görseli';img.style.cssText='display:block;width:100%;max-width:540px;margin:auto;border-radius:10px';preview.append(img);img.style.touchAction='auto';
+ const name='galatasaray-haftalik-ozet-'+iso(start)+'.png';
+ const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;justify-content:center';preview.append(actions);
+ const share=document.createElement('button');share.textContent='Sosyal medyada paylaş';share.onclick=async()=>{try{const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error();const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Galatasaray haftalık özet'});return}msg.textContent='Doğrudan paylaşım desteklenmiyor. Görsele basılı tutup kaydet veya PNG indir seçeneğini kullan.'}catch(e){if(e.name!=='AbortError')msg.textContent='Paylaşım açılamadı. Görseli indirip paylaşabilirsin.'}};actions.append(share);
+ const a=document.createElement('a');a.href=img.src;a.download=name;a.textContent='Görseli PNG olarak indir';a.style.cssText='display:inline-block;padding:12px;color:white;background:#a90020;border-radius:8px;text-decoration:none;font-weight:bold';actions.append(a);
+ a.addEventListener('click',e=>{if(!c.toBlob)return;e.preventDefault();c.toBlob(blob=>{if(!blob){msg.textContent='Görsel oluşturulamadı; tekrar dene.';return}const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);msg.textContent='İndirme başlatıldı. iPhone’da indirme listesini kontrol edebilir veya görsele basılı tutup Fotoğraflar’a kaydedebilirsin.'},'image/png')});
+ const close=document.createElement('button');close.textContent='Önizlemeyi kapat';close.onclick=()=>preview.hidden=true;actions.append(close);
+ const msg=document.createElement('p');msg.setAttribute('aria-live','polite');msg.textContent='PNG olarak indirmek için kırmızı indirme düğmesine dokun. iPhone’da görsele basılı tutup Fotoğraflar’a kaydet seçeneğini de kullanabilirsin.';preview.append(msg);preview.scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+const liveWheel=document.createElement('section');
+liveWheel.id='liveWheelchair';liveWheel.hidden=true;
+document.getElementById('fixturePanel').prepend(liveWheel);
+function showWheelLive(data){
+ liveWheel.replaceChildren();
+ const age=Date.now()-Date.parse(data.updatedAt||'');
+ const live=Object.values(data.live||{}).filter(x=>Number(x.branch)===6&&x.status==='inprogress');
+ liveWheel.hidden=!live.length||!Number.isFinite(age)||age>20*60*1000;
+ if(liveWheel.hidden)return;
+ const h=document.createElement('h3');h.textContent='🔴 Canlı · Tekerlekli Sandalye Basketbol';liveWheel.append(h);
+ live.forEach(x=>{const p=document.createElement('p');p.textContent=x.home+' '+x.homeScore+'-'+x.awayScore+' '+x.away+' · '+x.competition;liveWheel.append(p)});
+ const note=document.createElement('small');note.textContent='Son veri kontrolü: '+new Date(data.updatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · 15 dakikada bir kontrol';liveWheel.append(note);
+}
+
+function appendPlayerStats(card,x){
+ const v=Number(x[2])===4?verifiedVolley[x[0]]:null;
+ if(v){
+  const det=document.createElement('details'),sum=document.createElement('summary');sum.textContent='Oyuncu istatistikleri';det.open=true;det.append(sum);
+  v.players.forEach(([name,points])=>{const p=document.createElement('p');p.textContent=name+' · '+points+' sayı';det.append(p)});
+  if(v.team){const p=document.createElement('p');p.textContent='Takım istatistikleri: '+Object.entries(v.team).map(([k,n])=>k+' '+n).join(' · ');det.append(p)}
+  const link=document.createElement('a');link.href=v.detail||v.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ayrıntılı maç istatistikleri';link.style.color='#ffd34e';det.append(link);card.append(det);
+ }
+ const clean=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+ const r=Object.values(matchStatsData).find(v=>Number(v.branch)===Number(x[2])&&v.date===x[0]&&clean(x[3]).includes(clean(v.home))&&clean(x[3]).includes(clean(v.away)));
+ if(!r)return;
+ if(r.status==='inprogress'){const p=document.createElement('p');p.textContent='🔴 Canlı: '+r.home+' '+r.homeScore+' - '+r.awayScore+' '+r.away;card.append(p);}
+ const d=r.details||{},b=Number(x[2]),lines=[];
+ if(b<2){
+  const goals=(d.goals||[]).filter(g=>!g.ownGoal);
+  goals.forEach(g=>lines.push('Gol: '+g.player+(g.minute!=null?' ('+g.minute+"′)":'')+(g.assist?' · Asist: '+g.assist:'')));
+  for(const [key,label] of [['player','En çok gol'],['assist','En çok asist']]){
+   const counts={};goals.forEach(g=>{if(g[key])counts[g[key]]=(counts[g[key]]||0)+1});
+   const max=Math.max(0,...Object.values(counts));if(max)lines.push(label+': '+Object.keys(counts).filter(k=>counts[k]===max).join(', ')+' ('+max+')');
+  }
+ }else if(b<6){
+  const metrics=b<4?[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['steals','En çok top çalma'],['blocks','En çok blok']]:[['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok'],['attackPoints','En çok hücum sayısı']];
+  for(const [key,label] of metrics){const rows=(d.players||[]).filter(p=>typeof p.stats?.[key]==='number');if(!rows.length)continue;const max=Math.max(...rows.map(p=>p.stats[key]));lines.push(label+': '+rows.filter(p=>p.stats[key]===max).map(p=>p.name).join(', ')+' ('+max+')');}
+ }
+ if(!lines.length)return;
+ const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Oyuncu istatistikleri';details.open=true;details.append(summary);
+ lines.forEach(line=>{const p=document.createElement('p');p.textContent=line;details.append(p)});card.append(details);
+}
+async function loadCompletedResults(){
+ try{
+  const response=await fetch('./results.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  showWheelLive(data);
+  const records=Object.values(data.updates||{});
+  matchStatsData={...data.updates,...data.live};
+  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+  let changed=false;
+  records.forEach(result=>{
+   if(result.status!=='finished'||!Number.isFinite(Number(result.homeScore))||!Number.isFinite(Number(result.awayScore)))return;
+   const candidates=games.filter(x=>x[2]===Number(result.branch)&&x[0]===result.date);
+   const home=clean(result.home),away=clean(result.away);
+   const match=candidates.find(x=>{
+    const text=clean(x[3]);
+    return text.includes(home)&&text.includes(away);
+   });
+   if(!match)return;
+   const score=result.home+' '+result.homeScore+'-'+result.awayScore+' '+result.away;
+   if(match[3]!==score){match[3]=score;changed=true}
+  });
+  render();
+  const status=document.createElement('small');
+  status.textContent=' · Sonuç verisi kontrolü: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('tr-TR'):'bekleniyor');
+  status.style.cssText='display:block;color:#aaa;margin:8px 0';
+  const panel=document.getElementById('fixturePanel');
+  const old=document.getElementById('resultRefreshStatus');
+  if(old)old.remove();
+  status.id='resultRefreshStatus';panel.append(status);
+ }catch(error){console.warn('Sonuç verileri yüklenemedi:',error)}
+}
+loadCompletedResults();
+setInterval(loadCompletedResults,5*60*1000);
+
+function removeUnavailableStandingsNotices(){
+ const root=document.getElementById('standList');
+ if(!root)return;
+ const phrases=['Bu branşın puan cetveli otomatik veri kaynağından henüz alınamadı. Yeni veri kontrolünde tekrar denenecek.','Bu branşın puan cetveli otomatik veri kaynağından henüz alınamadı'];
+ root.querySelectorAll('*').forEach(el=>{
+  if(el.children.length===0 && phrases.some(p=>(el.textContent||'').includes(p))){
+   const card=el.closest('article')||el.parentElement;
+   if(card && root.contains(card))card.remove();
+  }
+ });
+}
+const standingsRoot=document.getElementById('standList');
+if(standingsRoot){
+ new MutationObserver(removeUnavailableStandingsNotices).observe(standingsRoot,{childList:true,subtree:true,characterData:true});
+ removeUnavailableStandingsNotices();
+}
+</script></html>
