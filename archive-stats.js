@@ -65,3 +65,19 @@ verifiedArchiveStats.push(
 ["2026-11-14",1,"İlk 11: Morais, İrem, Eda, Costa, Gbedjissi, Domin, Ebru, Chang, Marta, Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-4-1-k-g-kayseri-kadin-fk/61379"],
 ["2026-12-09",1,"İlk 11: Aprile, İrem, Eda, Costa, Gbedjissi, Domin, Chang, Ebru, Diawara, Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/haymana-spor-1-2-galatasaray/61595"]
 );
+
+verifiedArchiveStats.push(
+["2026-10-04",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Elif Bayram, Olivia Nelson-Ododa","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/istanbul-genclik-spor-83-84-galatasaray-cagdas-faktoring/61055"],
+["2026-10-11",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Olivia Nelson-Ododa","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-85-62-cimsa-cbk-mersin/61112"],
+["2026-10-15",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Olivia Nelson-Ododa","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-66-84-beretta-famila-schio/61143"],
+["2026-10-18",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Olivia Nelson-Ododa","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/emlak-konut-67-73-galatasaray-cagdas-faktoring/61170"],
+["2026-10-22",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Olivia Nelson-Ododa","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/kangoeroes-basket-mechelen-50-77-galatasaray-cagdas-faktoring/61197"],
+["2026-10-25",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Olivia Nelson-Ododa","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-dort-dortluk/61219"],
+["2026-10-29",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Dorka Juhász","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-68-78-kizilyildiz/61254"],
+["2026-11-01",3,"İlk 5: Derin Erdoğan, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Dorka Juhász","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/melikgazi-kayseri-basketbol-65-85-galatasaray-cagdas-faktoring/61282"],
+["2026-11-04",3,"İlk 5: Dorka Juhász, Kamiah Smalls, Sevgi Uzun, Awak Kuier, Marine Fauthoux","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/beretta-familia-schio-51-68-galatasaray-cagdas-faktoring/61314"],
+["2026-11-07",3,"İlk 5: Marine Fauthoux, Sevgi Uzun, Elif Bayram, Awak Kuier, Dorka Juhász","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-83-61-besiktas-boa/61335"],
+["2026-11-21",3,"İlk 5: Derin Erdoğan, Sevgi Uzun, Janelle Salaün, Natasha Howard, Dorka Juhász","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/turgutlu-belediyespor-41-102-galatasaray-cagdas-faktoring/61439"],
+["2026-11-25",3,"İlk 5: Derin Erdoğan, Sevgi Uzun, Janelle Salaün, Dorka Juhász, Awak Kuier","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-80-59-kangoeroes-basket-mechelen/61476"],
+["2026-11-28",3,"İlk 5: Derin Erdoğan, Sevgi Uzun, Janelle Salaün, Dorka Juhász, Awak Kuier","https://www.galatasaray.org/haber/basketbol/kadin-basketbol/galatasaray-cagdas-faktoring-73-69-fenerbahce-tarfin/61500"]
+);
