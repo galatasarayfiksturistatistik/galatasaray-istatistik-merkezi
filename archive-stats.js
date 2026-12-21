@@ -90,3 +90,11 @@ verifiedArchiveStats.push(
 ["2026-11-04",2,"İlk 5: Aleksej Nikolic, Şehmus Hazer, Dyshawn Pierre, Oumar Ballo, Chimezie Metu","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/legia-varsova-79-72-galatasaray-mct-technic/61311"],
 ["2026-11-18",2,"İlk 5: Jerome Robinson, Şehmus Hazer, Aleksej Nikolic, Chimezie Metu, Oumar Ballo","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/galatasaray-mct-technic-88-81-legia-varsova/61403"]
 );
+
+verifiedArchiveStats.push(
+["2026-10-25",6,"İlk 5: Mete Sarı, Mustafa Muhittinoğlu, Enes Bulut, İsmail Ar, Buğra Ergun","https://www.galatasaray.org/haber/basketbol/ts-basketbol/karabuk-demir-kartal-37-112-galatasaray-fuzul/61217"],
+["2026-10-31",6,"İlk 5: Mete Sarı, Mustafa Muhittinoğlu, Enes Bulut, İsmail Ar, Buğra Ergun","https://www.galatasaray.org/haber/basketbol/ts-basketbol/galatasaray-fuzul-82-53-gazisehir-gaziantep/61274"],
+["2026-11-07",6,"İlk 5: Mete Sarı, Mustafa Muhittinoğlu, Enes Bulut, İsmail Ar, Buğra Ergun","https://www.galatasaray.org/haber/basketbol/ts-basketbol/bagcilar-belediyesi-62-80-galatasaray-fuzul/61337"],
+["2026-11-09",6,"İlk 5: Mete Sarı, Arda Albayrak, Mahdi Abbasi, Burak Aygan, Lee Manning","https://www.galatasaray.org/haber/basketbol/ts-basketbol/galatasaray-fuzul-90-46-sanliurfa-bb/61355"],
+["2026-11-28",6,"İlk 5: Mustafa Muhittinoğlu, Arda Albayrak, Mahdi Abbasi, Enes Bulut, Burak Aygan","https://www.galatasaray.org/haber/basketbol/ts-basketbol/galatasaray-fuzul-85-43-izmir-buyuksehir-belediyesi/61495"]
+);
