@@ -17,16 +17,16 @@ verifiedOpponentArchiveStats.push(["2026-12-04",0,"Çaykur Rizespor ilk 11: Zafe
 function archiveStartingLineupOnly(value){
  const s=String(value||'');
  const patterns=[
-  /(Galatasaray ilk 11:|İlk 11:|ilk 11:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|Goller|Gol:|Kartlar|Maçın|En skorer|Skor:)|$)/i,
-  /(İlk 5:|başlangıç beşi:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
-  /(Başlangıç altılısı:|İlk altı:|ilk 6:)(.*?)(?=\\s*·\\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/i
+  /(Galatasaray ilk 11:|İlk 11:|ilk 11:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|Goller|Gol:|Kartlar|Maçın|En skorer|Skor:)|$)/i,
+  /(İlk 5:|başlangıç beşi:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
+  /(Başlangıç altılısı:|İlk altı:|ilk 6:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/i
  ];
  for(const re of patterns){
   const m=s.match(re);
   if(m){
    const label=m[1].toLocaleLowerCase('tr-TR').includes('11')?'İlk 11':m[1].toLocaleLowerCase('tr-TR').includes('5')?'İlk 5':'Başlangıç altılısı';
-   let lineup=m[2].trim().replace(/[·,;\\s]+$/,'');
-   const libero=s.match(/Libero:\\s*([^·]+)/i);
+   let lineup=m[2].trim().replace(/[·,;\s]+$/,'');
+   const libero=s.match(/Libero:\s*([^·]+)/i);
    return label+': '+lineup+(libero&&label==='Başlangıç altılısı'?' · Libero: '+libero[1].trim():'');
   }
  }
@@ -85,7 +85,7 @@ function appendVerifiedArchiveStats(card,x){
   details.append(rivalStatus);
  }
  const seenLinks=new Set();
- for(const row of [...rows,...rivalRows]){
+ for(const row of [...rows,...rivalRows].filter(r=>archiveStartingLineupOnly(r[2]))){
   if(row[3]&&!seenLinks.has(row[3])){
    seenLinks.add(row[3]);
    const a=document.createElement('a');
