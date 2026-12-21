@@ -11,14 +11,13 @@ verifiedArchiveStats.push(["2026-11-30",0,"Galatasaray ilk 11: Uğurcan Çakır,
 verifiedOpponentArchiveStats.push(["2026-11-30",0,"Beşiktaş ilk 11: Alexander Nübel, Onyinje Wilfred Ndidi, Salih Özcan, Orkun Kökçü, Badobre Emmanuel Elysee Djedje Agbadou, Ernest Poku, Leandro Trossard, Dusan Vlahovic, Rıdvan Yılmaz, Emirhan Topçu, Michael Amir Murillo Bermudez · Yedekler: Doğan Alemdar, Kartal Kayra Yılmaz, Hyeongyu Oh, Kassoum Ouattara, Ishola Junior Olaitan, Vaclav Cerny, Fabio Miretti, Taylan Bulut, İlhan Fakılı, Tiago Emanuel Embalo Djalo · Değişiklikler: Onyinje Wilfred Ndidi 46′ çıktı, Ishola Junior Olaitan girdi; Rıdvan Yılmaz 67′ çıktı, Kassoum Ouattara girdi; Ernest Poku 67′ çıktı, Vaclav Cerny girdi; Leandro Trossard 90+2′ çıktı, İlhan Fakılı girdi","https://www.tff.org/Default.aspx?macId=317899&pageID=528","Beşiktaş"]);
 function appendVerifiedArchiveStats(card,x){
  const rows=verifiedArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2]));
- const details=document.createElement('details');
+ const details=document.createElement('section');
  details.className='archive-lineup-details';
- details.open=!!window.archiveLineupsVisible;
  details.hidden=false;
  details.style.cssText='margin-top:12px;border:1px solid #705c27;border-radius:8px;padding:10px;display:'+(window.archiveLineupsVisible?'block':'none')+';';
- const summary=document.createElement('summary');
- summary.textContent='Kadrolar ve maç bilgileri';
- summary.style.cssText='cursor:pointer;color:#ffd34e;font-weight:bold;padding:4px';
+ const summary=document.createElement('h3');
+ summary.textContent='Kadrolar';
+ summary.style.cssText='color:#ffd34e;font-size:17px;font-weight:700;margin:4px 0 12px';
  details.append(summary);
  const scoreMatch=String(x[3]||'').match(/^(.*?)\s+\d+\s*[-–:]\s*\d+\s+(.*?)$/);
  const homeTeam=scoreMatch?scoreMatch[1].trim():'Ev sahibi takım';
