@@ -549,6 +549,9 @@ const metricSelect=document.getElementById('statMetric');
 const output=document.getElementById('statOutput');
 const hint=document.getElementById('statHint');
 if(!branchSelect||!scopeSelect||!metricSelect||!output)return;
+branchSelect.replaceChildren();
+branchSelect.add(new Option('Tüm branşlar','all'));
+branches.forEach((name,index)=>branchSelect.add(new Option(name,String(index))));
 const matchMetrics=[
  [['goals','En çok gol atan'],['assists','En çok asist yapan']],
  [['goals','En çok gol atan'],['assists','En çok asist yapan']],
