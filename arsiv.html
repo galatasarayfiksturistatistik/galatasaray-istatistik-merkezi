@@ -488,7 +488,7 @@ async function loadCompletedResults(){
   showWheelLive(data);
   const records=Object.values(data.updates||{});
   matchStatsData={...data.updates,...data.live};document.dispatchEvent(new Event('stats-data-updated'));
-  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
   let changed=false;
   records.forEach(result=>{
    if(result.status!=='finished'||!Number.isFinite(Number(result.homeScore))||!Number.isFinite(Number(result.awayScore)))return;
@@ -581,7 +581,7 @@ function renderTeam(){
  const list=games.filter(x=>Number(x[2])===branch&&outcome(x)!=='u');
  const totals={played:list.length,wins:0,draws:0,losses:0,for:0,against:0,setsFor:0,setsAgainst:0};
  for(const match of list){
-  const score=match[3].match(/(\\d+)\\s*[-–:]\\s*(\\d+)/);if(!score)continue;
+  const score=match[3].match(/(\d+)\\s*[-–:]\\s*(\d+)/);if(!score)continue;
   let a=Number(score[1]),b=Number(score[2]);
   const home=/galatasaray/i.test(match[3].slice(0,score.index)),away=/galatasaray/i.test(match[3].slice(score.index+score[0].length));
   if(home===away)continue;
@@ -598,7 +598,7 @@ function renderTeam(){
 }
 function renderMatch(){
  const branch=Number(branchSelect.value),key=metricSelect.value,totals=new Map();let covered=0;
- const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+ const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
  const add=(name,n)=>{name=String(name||'').trim();if(name&&Number.isFinite(n)&&n>0)totals.set(name,(totals.get(name)||0)+n)};
  for(const match of games){
   if(Number(match[2])!==branch||outcome(match)==='u')continue;
