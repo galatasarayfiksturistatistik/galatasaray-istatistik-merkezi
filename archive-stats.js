@@ -27,12 +27,12 @@ function appendVerifiedArchiveStats(card,x){
  const gsTeam=galatasarayIsHome?homeTeam:awayTeam;
  const rivalTeam=galatasarayIsHome?awayTeam:homeTeam;
  const gsHeading=document.createElement('h4');
- gsHeading.textContent=gsTeam+' kadrosu';
+ const branchIndex=Number(x[2]);\n const femaleBranchNames={1:'Galatasaray Kadın Futbol',3:'Galatasaray Kadın Basketbol',5:'Galatasaray Kadın Voleybol'};\n gsHeading.textContent=(femaleBranchNames[branchIndex]||gsTeam)+' kadrosu';
  details.append(gsHeading);
  if(rows.length){
   for(const row of rows){
    const p=document.createElement('p');
-   p.textContent=row[2];
+   p.textContent=row[2];\n   p.style.whiteSpace='normal';
    p.style.cssText='line-height:1.6;margin:10px 0';
    details.append(p);
   }
