@@ -20,9 +20,9 @@ Anahtarlar ve parolalar Git deposuna yazılmamalı; onaylandıktan sonra GitHub 
 
 | Branş | Kaynak adayı | Doğrulanan yetenek | Otomatik kullanım kararı |
 |---|---|---|---|
-| Kadın voleybol | TVF / VolleyStation Sultanlar | Maç istatistikleri yayımlanıyor. VolleyStation ürün dokümanlarında web/widget için canlı API kabiliyeti anlatılıyor. | TVF/sağlayıcıdan bu lig için API hesabı, veri kapsamı ve yeniden yayımlama izni alınana kadar kapalı. |
-| Erkek voleybol | TVF / VolleyStation Efeler | Maç istatistikleri yayımlanıyor. VolleyStation ürün dokümanlarında web/widget için canlı API kabiliyeti anlatılıyor. | Efeler Ligi kapsamı ve API yetkisi yazılı doğrulanana kadar kapalı. |
-| Erkek basketbol | TBF; TBF'nin veri/istatistik platformu; Sportradar | TBF'nin 2022 Sportradar anlaşması duyurusu var. TBF'nin 2026 faaliyet raporu ortak dijital platformda canlı skor ve ayrıntılı istatistiklerden söz ediyor. | 2022 anlaşmasının güncel kapsamı ve dış geliştirici API/yeniden yayın hakkı doğrulanmadı. Kapalı. |
+| Kadın voleybol | TVF / VolleyStation | TVF 2024-2026 faaliyet raporu, Efeler ve Sultanlar liglerinde e-skor/canlı skor/canlı istatistik sisteminin Data Project'ten VolleyStation'a geçtiğini doğruluyor. | Resmî maç sayfaları ve istatistikler görüntülenebiliyor; dış siteye API/yeniden yayımlama izni doğrulanana kadar kapalı. |
+| Erkek voleybol | TVF / VolleyStation | TVF 2024-2026 faaliyet raporu Efeler Ligi için VolleyStation geçişini açıkça doğruluyor. | Resmî maç sayfaları ve istatistikler görüntülenebiliyor; dış siteye API/yeniden yayımlama izni doğrulanana kadar kapalı. |
+| Erkek basketbol | TBF; TBF'nin veri/istatistik platformu; Sportradar | TBF'nin 2022 Sportradar anlaşması duyurusu var. TBF'nin 2026 dijital platform duyurusu ve faaliyet raporu canlı skor, maç analizi, takım ve oyuncu istatistiklerini doğruluyor. | 2022 anlaşmasının güncel kapsamı ve dış geliştirici API/yeniden yayın hakkı doğrulanmadı. Kapalı. |
 | Kadın basketbol | TBF; TBF'nin veri/istatistik platformu; Sportradar | TBF'nin 2022 anlaşma duyurusunda kadın ligi de yer alıyor; 2026 raporunda ortak platform anlatılıyor. | Güncel sezon kapsamı ve API/yeniden yayın yetkisi doğrulanmadı. Kapalı. |
 | Tekerlekli sandalye basketbol | TBESF; Engelsizbasket; FIBA LiveStats/Genius Sports | TBESF sitesinde lig bilgileri; Engelsizbasket'te maç raporları; FIBA LiveStats uluslararası organizasyonlarda canlı istatistik sunuyor. | Türkiye Süper Ligi için yetkili canlı API veya yeniden yayın izni doğrulanmadı. TBESF'nin belgelenmemiş web servis endpoint'i otomatik kullanılmayacak. Kapalı. |
 | Erkek futbol | TFF; UEFA; Hudl/Wyscout; Opta/Stats Perform | TFF resmî fikstür/sonuç sayfaları; Hudl'nin TFF ile 2025-26 ve 2026-27 sezonlarını kapsayan scouting/video veri anlaşması duyurusu mevcut. | Wyscout/Opta ticari erişim gerektirir; TFF sayfalarının otomatik yeniden kullanımı için şartlar incelenmeli. Kapalı. |
@@ -32,8 +32,8 @@ Anahtarlar ve parolalar Git deposuna yazılmamalı; onaylandıktan sonra GitHub 
 
 - VolleyStation kullanım kılavuzu: https://volleystation.freshdesk.com/support/solutions/articles/103000030663-volleystation-manual
 - VolleyStation Referee ürün açıklaması (web/widget canlı API özelliği): https://www.linkedin.com/products/volleystation-referee/
-- TVF: https://tvf.org.tr/
-- TBF'nin Sportradar anlaşma duyurusu (08.07.2022): https://www.tbf.org.tr/haber/turkiye-basketbol-federasyonu-sportradar-ile-onemli-bir-anlasmaya-imza-atti-08072022
+- TVF 2024-2026 faaliyet raporu (VolleyStation geçişi): https://shgm.gsb.gov.tr/Public/images/SGM/Federasyon/60659TVF_YonetimKurulu_FaaliyetRaporu_19-10-2026.pdf\n- TVF canlı maç/fikstür sistemi: https://fikstur.tvf.org.tr/Fikst%C3%BCr\n- TVF: https://tvf.org.tr/
+- TBF 2026 dijital platform duyurusu: https://www.tbf.org.tr/ligler/tbf-trkiye-basketbol-ligi/haber/turk-basketbolunun-dijital-yuzu-yenilendi-2026-01-01\n- TBF'nin Sportradar anlaşma duyurusu (08.07.2022): https://www.tbf.org.tr/haber/turkiye-basketbol-federasyonu-sportradar-ile-onemli-bir-anlasmaya-imza-atti-08072022
 - TBF 2026 faaliyet raporu: https://shgm.gsb.gov.tr/Public/images/SGM/Federasyon/26890TBF_Faaliyet_Raporu.pdf
 - FIBA GDAP dokümantasyonu ve abonelik/kimlik doğrulama gerekliliği: https://gdap-portal.fiba.basketball/documentation
 - FIBA LiveStats: https://about.fiba.basketball/en/services/data-and-video-solutions/fiba-live-stats
