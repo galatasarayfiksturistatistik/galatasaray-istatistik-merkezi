@@ -420,6 +420,15 @@ function showWheelLive(data){
 }
 
 function appendPlayerStats(card,x){
+ const archiveReports=[
+ {date:'2026-12-18',branch:2,opponent:'Trabzonspor',lines:['Nikola Ivanovic: 16 sayı, 2 asist','KJ Simpson: 14 sayı','Chimezie Metu: 13 sayı, 3 ribaund, 6 asist','Rakip en skorer: Marcus Keene: 24 sayı'],url:'https://www.galatasaray.org/haber/basketbol/erkek-basketbol/trabzonspor-80-78-galatasaray-mct-technic/61667'},
+ {date:'2026-12-19',branch:6,opponent:'Beşiktaş',lines:['En skorer: Enes Bulut: 37 sayı','Arda Albayrak: 8 sayı','Mete Sarı: 6 sayı','Deniz Acar: 6 sayı','Mahdi Abbasi: 4 sayı','Ferit Gümüş: 4 sayı','Lee Manning: 3 sayı'],url:'https://www.galatasaray.org/haber/basketbol/ts-basketbol/besiktas-viennalife-58-68-galatasaray-fuzul/61670'},
+ {date:'2026-12-12',branch:6,opponent:'Amed Spor',lines:['En skorer: Enes Bulut: 44 sayı'],url:'https://www.galatasaray.org/haber/basketbol/ts-basketbol/maca-dogru-besiktas-viennalife-galatasaray-fuzul/61663'},
+ {date:'2026-12-08',branch:4,opponent:'Panathinaikos',lines:['Efe Mandıracı: 20 sayı','Stephen Maar: 15 sayı','Jean Patry: 10 sayı','Setler: 25-20 / 30-28 / 25-21'],url:'https://www.galatasaray.org/haber/voleybol/erkek-voleybol/galatasaray-mades-3-0-panathinaikos/61585'}
+ ];
+ const report=archiveReports.find(r=>r.date===x[0]&&r.branch===Number(x[2])&&x[3].toLocaleLowerCase('tr-TR').includes(r.opponent.toLocaleLowerCase('tr-TR')));
+ if(report){const d=document.createElement('details');d.open=true;const t=document.createElement('summary');t.textContent='Oyuncu istatistikleri';d.append(t);report.lines.forEach(line=>{const p=document.createElement('p');p.textContent=line;d.append(p)});const a=document.createElement('a');a.href=report.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Kaynak: Galatasaray';a.style.color='#ffd34e';d.append(a);card.append(d);}
+
  if(Number(x[2])===5 && x[0]==='2026-12-20' && x[3].includes('Türk Hava Yolları')){
   const d=document.createElement('details');d.open=true;const t=document.createElement('summary');t.textContent='Maç istatistikleri';d.append(t);
   for(const line of ['En skorer: Vita Akimova — 22 sayı','Galatasaray hücum: 44 · Blok: 7 · Ace: 1','Setler: 23-25 / 19-25 / 28-30']){const p=document.createElement('p');p.textContent=line;d.append(p)}
