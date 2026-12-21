@@ -431,7 +431,7 @@ function appendPlayerStats(card,x){
  card.append(statBox);
  const showStat=(field,value)=>{for(const p of statBox.querySelectorAll('p'))if(p.firstChild.textContent===field+' · '){p.lastChild.textContent=value;break;}};
  const norm=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
- const statMatch=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===Number(x[2])&&v.date===x[0]&&norm(x[3]).includes(norm(v.home))&&norm(x[3]).includes(norm(v.away));
+ const statMatch=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===Number(x[2])&&v.date===x[0]&&norm(x[3]).includes(norm(v.home))&&norm(x[3]).includes(norm(v.away)));
  if(statMatch){const d=statMatch.details||{},b=Number(x[2]);
  if(b<2){const goals=(d.goals||[]).filter(g=>!g.ownGoal);if(goals.length){showStat('Gol atanlar',goals.map(g=>g.player).filter(Boolean).join(', '));showStat('Asist yapanlar',goals.map(g=>g.assist).filter(Boolean).join(', ')||'Kayıt yok');for(const [key,label] of [['player','En çok gol atan'],['assist','En çok asist yapan']]){const c={};goals.forEach(g=>{if(g[key])c[g[key]]=(c[g[key]]||0)+1});const m=Math.max(0,...Object.values(c));if(m)showStat(label,Object.keys(c).filter(k=>c[k]===m).join(', ')+' ('+m+')');}}}
  else {const fields=b===2||b===3?[['points','En skorer'],['rebounds','Ribaund lideri'],['assists','Asist lideri'],['blocks','Blok lideri'],['steals','Top çalma lideri']]:b===4||b===5?[['points','En skorer'],['aces','Ace lideri'],['blocks','Blok lideri']]:[['points','Sayı'],['rebounds','Ribaund'],['assists','Asist'],['blocks','Blok'],['steals','Top çalma']];
