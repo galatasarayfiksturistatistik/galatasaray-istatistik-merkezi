@@ -75,38 +75,9 @@ function appendVerifiedArchiveStats(card,x){
   }
  }
 
- const branchSourceAccounts={
-  0:[['Galatasaray resmî hesabı','https://x.com/GalatasaraySK']],
-  1:[['Galatasaray Kadın Futbol resmî hesabı','https://x.com/kadinfutbolGS']],
-  2:[['Galatasaray Basketbol resmî hesabı','https://x.com/GSBasketbol']],
-  3:[['Galatasaray Basketbol resmî hesabı','https://x.com/GSBasketbol']],
-  4:[['Galatasaray Voleybol resmî hesabı','https://x.com/GSVoleybol1905']],
-  5:[['Galatasaray Voleybol resmî hesabı','https://x.com/GSVoleybol1905']],
-  6:[['Galatasaray Tekerlekli Sandalye Basketbol resmî hesabı','https://x.com/tsbgalatasaray']]
- };
- const sourceTitle=document.createElement('h4');
- sourceTitle.textContent='Kontrol edilecek resmî X hesapları';
- details.append(sourceTitle);
- for(const account of (branchSourceAccounts[Number(x[2])]||[])){
-  const a=document.createElement('a');
-  a.href=account[1];a.target='_blank';a.rel='noopener noreferrer';
-  a.textContent=account[0]+' (@'+account[1].split('/').pop()+')';
-  a.style.cssText='display:block;color:#ffd34e;margin:6px 0';
-  details.append(a);
- }
- const opponentAccount=(window.opponentOfficialAccounts||{})[rivalTeam.trim().toLocaleLowerCase('tr-TR')];
- const opponentSource=document.createElement('div');
- opponentSource.style.cssText='line-height:1.5;margin:8px 0;color:#ddd';
- if(opponentAccount && opponentAccount.branches && opponentAccount.branches.includes(Number(x[2])) && opponentAccount.url){
-  const link=document.createElement('a');
-  link.href=opponentAccount.url;link.target='_blank';link.rel='noopener noreferrer';
-  link.textContent=rivalTeam+' · bu branşın resmî hesabı';
-  link.style.cssText='display:block;color:#ffd34e;margin:6px 0';
-  opponentSource.append(link);
- }else{
-  opponentSource.textContent='Rakip kulübün bu branşta resmî takımı ve ona ait resmî hesabı ayrıca doğrulanmadan başka branşın hesabı kullanılmaz. Bu maç için doğrulanmış rakip kadrosu bulunamadı.';
- }
- details.append(opponentSource);
+ // Resmî X hesapları veri doğrulamak için editör tarafından kullanılır;
+ // ziyaretçiye hesap yönlendirmesi gösterilmez. Yalnızca maç kadrosunu
+ // doğrulayan doğrudan maç kaynağı bağlantıları yukarıda sunulur.
  card.append(details);
 }
 verifiedArchiveStats.push(
