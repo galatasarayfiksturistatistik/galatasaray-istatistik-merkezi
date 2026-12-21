@@ -187,7 +187,7 @@ if(upcoming.length){
 }
 let details=document.createElement('details');let summary=document.createElement('summary');summary.textContent='Branşlara göre dağılım';details.append(summary);branches.forEach((v,i)=>{let sub=list.filter(x=>x[2]===i),c=counts(sub);let p=document.createElement('p');p.textContent=v+': '+sub.length+' maç · '+c.w+' galibiyet · '+c.l+' mağlubiyet · '+c.d+' beraberlik'+(c.u?' · '+c.u+' skor eksik':'');details.append(p)});el.append(details);
 }
-let mode="fixture"; function today(){let p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>p.find(v=>v.type===k).value).join("-")} function render(){weekly();archiveBranch.value=b.value;g.replaceChildren();let list=games.filter(x=>{const status=outcome(x);const statusOK=mode==="archive"?status!=="u":mode==="upcoming"?status==="u":true;const branchOK=b.value==="all"||Number(x[2])===Number(b.value);const dateOK=!d.value||x[0]===d.value;return statusOK&&branchOK&&dateOK}).sort((a,b)=>{const playedA=outcome(a)!=="u",playedB=outcome(b)!=="u";if(mode==="archive")return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);if(mode==="fixture"||mode==="all"){if(playedA!==playedB)return playedA?1:-1;if(playedA)return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);}return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);});document.getElementById('count').textContent=list.length+' maç';if(!list.length)g.textContent='Bu seçimde kayıtlı maç yok.';list.forEach(x=>{let a=document.createElement('article');let h=document.createElement('strong');h.textContent=x[3];a.append(h);if(outcome(x)!=='u'){let status=document.createElement('p');status.textContent='Resmî skor kaydı bulunan maç · Arşiv';status.style.color='#f5bc00';a.append(status)}else{let status=document.createElement('p');status.textContent='Skor doğrulanmadı · Tamamlandı olarak arşivlenmedi';status.style.color='#f5bc00';a.append(status)}let p=document.createElement('p');p.textContent=(/^\d{4}-\d{2}-\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'belli değil')+' · '+(/belirli değil/i.test(x[1])?'belli değil':x[1]);a.append(p);let s=document.createElement('small');s.textContent=branches[x[2]]+' · '+x[4];a.append(s);appendPlayerStats(a,x);if(x[0]==='2026-12-20'&&x[2]===5&&x[3].includes('Türk Hava Yolları')){let link=document.createElement('a');link.href='https://sultanlar.volleystation.com/tr/phase-6225-lig-etabi/matches/2602782/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Maç skoru ve istatistikleri (VolleyStation)';link.style.cssText='display:block;color:#ffd34e;margin-top:10px';a.append(link)}g.append(a)})}document.getElementById("upcoming").onclick=()=>{mode="upcoming";render()};document.getElementById("archive").onclick=()=>{mode="archive";render()};document.getElementById("allgames").onclick=()=>{mode="all";render()};wd.addEventListener("input",weekly);wd.addEventListener("change",weekly);wd.addEventListener("blur",weekly);document.getElementById("showweek").onclick=()=>{weekly();document.getElementById("weekrange").scrollIntoView({behavior:"smooth",block:"center"})};function shiftWeek(n){let t=weekStart(wd.value||today());t.setUTCDate(t.getUTCDate()+n*7);wd.value=iso(t);weekly()}document.getElementById("prevweek").onclick=()=>shiftWeek(-1);document.getElementById("nextweek").onclick=()=>shiftWeek(1);document.getElementById("thisweek").onclick=()=>{wd.value=today();weekly()};wd.value=today();b.onchange=render;d.onchange=render;d.oninput=render;archiveBranch.value=b.value;render();
+let mode="fixture"; function today(){let p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>p.find(v=>v.type===k).value).join("-")} function render(){weekly();archiveBranch.value=b.value;g.replaceChildren();let list=games.filter(x=>{const status=outcome(x);const statusOK=mode==="archive"?status!=="u":mode==="upcoming"?status==="u":true;const branchOK=b.value==="all"||Number(x[2])===Number(b.value);const dateOK=!d.value||x[0]===d.value;return statusOK&&branchOK&&dateOK}).sort((a,b)=>{const playedA=outcome(a)!=="u",playedB=outcome(b)!=="u";if(mode==="archive")return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);if(mode==="fixture"||mode==="all"){if(playedA!==playedB)return playedA?1:-1;if(playedA)return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);}return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);});document.getElementById('count').textContent=list.length+' maç';if(!list.length)g.textContent='Bu seçimde kayıtlı maç yok.';list.forEach(x=>{let a=document.createElement('article');let h=document.createElement('strong');h.textContent=x[3];a.append(h);if(outcome(x)!=='u'){let status=document.createElement('p');status.textContent='Resmî skor kaydı bulunan maç · Arşiv';status.style.color='#f5bc00';a.append(status)}else{let status=document.createElement('p');status.textContent='Skor doğrulanmadı · Tamamlandı olarak arşivlenmedi';status.style.color='#f5bc00';a.append(status)}let p=document.createElement('p');p.textContent=(/^\d{4}-\d{2}-\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'belli değil')+' · '+(/belirli değil/i.test(x[1])?'belli değil':x[1]);a.append(p);let s=document.createElement('small');s.textContent=branches[x[2]]+' · '+x[4];a.append(s);if(x[0]==='2026-12-20'&&x[2]===5&&x[3].includes('Türk Hava Yolları')){let link=document.createElement('a');link.href='https://sultanlar.volleystation.com/tr/phase-6225-lig-etabi/matches/2602782/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Maç skoru ve istatistikleri (VolleyStation)';link.style.cssText='display:block;color:#ffd34e;margin-top:10px';a.append(link)}g.append(a)})}document.getElementById("upcoming").onclick=()=>{mode="upcoming";render()};document.getElementById("archive").onclick=()=>{mode="archive";render()};document.getElementById("allgames").onclick=()=>{mode="all";render()};wd.addEventListener("input",weekly);wd.addEventListener("change",weekly);wd.addEventListener("blur",weekly);document.getElementById("showweek").onclick=()=>{weekly();document.getElementById("weekrange").scrollIntoView({behavior:"smooth",block:"center"})};function shiftWeek(n){let t=weekStart(wd.value||today());t.setUTCDate(t.getUTCDate()+n*7);wd.value=iso(t);weekly()}document.getElementById("prevweek").onclick=()=>shiftWeek(-1);document.getElementById("nextweek").onclick=()=>shiftWeek(1);document.getElementById("thisweek").onclick=()=>{wd.value=today();weekly()};wd.value=today();b.onchange=render;d.onchange=render;d.oninput=render;archiveBranch.value=b.value;render();
 const roundBranch=document.getElementById('roundBranch');
 roundBranch.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>roundBranch.add(new Option(v,i)));
 function renderRounds(){
@@ -408,43 +408,6 @@ function showWheelLive(data){
  live.forEach(x=>{const p=document.createElement('p');p.textContent=x.home+' '+x.homeScore+'-'+x.awayScore+' '+x.away+' · '+x.competition;liveWheel.append(p)});
  const note=document.createElement('small');note.textContent='Son veri kontrolü: '+new Date(data.updatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · 15 dakikada bir kontrol';liveWheel.append(note);
 }
-
-let matchStatsData={};
-function statMatch(x,r){
- if(Number(x[2])!==Number(r.branch)||x[0]!==r.date)return false;
- const clean=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
- const t=clean(x[3]),h=clean(r.home),a=clean(r.away);
- const gs=v=>v.includes('galatasaray');
- const opponent=gs(h)?a:h;
- if(!opponent||!t.includes('galatasaray'))return false;
- if(t.includes(h)&&t.includes(a))return true;
- return opponent.length>=4&&t.includes(opponent);
-}
-function appendPlayerStats(card,x){
- const r=Object.values(matchStatsData).find(v=>statMatch(x,v));
- if(!r||!r.details)return;
- const d=r.details, branch=Number(x[2]);
- const lines=[];
- if(branch===0||branch===1){
-  const goals=(d.goals||[]).filter(g=>!g.ownGoal);
-  goals.forEach(g=>lines.push('Gol: '+g.player+(g.minute!=null?' ('+g.minute+"'"+')':'')+(g.assist?' · Asist: '+g.assist:'')));
-  const leaders=(field,label)=>{const counts={};goals.forEach(g=>{if(g[field])counts[g[field]]=(counts[g[field]]||0)+1});const max=Math.max(0,...Object.values(counts));if(max)lines.push(label+': '+Object.keys(counts).filter(k=>counts[k]===max).join(', ')+' ('+max+')')};
-  leaders('player','En çok gol');leaders('assist','En çok asist');
- }else if(branch<6){
-  const metrics=branch===2||branch===3?[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['steals','En çok top çalma'],['blocks','En çok blok']]:[['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok'],['attackPoints','En çok hücum sayısı']];
-  for(const [key,label] of metrics){
-   const rows=(d.players||[]).filter(p=>typeof p.stats?.[key]==='number');
-   if(!rows.length)continue;
-   const max=Math.max(...rows.map(p=>p.stats[key]));
-   lines.push(label+': '+rows.filter(p=>p.stats[key]===max).map(p=>p.name).join(', ')+' ('+max+')');
-  }
- }
- if(!lines.length)return;
- const details=document.createElement('details'),summary=document.createElement('summary');
- summary.textContent='Oyuncu istatistikleri';details.append(summary);
- lines.forEach(line=>{const p=document.createElement('p');p.textContent=line;details.append(p)});card.append(details);
-}
-
 async function loadCompletedResults(){
  try{
   const response=await fetch('./results.json?ts='+Date.now(),{cache:'no-store'});
@@ -452,7 +415,6 @@ async function loadCompletedResults(){
   const data=await response.json();
   showWheelLive(data);
   const records=Object.values(data.updates||{});
-  matchStatsData={...data.updates,...data.live};
   const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
   let changed=false;
   records.forEach(result=>{
@@ -467,7 +429,7 @@ async function loadCompletedResults(){
    const score=result.home+' '+result.homeScore+'-'+result.awayScore+' '+result.away;
    if(match[3]!==score){match[3]=score;changed=true}
   });
-  render();
+  if(changed)render();
   const status=document.createElement('small');
   status.textContent=' · Sonuç verisi kontrolü: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('tr-TR'):'bekleniyor');
   status.style.cssText='display:block;color:#aaa;margin:8px 0';
