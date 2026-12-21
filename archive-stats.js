@@ -19,14 +19,14 @@ function archiveStartingLineupOnly(value){
  const s=String(value||'');
  const patterns=[
   /(Galatasaray ilk 11:|İlk 11:|ilk 11:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|Goller|Gol:|Kartlar|Maçın|En skorer|Skor:)|$)/i,
-  /(İlk 5:|başlangıç beşi:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
-  /(Başlangıç altılısı:|İlk altı:|ilk 6:|İlk altılı:|ilk altılı:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/
+  /(İlk 5:|İlk beş:|Başlangıç beşi:|başlangıç beşi:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
+  /(Başlangıç altılısı:|İlk altı:|ilk 6:|İlk altılı:|ilk altılı:|İlk altı oyuncu:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/
  ];
  for(const re of patterns){
   const m=s.match(re);
   if(m){
    const low=m[1].toLocaleLowerCase('tr-TR');
-   const label=low.includes('11')?'İlk 11':low.includes('5')?'İlk 5':'Başlangıç altılısı';
+   const label=low.includes('11')?'İlk 11':(low.includes('5')||low.includes('beş'))?'İlk 5':'Başlangıç altılısı';
    let lineup=m[2].trim().replace(/[·,;\s]+$/,'');
    const libero=s.match(/Libero:\s*([^·]+)/i);
    let result=label+': '+lineup;
