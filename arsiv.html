@@ -658,40 +658,19 @@ fillMetrics();
 
 const otherLineupBranch=document.getElementById('otherLineupBranch');
 function renderOtherLineups(){
- const target=document.getElementById('otherLineupList');
- const count=document.getElementById('otherLineupCount');
+ const target=document.getElementById('otherLineupList'),count=document.getElementById('otherLineupCount');
  if(!target||!otherLineupBranch)return;
  target.replaceChildren();
  const selected=otherLineupBranch.value||'all';
- const played=games.filter(x=>{
-  const past=/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x[0]))&&x[0]<today();
-  return (past||outcome(x)!=='u')&&(selected==='all'||Number(x[2])===Number(selected));
- }).sort((a,b)=>b[0].localeCompare(a[0])||a[1].localeCompare(b[1]));
- count.textContent=played.length+' oynanmış maç';
- if(!played.length){target.textContent='Bu branşta arşivlenmiş oynanmış maç bulunmuyor.';return;}
- played.forEach(match=>{
-  const card=document.createElement('article');
-  const title=document.createElement('strong');title.textContent=match[3];card.append(title);
-  const meta=document.createElement('p');
-  meta.textContent=(/^\\d{4}-\\d{2}-\\d{2}$/.test(String(match[0]))?new Date(match[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'Tarih belli değil')+' · '+branches[match[2]]+' · '+match[4];
-  card.append(meta);
-  const rows=(typeof verifiedArchiveStats!=='undefined'&&Array.isArray(verifiedArchiveStats))
-   ?verifiedArchiveStats.filter(row=>row[0]===match[0]&&Number(row[1])===Number(match[2])):[];
-  if(!rows.length){
-   const p=document.createElement('p');p.textContent='Bu maç için doğrulanmış kadro bilgisi henüz bulunmuyor.';p.style.color='#ddd';card.append(p);
-  }else{
-   rows.forEach(row=>{
-    const p=document.createElement('p');p.textContent=row[2];p.style.cssText='line-height:1.6;margin:10px 0';card.append(p);
-    if(row[3]){
-     const link=document.createElement('a');link.href=row[3];link.target='_blank';link.rel='noopener noreferrer';link.textContent='Maç raporunu / kaynağı aç';link.style.cssText='display:block;color:#ffd34e;margin:6px 0';card.append(link);
-    }
-   });
-  }
-  target.append(card);
- });
+ const rows=(typeof verifiedArchiveStats!=='undefined'&&Array.isArray(verifiedArchiveStats))
+ ?verifiedArchiveStats.filter(row=>(selected==='all'||Number(row[1])===Number(selected))&&/İlk 11:|İlk 5:|Başlangıç altılısı:|İlk altı:|Başlangıç beşi:/.test(row[2])):[];
+ const seen=new Set(),lineups=[];
+ rows.forEach(row=>{const m=row[2].match(/(?:İlk 11:|İlk 5:|Başlangıç altılısı:|İlk altı:|Başlangıç beşi:)[^·]*/);if(!m)return;const v=m[0].trim(),k=row[0]+'|'+row[1]+'|'+v;if(!seen.has(k)){seen.add(k);lineups.push(v)}});
+ count.textContent=lineups.length+' kadro kaydı';
+ if(!lineups.length){target.textContent='Bu branş için doğrulanmış kadro kaydı bulunmuyor.';return;}
+ lineups.forEach(v=>{const p=document.createElement('p');p.textContent=v;p.style.cssText='padding:10px;margin:8px 0;border:1px solid #705c27;border-radius:8px;line-height:1.6';target.append(p)});
 }
-otherLineupBranch.addEventListener('change',renderOtherLineups);
-renderOtherLineups();
+otherLineupBranch.addEventListener('change',renderOtherLineups);renderOtherLineups();
 </script>
 
 </html>
