@@ -191,6 +191,6 @@ verifiedArchiveStats.push(
 ["2026-10-04",5,"Başlangıç altılısı: Britt Bongaerts, İlkin Aydın, Yasemin Güveli, Vita Akimova, Myriam Sylla, Janset Cemre Erkul · Libero: Ayça Aykaç","https://sultanlar.volleystation.com/en/phase-6225-lig-etabi/matches/2585655/?stats_team=away"]
 );
 verifiedOpponentArchiveStats.push(
-["2026-11-07",1,"İlk 11: Natalia Munteanu, Konya Tajae Plummer, Regina Ibiang Otu, Busem Şeker, Ece Türkoğlu, Kate Elizabeth Bowen, Fatma Şakar, Suliat Olajumoke Abideen, Zsanett Bernadett Kajan, Andrea Staskova, Maria Aparecida Souza Alves · TFF maç detayında Galatasaray'ın yedekleri ve değişiklikleri ayrıca listelenmiştir; rakibin yedek listesi bu kayıtta yer almamaktadır.","https://www.tff.org/Default.aspx?macId=320668&pageID=528","Fenerbahçe ARSAVEV"],
+["2026-11-07",1,"İlk 11: Natalia Munteanu, Konya Tajae Plummer, Regina Ibiang Otu, Busem Şeker, Ece Türkoğlu, Kate Elizabeth Bowen, Fatma Şakar, Suliat Olajumoke Abideen, Zsanett Bernadett Kajan, Andrea Staskova, Maria Aparecida Souza Alves · Rakip yedek listesi bu TFF maç detayında yer almamaktadır.","https://www.tff.org/Default.aspx?macId=320668&pageID=528","Fenerbahçe ARSAVEV"],
 ["2026-12-13",1,"İlk 11: Selda Akgöz, Ece Tekmen, Glory Ogbonna, Meryem Küçükbirinci, İlayda Civelek, Amira Ould Braham, Nihal Saraç, Fadimatou Kome, Rafaela Santos, Jelena Karlicic, Roksolana Kravchuk · Yedekler ve oyuncu değişiklikleri: Beşiktaş'ın resmî maç sayfasında yayımlanan içerikte belirtilmemiş.","https://www.bjk.com.tr/tr/mac_merkezi/canli/27019","Beşiktaş"]
 );
