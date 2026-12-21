@@ -10,8 +10,8 @@ function appendVerifiedArchiveStats(card,x){
  const rows=verifiedArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2]));
  const details=document.createElement('details');
  details.className='archive-lineup-details';
- details.open=true;
- details.hidden=window.archiveLineupsVisible===false;
+ details.open=!!window.archiveLineupsVisible;
+ details.hidden=!window.archiveLineupsVisible;
  details.style.cssText='margin-top:12px;border:1px solid #705c27;border-radius:8px;padding:10px';
  const summary=document.createElement('summary');
  summary.textContent='Kadrolar ve maç bilgileri';
