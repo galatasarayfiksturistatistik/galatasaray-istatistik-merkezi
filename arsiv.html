@@ -191,13 +191,13 @@ const toggleArchiveLineups=document.getElementById('toggleArchiveLineups');
 toggleArchiveLineups.hidden=false;
 toggleArchiveLineups.style.setProperty('display','block','important');
 toggleArchiveLineups.addEventListener('click',()=>{
- window.archiveLineupsVisible=toggleArchiveLineups.getAttribute('aria-pressed')!=='true';
+ window.archiveLineupsVisible=!window.archiveLineupsVisible;
  toggleArchiveLineups.setAttribute('aria-pressed',String(window.archiveLineupsVisible));
  toggleArchiveLineups.setAttribute('aria-expanded',String(window.archiveLineupsVisible));
- document.querySelectorAll('#games .archive-lineup-details').forEach(el=>{
-  el.hidden=!window.archiveLineupsVisible;
-  if(window.archiveLineupsVisible)el.open=true;
- });
+ toggleArchiveLineups.textContent=window.archiveLineupsVisible?'Kadroları gizle':'Kadrolar';
+ // Her tıklamada maç kartlarını yeniden oluştur; seçili branşın bütün maçları
+ // aynı görünürlük durumuyla üretilsin.
+ render();
 });
 function applyArchiveBranch(){render()}
 archiveBranch.addEventListener('change',applyArchiveBranch);
