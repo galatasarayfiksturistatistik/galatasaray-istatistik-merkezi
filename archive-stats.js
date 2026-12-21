@@ -1,20 +1,44 @@
 const verifiedArchiveStats=[["2026-12-19",0,"Goller: Lucas Torreira 10′; Cedric 90′ · Galatasaray ilk 11: Uğurcan Çakır, Roland Sallai, Davinson Sanchez, Abdülkerim Bardakcı, Ismail Jakobs, Gabriel Sara, Lucas Torreira, Aleksey Batrakov, Yunus Akgün, Barış Alper Yılmaz, Deniz Gül","https://www.galatasaray.org/haber/futbol/galatasaray-1-1-corendon-alanyaspor/61675"],["2026-12-04",0,"Goller: Barış Alper Yılmaz 10′, 27′; Deniz Gül 65′","https://www.galatasaray.org/haber/futbol/galatasaray-3-2-caykur-rizespor/61547"],["2026-12-08",0,"Gollerimiz: Lucas Torreira 41′; Barış Alper Yılmaz 49′, 69′ · Galatasaray ilk 11: Uğurcan Çakır, Wilfried Singo, Davinson Sanchez, Abdülkerim Bardakcı, Ismail Jakobs, Mario Lemina, Lucas Torreira, Yunus Akgün, Aleksey Batrakov, Roland Sallai, Barış Alper Yılmaz","https://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/aek-3-3-galatasaray/61586"],["2026-12-13",1,"İlk 11: Patricia, Elif, Eda, Costa, Gbedjissi, Domin, Foederer, Melike Ö., Ebru, Melike P., Cristina · Goller: Melike Pekel 41′; Gbedjissi 52′","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-2-0-besiktas/61627"],["2026-12-18",2,"İlk 5: Jerome Robinson, Nikola Ivanovic, Şehmus Hazer, Chimezie Metu, Oumar Ballo · En skorerlerimiz: Ivanovic 16, KJ Simpson 14, Metu 13 sayı · Metu 6 asist","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/trabzonspor-80-78-galatasaray-mct-technic/61667"],["2026-12-12",2,"İlk 5: Jerome Robinson, Şehmus Hazer, Aleksej Nikolic, Chimezie Metu, Oumar Ballo · En skorerlerimiz: Şehmus Hazer, Oumar Ballo ve KJ Simpson 11’er sayı","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/galatasaray-mct-technic-63-84-anadolu-efes/61625"],["2026-12-15",2,"İlk 5: Aleksej Nikolic, Jerome Robinson, Şehmus Hazer, Chimezie Metu, Oumar Ballo · Robinson ve KJ Simpson 21’er sayı, 6’şar asist · Metu 19 sayı, 8 ribaund · Smailagić 19 sayı · Hazer 10 sayı, 5 asist","https://www.galatasaray.org/haber/basketbol/sig-strasbourg-88-95-galatasaray-mct-technic/61643"],["2026-12-05",2,"Smailagić 15 sayı, 4 ribaund · KJ Simpson 11 sayı, 5 ribaund, 6 asist · Robinson ve Hazer 10’ar sayı","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/tofas-59-68-galatasaray-mct-technic/61559"],["2026-12-20",5,"Başlangıç altılısı: Britt Bongaerts, İlkin Aydın, Yasemin Güveli, Vita Akimova, Myriam Sylla, İlayda Uçak · Libero: Ayça Aykaç · En skorerimiz: Vita Akimova 22 sayı · Setler: 23-25, 19-25, 28-30","https://www.galatasaray.org/haber/voleybol/kadin-voleybol/galatasaray-daikin-0-3-turk-hava-yollari/61685"],["2026-12-19",6,"İlk 5: Mustafa Muhittinoğlu, Deniz Acar, Mete Sarı, Enes Bulut, Burak Aygan · En skorerimiz: Enes Bulut 37 sayı · Arda Albayrak 8 · Mete Sarı ve Deniz Acar 6’şar · Mahdi Abbasi ve Ferit Gümüş 4’er · Lee Manning 3 sayı","https://www.galatasaray.org/haber/basketbol/ts-basketbol/besiktas-viennalife-58-68-galatasaray-fuzul/61670"]];
 function appendVerifiedArchiveStats(card,x){
  const rows=verifiedArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2]));
- if(!rows.length)return;
  const details=document.createElement('details');
+ details.className='archive-lineup-details';
  details.open=true;
+ details.hidden=window.archiveLineupsVisible===false;
  details.style.cssText='margin-top:12px;border:1px solid #705c27;border-radius:8px;padding:10px';
  const summary=document.createElement('summary');
- summary.textContent='Kadro ve maç bilgileri';
+ summary.textContent='Kadrolar ve maç bilgileri';
  summary.style.cssText='cursor:pointer;color:#ffd34e;font-weight:bold;padding:4px';
  details.append(summary);
+ const scoreMatch=String(x[3]||'').match(/^(.*?)\\s+\\d+\\s*[-–:]\\s*\\d+\\s+(.*?)$/);
+ const homeTeam=scoreMatch?scoreMatch[1].trim():'Ev sahibi takım';
+ const awayTeam=scoreMatch?scoreMatch[2].trim():'Deplasman takımı';
+ const galatasarayIsHome=/galatasaray/i.test(homeTeam);
+ const gsTeam=galatasarayIsHome?homeTeam:awayTeam;
+ const rivalTeam=galatasarayIsHome?awayTeam:homeTeam;
+ const gsHeading=document.createElement('h4');
+ gsHeading.textContent=gsTeam+' kadrosu';
+ details.append(gsHeading);
+ if(rows.length){
+  for(const row of rows){
+   const p=document.createElement('p');
+   p.textContent=row[2];
+   p.style.cssText='line-height:1.6;margin:10px 0';
+   details.append(p);
+  }
+ }else{
+  const p=document.createElement('p');
+  p.textContent='Galatasaray kadrosu: Resmî kaynakta doğrulanmış kadro bilgisi henüz eklenmedi.';
+  details.append(p);
+ }
+ const rivalHeading=document.createElement('h4');
+ rivalHeading.textContent=rivalTeam+' kadrosu';
+ details.append(rivalHeading);
+ const rivalStatus=document.createElement('p');
+ rivalStatus.textContent='Rakip takımın kadrosu: Resmî kaynakta doğrulanmış ilk kadro ve yedek bilgisi henüz eklenmedi.';
+ details.append(rivalStatus);
  const seenLinks=new Set();
  for(const row of rows){
-  const p=document.createElement('p');
-  p.textContent=row[2];
-  p.style.cssText='line-height:1.6;margin:10px 0';
-  details.append(p);
   if(row[3]&&!seenLinks.has(row[3])){
    seenLinks.add(row[3]);
    const a=document.createElement('a');
