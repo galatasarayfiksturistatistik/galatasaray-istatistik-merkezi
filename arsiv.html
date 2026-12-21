@@ -535,34 +535,63 @@ if(standingsRoot){
 
 <script>
 (()=>{
-const root=document.getElementById('statExplorer'), b=document.getElementById('archiveBranch'), m=document.getElementById('statMetric'), out=document.getElementById('statOutput');
+const branchSelect=document.getElementById('archiveBranch');
+const metricSelect=document.getElementById('statMetric');
+const output=document.getElementById('statOutput');
+if(!branchSelect||!metricSelect||!output)return;
 const metrics=[
-[['goals','En çok gol atan'],['assists','En çok asist yapan']],
-[['goals','En çok gol atan'],['assists','En çok asist yapan']],
-[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']],
-[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']],
-[['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok']],
-[['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok']],
-[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']]
+ [['goals','En çok gol atan'],['assists','En çok asist yapan']],
+ [['goals','En çok gol atan'],['assists','En çok asist yapan']],
+ [['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']],
+ [['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']],
+ [['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok']],
+ [['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok']],
+ [['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']]
 ];
-function options(){m.replaceChildren();m.add(new Option('İstatistik seçin',''));if(b.value==='all'){m.disabled=true;out.textContent='Önce branş kutusundan bir branş seçin.';return;}m.disabled=false;for(const [key,label] of metrics[Number(b.value)]||[])m.add(new Option(label,key));show()}
-function show(){
-out.replaceChildren();if(b.value==='all'||!m.value)return;const branch=Number(b.value),key=m.value, totals=new Map();let covered=0;
-function add(name,n){name=String(name||'').trim();if(name&&Number.isFinite(n)&&n>0)totals.set(name,(totals.get(name)||0)+n)}
-for(const x of games){if(Number(x[2])!==branch||outcome(x)==='u')continue;
-const norm=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
-const r=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===branch&&v.date===x[0]&&norm(x[3]).includes(norm(v.home))&&norm(x[3]).includes(norm(v.away)));
-if(!r)continue;const d=r.details||{};let found=false;
-if(branch<2){for(const g of d.goals||[]){if(g.ownGoal)continue;const name=key==='goals'?g.player:g.assist;if(name){add(name,1);found=true}}}
-else{for(const p of d.players||[]){const n=p.stats?.[key];if(typeof n==='number'){add(p.name,n);found=true}}}
-if(found)covered++;
+function populateMetrics(){
+ const selected=branchSelect.value;
+ metricSelect.replaceChildren();
+ metricSelect.add(new Option('İstatistik seçin',''));
+ metricSelect.disabled=false;
+ if(selected==='all'){
+  const hint=document.createElement('option');hint.value='';hint.textContent='Önce branş seçin';hint.disabled=true;metricSelect.add(hint);
+  output.textContent='İstatistikleri görüntülemek için önce Branş kutusundan bir branş seçin.';
+  return;
+ }
+ for(const [key,label] of (metrics[Number(selected)]||[]))metricSelect.add(new Option(label,key));
+ output.textContent='';
 }
-if(!totals.size){out.textContent='Bu seçim için doğrulanmış toplu oyuncu verisi henüz yok.';return}
-const title=document.createElement('h3');title.textContent=b.options[b.selectedIndex].text+' · '+m.options[m.selectedIndex].text;out.append(title);
-const note=document.createElement('p');note.textContent='Verisi bulunan '+covered+' maç üzerinden hesaplanmıştır; eksik maçlar toplamda yoktur.';out.append(note);
-const list=document.createElement('ol');for(const [name,n] of [...totals].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'tr'))){const li=document.createElement('li');li.textContent=name+' — '+n;list.append(li)}out.append(list);
+function showStats(){
+ output.replaceChildren();
+ const selected=branchSelect.value,key=metricSelect.value;
+ if(!key)return;
+ if(selected==='all'){output.textContent='Seçtiğin istatistiği listelemek için önce Branş kutusundan bir branş seç.';return;}
+ const branch=Number(selected),totals=new Map();let covered=0;
+ const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+ const add=(name,n)=>{name=String(name||'').trim();if(name&&Number.isFinite(n)&&n>0)totals.set(name,(totals.get(name)||0)+n)};
+ for(const match of games){
+  if(Number(match[2])!==branch||outcome(match)==='u')continue;
+  const record=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===branch&&v.date===match[0]&&normalize(match[3]).includes(normalize(v.home))&&normalize(match[3]).includes(normalize(v.away)));
+  if(!record)continue;
+  const details=record.details||{};let found=false;
+  if(branch<2){
+   for(const goal of details.goals||[]){if(goal.ownGoal)continue;const name=key==='goals'?goal.player:goal.assist;if(name){add(name,1);found=true}}
+  }else{
+   for(const player of details.players||[]){const value=player.stats?.[key];if(typeof value==='number'){add(player.name,value);found=true}}
+  }
+  if(found)covered++;
+ }
+ if(!totals.size){output.textContent='Bu seçim için doğrulanmış toplu oyuncu verisi henüz yok.';return;}
+ const heading=document.createElement('h3');heading.textContent=branchSelect.options[branchSelect.selectedIndex].text+' · '+metricSelect.options[metricSelect.selectedIndex].text;output.append(heading);
+ const note=document.createElement('p');note.textContent='Verisi bulunan '+covered+' maç üzerinden hesaplanmıştır; eksik maçlar toplama dahil değildir.';output.append(note);
+ const list=document.createElement('ol');
+ for(const [name,total] of [...totals].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'tr'))){const item=document.createElement('li');item.textContent=name+' — '+total;list.append(item);}
+ output.append(list);
 }
-b.addEventListener('change',options);m.onchange=show;options();document.addEventListener('stats-data-updated',show);
+branchSelect.addEventListener('change',()=>{populateMetrics();showStats();});
+metricSelect.addEventListener('change',showStats);
+document.addEventListener('stats-data-updated',showStats);
+populateMetrics();
 })();
 </script>
 </html>
