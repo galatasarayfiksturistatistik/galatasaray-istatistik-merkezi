@@ -487,7 +487,7 @@ async function loadCompletedResults(){
   const data=await response.json();
   showWheelLive(data);
   const records=Object.values(data.updates||{});
-  matchStatsData={...data.updates,...data.live};
+  matchStatsData={...data.updates,...data.live};document.dispatchEvent(new Event('stats-data-updated'));
   const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
   let changed=false;
   records.forEach(result=>{
@@ -531,4 +531,43 @@ if(standingsRoot){
  new MutationObserver(removeUnavailableStandingsNotices).observe(standingsRoot,{childList:true,subtree:true,characterData:true});
  removeUnavailableStandingsNotices();
 }
-</script></html>
+</script>
+<section id="statExplorer" style="background:#252525;border:1px solid #705c27;border-radius:12px;padding:14px;margin:14px 0">
+<h2>İstatistik sorgula</h2>
+<label>Branş <select id="statBranch"></select></label>
+<label>İstatistik <select id="statMetric"></select></label>
+<div id="statOutput" aria-live="polite"></div></section>
+<script>
+(()=>{
+const root=document.getElementById('statExplorer'), b=document.getElementById('statBranch'), m=document.getElementById('statMetric'), out=document.getElementById('statOutput');
+const metrics=[
+[['goals','En çok gol atan'],['assists','En çok asist yapan']],
+[['goals','En çok gol atan'],['assists','En çok asist yapan']],
+[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']],
+[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']],
+[['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok']],
+[['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok']],
+[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['blocks','En çok blok'],['steals','En çok top çalma']]
+];
+branches.forEach((v,i)=>b.add(new Option(v,i)));
+function options(){m.replaceChildren();for(const [key,label] of metrics[Number(b.value)])m.add(new Option(label,key));show()}
+function show(){
+out.replaceChildren();const branch=Number(b.value),key=m.value, totals=new Map();let covered=0;
+function add(name,n){name=String(name||'').trim();if(name&&Number.isFinite(n)&&n>0)totals.set(name,(totals.get(name)||0)+n)}
+for(const x of games){if(Number(x[2])!==branch||outcome(x)==='u')continue;
+const norm=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+const r=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===branch&&v.date===x[0]&&norm(x[3]).includes(norm(v.home))&&norm(x[3]).includes(norm(v.away)));
+if(!r)continue;const d=r.details||{};let found=false;
+if(branch<2){for(const g of d.goals||[]){if(g.ownGoal)continue;const name=key==='goals'?g.player:g.assist;if(name){add(name,1);found=true}}}
+else{for(const p of d.players||[]){const n=p.stats?.[key];if(typeof n==='number'){add(p.name,n);found=true}}}
+if(found)covered++;
+}
+if(!totals.size){out.textContent='Bu seçim için doğrulanmış toplu oyuncu verisi henüz yok.';return}
+const title=document.createElement('h3');title.textContent=b.options[b.selectedIndex].text+' · '+m.options[m.selectedIndex].text;out.append(title);
+const note=document.createElement('p');note.textContent='Verisi bulunan '+covered+' maç üzerinden hesaplanmıştır; eksik maçlar toplamda yoktur.';out.append(note);
+const list=document.createElement('ol');for(const [name,n] of [...totals].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'tr'))){const li=document.createElement('li');li.textContent=name+' — '+n;list.append(li)}out.append(list);
+}
+b.onchange=options;m.onchange=show;options();document.addEventListener('stats-data-updated',show);
+})();
+</script>
+</html>
