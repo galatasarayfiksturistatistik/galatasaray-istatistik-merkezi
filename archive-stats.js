@@ -50,3 +50,18 @@ verifiedArchiveStats.push(
 ["2026-11-07",6,"Bağcılar Belediyesi 62-80 Galatasaray Fuzul · Çeyrek / ara skorlar: 17-12, devre 28-42, üçüncü çeyrek sonu 38-55 · Enes Bulut 29 sayı · Mahdi Abbasi 14 sayı · Arda Albayrak 11 sayı · Mete Sarı 8 sayı · Mustafa Muhittinoğlu 6 sayı · Buğra Ergun ve İsmail Ar 4’er sayı · Ferit Gümüş ve Deniz Acar 2’şer sayı","https://www.galatasaray.org/haber/basketbol/ts-basketbol/bagcilar-belediyesi-62-80-galatasaray-fuzul/61337"],
 ["2026-11-09",6,"Galatasaray Fuzul 90-46 Şanlıurfa BB · Çeyrek / ara skorlar: 22-6, devre 42-32, üçüncü çeyrek sonu 67-42 · Enes Bulut 25 sayı · Mahdi Abbasi 23 sayı · Arda Albayrak 14 sayı · Lee Manning 10 sayı · Mete Sarı ve Ferit Gümüş 6’şar sayı · Burak Aygan, Mustafa Muhittinoğlu ve Deniz Acar 2’şer sayı","https://www.galatasaray.org/haber/basketbol/ts-basketbol/galatasaray-fuzul-90-46-sanliurfa-bb/61355"]
 );
+
+verifiedArchiveStats.push(
+["2026-08-29",1,"İlk 11: Morais, Elif, Eda, Costa, Gbedjissi, Chang, Foederer, Jessica, Melike P., Marta, Martín-Prieto","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-0-0-trabzonspor/60839"],
+["2026-09-06",1,"İlk 11: Morais, Elif, Eda, Costa, Gbedjissi, Chang, Foederer, Jessica, Melike P., Melike Ö., Almeida","https://www.galatasaray.org/haber/futbol/kadin-futbol/hakkarigucu-spor-1-1-galatasaray/60903"],
+["2026-09-13",1,"İlk 11: Patricia, Elif, Eda, Costa, Gbedjissi, Foederer, Ebru, Jessica, Melike P., Melike Ö., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-6-0-ankara-bb-fomget/60952"],
+["2026-09-19",1,"İlk 11: Patricia, Elif, Eda, Costa, Gbedjissi, Foederer, Ebru, Jessica, Melike P., Melike Ö., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/sultanbeyli-gucu-0-5-galatasaray/60992"],
+["2026-09-26",1,"İlk 11: Patricia, Elif, Eda, Costa, Gbedjissi, Foederer, Ebru, Domin, Melike P., Melike Ö., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-4-1-amed-sportif-faaliyetler/61018"],
+["2026-10-17",1,"İlk 11: Patricia, Cintra, Cristina, Melike, Markou, Costa, Ebru, Domin, Foederer, Elif, Gbedjissi","https://www.galatasaray.org/haber/futbol/1207-antalyaspor-0-4-galatasaray/61157"],
+["2026-10-23",1,"İlk 11: Esra, İrem, Eda, Markou, Gbedjissi, Chang, Foederer, Marta, Melike Ö., Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-22-0-sile-bilgidoga/61203"],
+["2026-10-28",1,"İlk 11: Morais, Elif, Eda, Markou, Gbedjissi, Domin, Foederer, Jessica, Ebru, Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/yuksekova-1-1-galatasaray/61242"],
+["2026-11-01",1,"İlk 11: Morais, İrem, Eda, Costa, Gbedjissi, Foederer, Ebru, Jessica, Melike Ö., Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-3-1-safi-mcl-bentonit-unye/61280"],
+["2026-11-07",1,"İlk 11: Morais, Elif, Eda, Costa, Gbedjissi, Foederer, Ebru, Jessica, Melike Ö., Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/fenerbahce-arsavev-1-0-galatasaray/61338"],
+["2026-11-14",1,"İlk 11: Morais, İrem, Eda, Costa, Gbedjissi, Domin, Ebru, Chang, Marta, Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-4-1-k-g-kayseri-kadin-fk/61379"],
+["2026-12-09",1,"İlk 11: Aprile, İrem, Eda, Costa, Gbedjissi, Domin, Chang, Ebru, Diawara, Melike P., Cristina","https://www.galatasaray.org/haber/futbol/kadin-futbol/haymana-spor-1-2-galatasaray/61595"]
+);
