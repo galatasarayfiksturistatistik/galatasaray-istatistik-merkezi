@@ -15,7 +15,7 @@ section[id]{scroll-margin-top:115px}
 <section id="resultsPanel"><p id="count"></p><section id="games"></section></section>
 </div>
 </section><section id="standingsPanel"><h2>Puan tabloları</h2><label>Branş: <select id="standBranch"></select></label> <div id="standGroupBox" style="margin:14px 0;padding:12px;border:2px solid #f5bc00;border-radius:10px;background:#252525"><label for="standGroup">Lig / Avrupa</label> <select id="standGroup" style="background:#fff;color:#141414;border:2px solid #f5bc00"><option value="all">Tümü</option><option value="Lig">Lig</option><option value="Avrupa">Avrupa</option></select></div><p>Puan cetvelleri bu sayfada doğrudan görüntülenir. Lig ve Avrupa tabloları ayrı ayrı listelenir.</p><div id="standList"></div></section><section id="rounds"><h2>Lig haftaları</h2><label>Branş: <select id="roundBranch"></select></label><p>Resmî hafta numarası doğrulanmayan maçlar tarih aralığına göre gösterilir.</p><div id="roundlist"></div></section><a href="./index.html" id="backtop">↑ Fikstüre dön</a></main>
-<script src="./archive-stats.js?v=20261221-20"></script>
+<script src="./archive-stats.js?v=20261221-21"></script>
 <script>
 let matchStatsData={};
 const verifiedVolley={
@@ -193,7 +193,6 @@ toggleArchiveLineups.setAttribute('aria-pressed','true');
 toggleArchiveLineups.setAttribute('aria-expanded','true');
 toggleArchiveLineups.hidden=false;
 toggleArchiveLineups.style.setProperty('display','block','important');
-toggleArchiveLineups.onclick=window.toggleArchiveLineups;
 window.toggleArchiveLineups=function(){
  window.archiveLineupsVisible=!window.archiveLineupsVisible;
  const visible=window.archiveLineupsVisible;
@@ -205,6 +204,7 @@ window.toggleArchiveLineups=function(){
   details.style.setProperty('display',visible?'block':'none','important');
  });
 };
+toggleArchiveLineups.addEventListener('click',window.toggleArchiveLineups);
 function applyArchiveBranch(){render()}
 archiveBranch.addEventListener('change',applyArchiveBranch);
 archiveBranch.addEventListener('input',applyArchiveBranch);
