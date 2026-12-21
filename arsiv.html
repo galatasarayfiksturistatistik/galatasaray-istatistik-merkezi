@@ -9,7 +9,7 @@ body:has(#standingsPanel:target) #fixturePanel,body:has(#standingsPanel:target) 
 body:has(#archivePanel:target) #resultsPanel{display:block}
 nav a[aria-current="page"]{background:#a90020;color:white}
 section[id]{scroll-margin-top:115px}
-#fixturePanel{display:none!important}#weekly{display:none!important}#archivePanel{display:block!important}#rounds{display:none!important}#standingsPanel{display:none!important}#resultsPanel{display:block!important}</style><header><div>★ ★ ★ ★ ★</div><h1>Galatasaray İstatistik Merkezi</h1></header><nav aria-label="Bölümler"><a href="./index.html">Fikstür</a><a href="./haftalik.html">Haftalık özet</a><a href="./arsiv.html" aria-current="page">Maç arşivi</a><a href="./haftalar.html">Lig haftaları</a><a href="./puan.html">Puan tabloları</a></nav><main id="home"><div id="imagePreview" hidden><div class="previewBox"><h2 style="text-align:center">Sosyal medya görseli</h2><img id="socialPreview" alt="Galatasaray fikstür sosyal medya görseli önizlemesi"><div class="previewActions"><button id="saveSocialImage" type="button">Görseli indir</button><button id="closeSocialPreview" type="button">Kapat</button></div></div></div><section id="fixturePanel"><h2 id="fixture">Fikstür</h2><label>Branş <select id="branch"></select></label><label>Tarih <input type="date" id="date"></label><p><button id="upcoming">Gelecek maçlar</button><button id="archive">Maç arşivi</button><button id="allgames">Tüm maçlar</button></p><button id="downloadImage" type="button">Sosyal medya görseli (PNG)</button></section><section id="weekly"><h2>Haftalık Galatasaray özeti</h2><p>Bir tarih seç: o tarihin bulunduğu haftanın maçları ve sonuçları aşağıda görünür. Maç olmayan günler listelenmez.</p><label>Hafta seç <input type="date" id="weekdate" required></label> <label>Branş <select id="weekBranch"></select></label><button type="button" id="prevweek">Önceki hafta</button><button type="button" id="nextweek">Sonraki hafta</button><button type="button" id="thisweek">Bu hafta</button><button type="button" id="showweek">Özeti göster</button><p id="weekrange" aria-live="polite"></p><button type="button" id="shareWeek">Haftalık özeti görsel olarak hazırla</button><div id="weekSharePreview" hidden style="background:#252525;border:1px solid #705c27;border-radius:12px;padding:12px;margin:12px 0"></div><div id="weekstats"></div><small>Pazartesi–Pazar arası oynanan kayıtlı maçlar. Skoru eksik maçlar toplamda gösterilir, galibiyet ve mağlubiyete eklenmez. Arşiv eksikse özet de eksik olabilir.</small></section><section id="archivePanel"><h2>Maç arşivi</h2><label>Branş: <select id="archiveBranch"></select></label><div id="statExplorer" style="margin:14px 0 18px"><label for="statScope" style="display:block;margin:8px 4px">İstatistik türü:</label><select id="statScope" style="display:block;width:100%;max-width:100%;min-height:54px;padding:10px 14px;background:#fff;color:#141414;border:2px solid #ddd;border-radius:12px;box-sizing:border-box"><option value="">İstatistik türünü seçin</option><option value="team">Takım genel istatistikleri</option><option value="match">Maç / oyuncu istatistikleri</option></select><label for="statMetric" id="metricLabel" style="display:none;margin:10px 4px 8px">Gösterilecek istatistik:</label><select id="statMetric" style="display:none;width:100%;max-width:100%;min-height:54px;padding:10px 14px;background:#fff;color:#141414;border:2px solid #ddd;border-radius:12px;box-sizing:border-box"><option value="">Önce istatistik türünü seçin</option></select><div id="statOutput" aria-live="polite"></div></div></section><section id="standingsPanel"><h2>Puan tabloları</h2><label>Branş: <select id="standBranch"></select></label> <div id="standGroupBox" style="margin:14px 0;padding:12px;border:2px solid #f5bc00;border-radius:10px;background:#252525"><label for="standGroup">Lig / Avrupa</label> <select id="standGroup" style="background:#fff;color:#141414;border:2px solid #f5bc00"><option value="all">Tümü</option><option value="Lig">Lig</option><option value="Avrupa">Avrupa</option></select></div><p>Puan cetvelleri bu sayfada doğrudan görüntülenir. Lig ve Avrupa tabloları ayrı ayrı listelenir.</p><div id="standList"></div></section><section id="resultsPanel"><p id="count"></p><section id="games"></section></section><section id="rounds"><h2>Lig haftaları</h2><label>Branş: <select id="roundBranch"></select></label><p>Resmî hafta numarası doğrulanmayan maçlar tarih aralığına göre gösterilir.</p><div id="roundlist"></div></section><a href="./index.html" id="backtop">↑ Fikstüre dön</a></main>
+#fixturePanel{display:none!important}#weekly{display:none!important}#archivePanel{display:block!important}#rounds{display:none!important}#standingsPanel{display:none!important}#resultsPanel{display:block!important}</style><header><div>★ ★ ★ ★ ★</div><h1>Galatasaray İstatistik Merkezi</h1></header><nav aria-label="Bölümler"><a href="./index.html">Fikstür</a><a href="./haftalik.html">Haftalık özet</a><a href="./arsiv.html" aria-current="page">Maç arşivi</a><a href="./haftalar.html">Lig haftaları</a><a href="./puan.html">Puan tabloları</a></nav><main id="home"><div id="imagePreview" hidden><div class="previewBox"><h2 style="text-align:center">Sosyal medya görseli</h2><img id="socialPreview" alt="Galatasaray fikstür sosyal medya görseli önizlemesi"><div class="previewActions"><button id="saveSocialImage" type="button">Görseli indir</button><button id="closeSocialPreview" type="button">Kapat</button></div></div></div><section id="fixturePanel"><h2 id="fixture">Fikstür</h2><label>Branş <select id="branch"></select></label><label>Tarih <input type="date" id="date"></label><p><button id="upcoming">Gelecek maçlar</button><button id="archive">Maç arşivi</button><button id="allgames">Tüm maçlar</button></p><button id="downloadImage" type="button">Sosyal medya görseli (PNG)</button></section><section id="weekly"><h2>Haftalık Galatasaray özeti</h2><p>Bir tarih seç: o tarihin bulunduğu haftanın maçları ve sonuçları aşağıda görünür. Maç olmayan günler listelenmez.</p><label>Hafta seç <input type="date" id="weekdate" required></label> <label>Branş <select id="weekBranch"></select></label><button type="button" id="prevweek">Önceki hafta</button><button type="button" id="nextweek">Sonraki hafta</button><button type="button" id="thisweek">Bu hafta</button><button type="button" id="showweek">Özeti göster</button><p id="weekrange" aria-live="polite"></p><button type="button" id="shareWeek">Haftalık özeti görsel olarak hazırla</button><div id="weekSharePreview" hidden style="background:#252525;border:1px solid #705c27;border-radius:12px;padding:12px;margin:12px 0"></div><div id="weekstats"></div><small>Pazartesi–Pazar arası oynanan kayıtlı maçlar. Skoru eksik maçlar toplamda gösterilir, galibiyet ve mağlubiyete eklenmez. Arşiv eksikse özet de eksik olabilir.</small></section><section id="archivePanel"><h2>Maç arşivi</h2><label>Branş: <select id="archiveBranch"></select></label><div id="statExplorer" style="margin:14px 0 18px"><label for="statScope" style="display:block;margin:12px 4px 8px">İstatistik türü:</label><select id="statScope" aria-label="İstatistik türü" style="display:block;width:100%;max-width:100%;min-height:54px;padding:10px 14px;background:#fff;color:#141414;border:2px solid #ddd;border-radius:12px;box-sizing:border-box"><option value="">İstatistik türünü seçin</option><option value="team">Takım genel istatistikleri</option><option value="match">Maç / oyuncu istatistikleri</option></select><label for="statMetric" id="metricLabel" style="display:block;margin:12px 4px 8px">Gösterilecek istatistik:</label><select id="statMetric" aria-label="Gösterilecek istatistik" disabled style="display:block;width:100%;max-width:100%;min-height:54px;padding:10px 14px;background:#fff;color:#141414;border:2px solid #ddd;border-radius:12px;box-sizing:border-box"><option value="">Önce branş ve istatistik türünü seçin</option></select><p id="statHint" style="margin:6px 4px;color:#ddd;font-size:13px">Önce Branş kutusundan bir branş, ardından istatistik türünü seç. Son kutuda istediğin istatistiği seçebilirsin.</p><div id="statOutput" aria-live="polite"></div></div></section><section id="standingsPanel"><h2>Puan tabloları</h2><label>Branş: <select id="standBranch"></select></label> <div id="standGroupBox" style="margin:14px 0;padding:12px;border:2px solid #f5bc00;border-radius:10px;background:#252525"><label for="standGroup">Lig / Avrupa</label> <select id="standGroup" style="background:#fff;color:#141414;border:2px solid #f5bc00"><option value="all">Tümü</option><option value="Lig">Lig</option><option value="Avrupa">Avrupa</option></select></div><p>Puan cetvelleri bu sayfada doğrudan görüntülenir. Lig ve Avrupa tabloları ayrı ayrı listelenir.</p><div id="standList"></div></section><section id="resultsPanel"><p id="count"></p><section id="games"></section></section><section id="rounds"><h2>Lig haftaları</h2><label>Branş: <select id="roundBranch"></select></label><p>Resmî hafta numarası doğrulanmayan maçlar tarih aralığına göre gösterilir.</p><div id="roundlist"></div></section><a href="./index.html" id="backtop">↑ Fikstüre dön</a></main>
 <script src="./archive-stats.js"></script>
 <script>
 let matchStatsData={};
@@ -538,8 +538,8 @@ if(standingsRoot){
 const branchSelect=document.getElementById('archiveBranch');
 const scopeSelect=document.getElementById('statScope');
 const metricSelect=document.getElementById('statMetric');
-const metricLabel=document.getElementById('metricLabel');
 const output=document.getElementById('statOutput');
+const hint=document.getElementById('statHint');
 if(!branchSelect||!scopeSelect||!metricSelect||!output)return;
 const matchMetrics=[
  [['goals','En çok gol atan'],['assists','En çok asist yapan']],
@@ -563,22 +563,25 @@ function fillMetrics(){
  const branch=branchSelect.value,scope=scopeSelect.value;
  metricSelect.replaceChildren();
  metricSelect.add(new Option('İstatistik seçin',''));
- metricLabel.style.display=scope?'block':'none';
- metricSelect.style.display=scope?'block':'none';
- if(!scope){output.textContent='Önce takım genel istatistikleri veya maç / oyuncu istatistikleri seç.';return;}
- if(branch==='all'){metricSelect.disabled=true;metricSelect.options[0].textContent='Önce branş seçin';output.textContent='İstatistikleri görüntülemek için önce Branş kutusundan bir branş seç.';return;}
- metricSelect.disabled=false;
+ metricSelect.disabled=true;
+ if(branch==='all'||!scope){
+  metricSelect.options[0].textContent=branch==='all'?'Önce branş seçin':'Önce istatistik türünü seçin';
+  hint.textContent=branch==='all'?'Önce Branş kutusundan bir branş seç.':'Önce takım genel istatistikleri veya maç / oyuncu istatistikleri türünü seç.';
+  output.textContent='';
+  return;
+ }
  const choices=(scope==='team'?teamMetrics:matchMetrics)[Number(branch)]||[];
- choices.forEach(([key,label])=>metricSelect.add(new Option(label,key)));
+ for(const [key,label] of choices)metricSelect.add(new Option(label,key));
+ metricSelect.disabled=false;
+ hint.textContent='Şimdi Gösterilecek istatistik kutusundan bir seçenek seç.';
  output.textContent='';
 }
 function renderTeam(){
  const branch=Number(branchSelect.value),key=metricSelect.value;
- if(!key)return;
  const list=games.filter(x=>Number(x[2])===branch&&outcome(x)!=='u');
  const totals={played:list.length,wins:0,draws:0,losses:0,for:0,against:0,setsFor:0,setsAgainst:0};
  for(const match of list){
-  const score=match[3].match(/(\d+)\s*[-–:]\s*(\d+)/);if(!score)continue;
+  const score=match[3].match(/(\\d+)\\s*[-–:]\\s*(\\d+)/);if(!score)continue;
   let a=Number(score[1]),b=Number(score[2]);
   const home=/galatasaray/i.test(match[3].slice(0,score.index)),away=/galatasaray/i.test(match[3].slice(score.index+score[0].length));
   if(home===away)continue;
@@ -589,31 +592,25 @@ function renderTeam(){
  totals.difference=totals.for-totals.against;
  totals.setDifference=totals.setsFor-totals.setsAgainst;
  const labels=Object.fromEntries(teamMetrics[branch]);
- const value=totals[key];
  const h=document.createElement('h3');h.textContent=branches[branch]+' · Takım genel istatistikleri';output.append(h);
- const p=document.createElement('p');p.textContent=labels[key]+': '+(value??0);p.style.cssText='font-size:22px;font-weight:700;color:#ffd34e';output.append(p);
- const note=document.createElement('small');note.textContent=list.length+' oynanmış ve skoru kayıtlı maç üzerinden hesaplandı. Futbolda gol, basketbolda sayı, voleybolda set toplamları gösterilir.';output.append(note);
+ const p=document.createElement('p');p.textContent=labels[key]+': '+(totals[key]??0);p.style.cssText='font-size:22px;font-weight:700;color:#ffd34e';output.append(p);
+ const note=document.createElement('small');note.textContent=list.length+' oynanmış ve skoru kayıtlı maç üzerinden hesaplandı.';output.append(note);
 }
 function renderMatch(){
- const branch=Number(branchSelect.value),key=metricSelect.value;
- if(!key)return;
- const totals=new Map();let covered=0;
- const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+ const branch=Number(branchSelect.value),key=metricSelect.value,totals=new Map();let covered=0;
+ const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
  const add=(name,n)=>{name=String(name||'').trim();if(name&&Number.isFinite(n)&&n>0)totals.set(name,(totals.get(name)||0)+n)};
  for(const match of games){
   if(Number(match[2])!==branch||outcome(match)==='u')continue;
   const record=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===branch&&v.date===match[0]&&normalize(match[3]).includes(normalize(v.home))&&normalize(match[3]).includes(normalize(v.away)));
   if(!record)continue;
   const details=record.details||{};let found=false;
-  if(branch<2){
-   for(const goal of details.goals||[]){if(goal.ownGoal)continue;const name=key==='goals'?goal.player:goal.assist;if(name){add(name,1);found=true}}
-  }else{
-   for(const player of details.players||[]){const value=player.stats?.[key];if(typeof value==='number'){add(player.name,value);found=true}}
-  }
+  if(branch<2){for(const goal of details.goals||[]){if(goal.ownGoal)continue;const name=key==='goals'?goal.player:goal.assist;if(name){add(name,1);found=true}}}
+  else{for(const player of details.players||[]){const value=player.stats?.[key];if(typeof value==='number'){add(player.name,value);found=true}}}
   if(found)covered++;
  }
  const h=document.createElement('h3');h.textContent=branches[branch]+' · Maç / oyuncu istatistikleri';output.append(h);
- if(!totals.size){output.textContent='Bu seçim için doğrulanmış oyuncu istatistiği henüz bulunmuyor. Veri geldikçe sıralama burada oluşacak.';return;}
+ if(!totals.size){output.append(document.createTextNode('Bu seçim için doğrulanmış oyuncu istatistiği henüz bulunmuyor.'));return;}
  const note=document.createElement('p');note.textContent='Oyuncu verisi bulunan '+covered+' maç üzerinden hesaplanmıştır; verisi olmayan maçlar toplama dahil değildir.';output.append(note);
  const list=document.createElement('ol');
  for(const [name,total] of [...totals].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'tr'))){const item=document.createElement('li');item.textContent=name+' — '+total;list.append(item);}
@@ -621,9 +618,8 @@ function renderMatch(){
 }
 function showStats(){
  output.replaceChildren();
- if(branchSelect.value==='all'){output.textContent='Önce branş seç.';return;}
- if(!metricSelect.value)return;
- if(scopeSelect.value==='team')renderTeam();else if(scopeSelect.value==='match')renderMatch();
+ if(branchSelect.value==='all'||!scopeSelect.value||!metricSelect.value)return;
+ if(scopeSelect.value==='team')renderTeam();else renderMatch();
 }
 branchSelect.addEventListener('change',()=>{fillMetrics();showStats();});
 scopeSelect.addEventListener('change',()=>{fillMetrics();showStats();});
