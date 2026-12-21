@@ -639,36 +639,4 @@ fillMetrics();
 })();
 </script>
 
-<script>
-/* Maç Arşivi bağımsız listeleme: ana fikstür filtrelerinden etkilenmez. */
-(function(){
- const select=document.getElementById('archiveBranch');
- const list=document.getElementById('games');
- const count=document.getElementById('count');
- if(!select||!list||!count||typeof games==='undefined')return;
- function completed(match){
-  return /\d+\\s*[-–:]\\s*\d+/.test(String(match[3]||'')) &&
-   /galatasaray/i.test(String(match[3]||''));
- }
- function drawArchive(){
-  const branch=select.value||'all';
-  const rows=games.filter(x=>completed(x)&&(branch==='all'||Number(x[2])===Number(branch)))
-   .sort((a,b)=>a[0].localeCompare(b[0])||String(a[1]).localeCompare(String(b[1])));
-  list.replaceChildren();
-  count.textContent=rows.length+' oynanmış maç';
-  if(!rows.length){const p=document.createElement('p');p.textContent='Seçilen branşta kayıtlı skorlu maç bulunamadı.';list.append(p);return;}
-  rows.forEach(x=>{
-   const card=document.createElement('article');
-   const title=document.createElement('strong');title.textContent=x[3];card.append(title);
-   const date=document.createElement('p');
-   date.textContent=(/^\d{4}-\d{2}-\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'belli değil')+' · '+(/belirli değil/i.test(x[1])?'belli değil':x[1]);
-   card.append(date);
-   const meta=document.createElement('small');meta.textContent=(branches[Number(x[2])]||'')+' · '+x[4]+' · Arşiv';card.append(meta);
-   list.append(card);
-  });
- }
- select.addEventListener('change',drawArchive);
- drawArchive();
-})();
-</script>
 </html>
