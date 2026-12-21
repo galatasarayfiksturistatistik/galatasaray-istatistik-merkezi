@@ -66,7 +66,7 @@ function appendVerifiedArchiveStats(card,x){
    p.textContent=archiveStartingLineupOnly(row[2]);
    if(!p.textContent) continue;
    p.style.whiteSpace='normal';
-   p.style.cssText='line-height:1.6;margin:10px 0';
+   p.style.cssText='line-height:1.6;margin:10px 0;white-space:pre-line';
    details.append(p);
   }
  }else{
@@ -85,7 +85,7 @@ function appendVerifiedArchiveStats(card,x){
    const p=document.createElement('p');
    p.textContent=archiveStartingLineupOnly(row[2]);
    if(!p.textContent) continue;
-   p.style.cssText='line-height:1.6;margin:10px 0';
+   p.style.cssText='line-height:1.6;margin:10px 0;white-space:pre-line';
    details.append(p);
   }
  }else{
