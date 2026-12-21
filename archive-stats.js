@@ -19,8 +19,8 @@ function archiveStartingLineupOnly(value){
  const s=String(value||'');
  const patterns=[
   /(Galatasaray ilk 11:|İlk 11:|ilk 11:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|Goller|Gol:|Kartlar|Maçın|En skorer|Skor:)|$)/i,
-  /(İlk 5:|İlk beş:|Başlangıç beşi:|başlangıç beşi:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
-  /(Başlangıç altılısı:|İlk altı:|ilk 6:|İlk altılı:|ilk altılı:|İlk altı oyuncu:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/
+  /(İlk 5:|İlk beş:|Başlangıç beşi:|başlangıç beşi:|İlk 5 oyuncu:|Başlangıç beşi oyuncuları:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Skor:|Çeyrekler|Maçta|Galatasaray)|$)/i,
+  /(Başlangıç altılısı:|İlk altı:|ilk 6:|İlk altılı:|ilk altılı:|İlk altı oyuncu:|Başlangıç altısı:)(.*?)(?=\s*·\s*(?:Yedekler|Değişiklik|En skorer|Setler|Maç kadrosunda|Maçın|Skor:)|$)/
  ];
  for(const re of patterns){
   const m=s.match(re);
@@ -39,6 +39,23 @@ function archiveStartingLineupOnly(value){
   }
  }
  return '';
+}
+function archiveTeamKey(value){
+ return String(value||'').toLocaleLowerCase('tr-TR')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+}
+function archiveOpponentMatches(recordName,matchName){
+ const a=archiveTeamKey(recordName), b=archiveTeamKey(matchName);
+ if(!a||!b) return false;
+ if(a===b||a.includes(b)||b.includes(a)) return true;
+ const aliases={
+  'gebzebelediyesispor':['gebzebelediyespor','gebzebldspor'],
+  'kuzeyboru':['kuzeyboru'],
+  'besiktasviennalife':['besiktas'],
+  'galatasaray':['galatasaray']
+ };
+ return (aliases[a]||[]).some(x=>b.includes(x))||(aliases[b]||[]).some(x=>a.includes(x));
 }
 function appendVerifiedArchiveStats(card,x){
  const rows=verifiedArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2]));
@@ -80,7 +97,7 @@ function appendVerifiedArchiveStats(card,x){
  details.append(rivalHeading);
  // Rakip kadrosu yalnızca maç kaydında rakip takım adı açıkça eşleşiyorsa gösterilir.
  // Tarih ve branşın aynı olması tek başına yeterli değildir; başka rakibin kadrosu karışmamalıdır.
- const rivalRows=verifiedOpponentArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2])&&r[4]&&String(r[4]).trim().toLocaleLowerCase('tr-TR')===rivalTeam.trim().toLocaleLowerCase('tr-TR'));
+ const rivalRows=verifiedOpponentArchiveStats.filter(r=>r[0]===x[0]&&r[1]===Number(x[2])&&r[4]&&archiveOpponentMatches(r[4],rivalTeam));
  if(rivalRows.length){
   for(const row of rivalRows){
    const p=document.createElement('p');
