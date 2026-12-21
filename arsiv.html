@@ -419,6 +419,14 @@ function showWheelLive(data){
  const note=document.createElement('small');note.textContent='Son veri kontrolü: '+new Date(data.updatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · 15 dakikada bir kontrol';liveWheel.append(note);
 }
 
+function statValueForPlayer(branch,player,key){
+ const value=player.stats?.[key];
+ if(typeof value!=='number')return null;
+ const name=String(player.name||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,' ');
+ // Ayça Aykaç is a libero: count at most one verified point per match, never invent points.
+ if(Number(branch)===5&&key==='points'&&name.includes('ayca aykac'))return Math.min(value,1);
+ return value;
+}
 function appendPlayerStats(card,x){
  const statHead=document.createElement('h4');
  statHead.style.cssText='color:#ffd34e;margin:14px 0 4px';
@@ -435,7 +443,7 @@ function appendPlayerStats(card,x){
  if(statMatch){const d=statMatch.details||{},b=Number(x[2]);
  if(b<2){const goals=(d.goals||[]).filter(g=>!g.ownGoal);if(goals.length){showStat('Gol atanlar',goals.map(g=>g.player).filter(Boolean).join(', '));showStat('Asist yapanlar',goals.map(g=>g.assist).filter(Boolean).join(', ')||'Kayıt yok');for(const [key,label] of [['player','En çok gol atan'],['assist','En çok asist yapan']]){const c={};goals.forEach(g=>{if(g[key])c[g[key]]=(c[g[key]]||0)+1});const m=Math.max(0,...Object.values(c));if(m)showStat(label,Object.keys(c).filter(k=>c[k]===m).join(', ')+' ('+m+')');}}}
  else {const fields=b===2||b===3?[['points','En skorer'],['rebounds','Ribaund lideri'],['assists','Asist lideri'],['blocks','Blok lideri'],['steals','Top çalma lideri']]:b===4||b===5?[['points','En skorer'],['aces','Ace lideri'],['blocks','Blok lideri']]:[['points','Sayı'],['rebounds','Ribaund'],['assists','Asist'],['blocks','Blok'],['steals','Top çalma']];
- for(const [key,label] of fields){const rows=(d.players||[]).filter(p=>typeof p.stats?.[key]==='number');if(!rows.length)continue;const m=Math.max(...rows.map(p=>p.stats[key]));showStat(label,rows.filter(p=>p.stats[key]===m).map(p=>p.name).join(', ')+' ('+m+')');}}
+ for(const [key,label] of fields){const rows=(d.players||[]).map(p=>({name:p.name,value:statValueForPlayer(b,p,key)})).filter(p=>p.value!==null);if(!rows.length)continue;const m=Math.max(...rows.map(p=>p.value));showStat(label,rows.filter(p=>p.value===m).map(p=>p.name).join(', ')+' ('+m+')');}}
  }
 
  const archiveReports=[
@@ -474,7 +482,7 @@ function appendPlayerStats(card,x){
   }
  }else if(b<6){
   const metrics=b<4?[['points','En skorer'],['rebounds','En çok ribaund'],['assists','En çok asist'],['steals','En çok top çalma'],['blocks','En çok blok']]:[['points','En skorer'],['aces','En çok ace'],['blocks','En çok blok'],['attackPoints','En çok hücum sayısı']];
-  for(const [key,label] of metrics){const rows=(d.players||[]).filter(p=>typeof p.stats?.[key]==='number');if(!rows.length)continue;const max=Math.max(...rows.map(p=>p.stats[key]));lines.push(label+': '+rows.filter(p=>p.stats[key]===max).map(p=>p.name).join(', ')+' ('+max+')');}
+  for(const [key,label] of metrics){const rows=(d.players||[]).map(p=>({name:p.name,value:statValueForPlayer(b,p,key)})).filter(p=>p.value!==null);if(!rows.length)continue;const max=Math.max(...rows.map(p=>p.value));lines.push(label+': '+rows.filter(p=>p.value===max).map(p=>p.name).join(', ')+' ('+max+')');}
  }
  if(!lines.length)return;
  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Oyuncu istatistikleri';details.open=true;details.append(summary);
@@ -606,7 +614,7 @@ function renderMatch(){
   if(!record)continue;
   const details=record.details||{};let found=false;
   if(branch<2){for(const goal of details.goals||[]){if(goal.ownGoal)continue;const name=key==='goals'?goal.player:goal.assist;if(name){add(name,1);found=true}}}
-  else{for(const player of details.players||[]){const value=player.stats?.[key];if(typeof value==='number'){add(player.name,value);found=true}}}
+  else{for(const player of details.players||[]){const value=statValueForPlayer(branch,player,key);if(value!==null){add(player.name,value);found=true}}}
   if(found)covered++;
  }
  const h=document.createElement('h3');h.textContent=branches[branch]+' · Maç / oyuncu istatistikleri';output.append(h);
