@@ -410,7 +410,18 @@ function showWheelLive(data){
 }
 
 let matchStatsData={};
+const verifiedVolley={
+ '2026-12-19':{players:[['Jean Patry',18],['Efe Mandıracı',15],['Stephen Maar',13]],url:'https://www.galatasaray.org/haber/voleybol/erkek-voleybol/gebze-belediye-spor-0-3-galatasaray-mades/61672'},
+ '2026-12-12':{players:[['Stephen Maar',15],['Jean Patry',13],['Yiğit Savaş Kaplan',10]],url:'https://www.galatasaray.org/haber/voleybol/erkek-voleybol/galatasaray-mades-mobilya-3-0-ibb-spor-kulubu/61618',team:{'Hücum':37,'Blok':8,'Servis':5},detail:'https://efeler.volleystation.com/tr/matches/2602745/?stats_set=2&stats_team=away'}
+};
 function appendPlayerStats(card,x){
+ const v=Number(x[2])===4?verifiedVolley[x[0]]:null;
+ if(v){
+  const det=document.createElement('details'),sum=document.createElement('summary');sum.textContent='Oyuncu istatistikleri';det.append(sum);
+  v.players.forEach(([name,points])=>{const p=document.createElement('p');p.textContent=name+' · '+points+' sayı';det.append(p)});
+  if(v.team){const p=document.createElement('p');p.textContent='Takım istatistikleri: '+Object.entries(v.team).map(([k,n])=>k+' '+n).join(' · ');det.append(p)}
+  const link=document.createElement('a');link.href=v.detail||v.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ayrıntılı maç istatistikleri';link.style.color='#ffd34e';det.append(link);card.append(det);
+ }
  const clean=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
  const r=Object.values(matchStatsData).find(v=>Number(v.branch)===Number(x[2])&&v.date===x[0]&&clean(x[3]).includes(clean(v.home))&&clean(x[3]).includes(clean(v.away)));
  if(!r)return;
