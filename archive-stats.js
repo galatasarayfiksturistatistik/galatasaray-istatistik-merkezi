@@ -10,7 +10,7 @@ function appendVerifiedArchiveStats(card,x){
  summary.textContent='Kadrolar ve maç bilgileri';
  summary.style.cssText='cursor:pointer;color:#ffd34e;font-weight:bold;padding:4px';
  details.append(summary);
- const scoreMatch=String(x[3]||'').match(/^(.*?)\\s+\\d+\\s*[-–:]\\s*\\d+\\s+(.*?)$/);
+ const scoreMatch=String(x[3]||'').match(/^(.*?)\s+\d+\s*[-–:]\s*\d+\s+(.*?)$/);
  const homeTeam=scoreMatch?scoreMatch[1].trim():'Ev sahibi takım';
  const awayTeam=scoreMatch?scoreMatch[2].trim():'Deplasman takımı';
  const galatasarayIsHome=/galatasaray/i.test(homeTeam);
