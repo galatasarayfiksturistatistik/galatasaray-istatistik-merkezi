@@ -591,7 +591,7 @@ function renderTeam(){
  const list=games.filter(x=>Number(x[2])===branch&&outcome(x)!=='u');
  const totals={played:list.length,wins:0,draws:0,losses:0,for:0,against:0,setsFor:0,setsAgainst:0};
  for(const match of list){
-  const score=match[3].match(/(\d+)\\s*[-–:]\\s*(\d+)/);if(!score)continue;
+  const score=match[3].match(/(\d+)\s*[-–:]\s*(\d+)/);if(!score)continue;
   let a=Number(score[1]),b=Number(score[2]);
   const home=/galatasaray/i.test(match[3].slice(0,score.index)),away=/galatasaray/i.test(match[3].slice(score.index+score[0].length));
   if(home===away)continue;
