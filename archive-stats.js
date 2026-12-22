@@ -288,3 +288,8 @@ function appendVolleyPlayerMatchStats(card,x){
  }
  card.append(section);
 }
+
+verifiedArchiveStats.push(
+["2026-11-11",4,"Efe Mandıracı: 10 sayı (7/10 hücum, 1 blok, 2 ace; 2 set). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"],
+["2026-12-20",5,"Vita Akimova: 22 sayı (20/39 hücum, 2 blok). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"]
+);
