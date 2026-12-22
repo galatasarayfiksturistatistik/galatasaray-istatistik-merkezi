@@ -247,9 +247,6 @@ const plan=[
 
 ];
 // Lig haftalarındaki bilinen eşleşmeleri fikstüre de aktar.
-const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-const dateISO=v=>{const m=String(v||'').match(/^(\d{1,2}) (\S+) (\d{4})$/);if(!m)return 'belli değil';const month=monthNames.indexOf(m[2]);return month<0?'belli değil':m[3]+'-'+String(month+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
-const normTeam=v=>String(v).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
 // Bilinen lig eşleşmelerini fikstürle eşleştir; bilinmeyen tarih/saat uydurma.
 plan.forEach((entry,i)=>{
  const league=entry.league.split(' · ')[0];
@@ -651,4 +648,7 @@ fillMetrics();
 
 </script>
 
-</html>
+</html>const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const dateISO=v=>{const m=String(v||'').match(/^(\d{1,2}) (\S+) (\d{4})$/);if(!m)return 'belli değil';const month=monthNames.indexOf(m[2]);return month<0?'belli değil':m[3]+'-'+String(month+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
+const normTeam=v=>String(v).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+
