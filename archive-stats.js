@@ -236,3 +236,23 @@ verifiedArchiveStats.push(
 ["2026-11-22",5,"Vita Akimova: 24 sayı (20/44 hücum, 2 blok, 2 ace). Kaynak: Gibby.","https://x.com/gibbybaris"],
 ["2026-11-08",5,"Vita Akimova: 25 sayı (24/39 hücum, 1 ace). Kaynak: Voleybol Günlüğü.","https://x.com/er_volley"]
 );
+
+/* Maç arşivinde kadrodan bağımsız, açık maç istatistikleri. */
+function appendArchiveMatchStatistics(card,x){
+ const branch=Number(x[2]);
+ const rows=verifiedArchiveStats.filter(r=>r[0]===x[0]&&Number(r[1])===branch);
+ const entries=[];
+ for(const r of rows){
+  const parts=String(r[2]).split(/\s*·\s*/);
+  const stats=parts.filter(p=>/sayı|ribaund|asist|blok|ace|setler|goller|gol:|skorer|mvp|hücum|servis|top çalma/i.test(p)&&!/^(?:ilk 11|ilk 5|başlangıç|yedekler|değişiklikler|maç kadrosu|libero)/i.test(p));
+  if(stats.length)entries.push({stats,url:r[3]});
+ }
+ if(!entries.length)return;
+ const section=document.createElement('section');
+ section.style.cssText='margin:12px 0;padding:12px;border:1px solid #705c27;border-radius:10px;background:#252525;color:white';
+ const h=document.createElement('h3');h.textContent='Maç istatistikleri · Oyuncu istatistikleri';h.style.cssText='color:#ffd34e;font-size:17px;margin:0 0 8px';section.append(h);
+ for(const entry of entries){
+  for(const line of entry.stats){const p=document.createElement('p');p.textContent=line;p.style.cssText='margin:6px 0;line-height:1.5';section.append(p);}
+ }
+ card.append(section);
+}
