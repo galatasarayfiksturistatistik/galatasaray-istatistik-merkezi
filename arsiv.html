@@ -15,7 +15,7 @@ section[id]{scroll-margin-top:115px}
 <section id="resultsPanel"><p id="count"></p><section id="games"></section></section>
 </div>
 </section><section id="standingsPanel"><h2>Puan tabloları</h2><label>Branş: <select id="standBranch"></select></label> <div id="standGroupBox" style="margin:14px 0;padding:12px;border:2px solid #f5bc00;border-radius:10px;background:#252525"><label for="standGroup">Lig / Avrupa</label> <select id="standGroup" style="background:#fff;color:#141414;border:2px solid #f5bc00"><option value="all">Tümü</option><option value="Lig">Lig</option><option value="Avrupa">Avrupa</option></select></div><p>Puan cetvelleri bu sayfada doğrudan görüntülenir. Lig ve Avrupa tabloları ayrı ayrı listelenir.</p><div id="standList"></div></section><section id="rounds"><h2>Lig haftaları</h2><label>Branş: <select id="roundBranch"></select></label><p>Resmî hafta numarası doğrulanmayan maçlar tarih aralığına göre gösterilir.</p><div id="roundlist"></div></section><a href="./index.html" id="backtop">↑ Fikstüre dön</a></main>
-<script src="./archive-stats.js?v=20261222-5"></script>
+<script src="./archive-stats.js?v=20261222-6"></script>
 <script>
 let matchStatsData={};
 const verifiedVolley={
@@ -441,9 +441,9 @@ function statValueForPlayer(branch,player,key){
 }
 function appendPlayerStats(card,x){
  if((Number(x[2])===4||Number(x[2])===5)&&typeof verifiedArchiveStats!=='undefined'){
-  for(const r of verifiedArchiveStats.filter(r=>r[0]===x[0]&&Number(r[1])===Number(x[2])&&String(r[3]).includes('Kaynak:')&&String(r[4]).startsWith('https://x.com/'))){
+  for(const r of verifiedArchiveStats.filter(r=>r[0]===x[0]&&Number(r[1])===Number(x[2])&&String(r[2]).includes('Kaynak:')&&String(r[3]).startsWith('https://x.com/'))){
    const d=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');
-   d.open=true;t.textContent='Voleybol istatistikleri (kısmi)';p.textContent=r[3];a.href=r[4];a.target='_blank';a.rel='noopener noreferrer';a.textContent='X kaynağı';d.append(t,p,a);card.append(d);
+   d.open=true;t.textContent='Voleybol istatistikleri (kısmi)';p.textContent=r[2];a.href=r[3];a.target='_blank';a.rel='noopener noreferrer';a.textContent='X kaynağı';d.append(t,p,a);card.append(d);
   }
  }
 
