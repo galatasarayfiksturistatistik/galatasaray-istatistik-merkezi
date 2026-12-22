@@ -282,7 +282,7 @@ plan.forEach((entry,i)=>{
 branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
 const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · 2026-27 2. DEVRE';section.append(h);
-if(!plan[i].rounds.length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
+if(!plan[i].rounds.length&&!(plan[i].firstHalfRemaining||[]).length){const p=document.createElement('p');p.textContent='Bu branşın ikinci devre lig haftaları için doğrulanmış eşleşme henüz eklenmedi. Resmî fikstür açıklandığında hafta numarasıyla burada gösterilecek.';section.append(p)}
 [...(plan[i].firstHalfRemaining||[]),...plan[i].rounds].forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=(n===null?'Maç':n+'. hafta');card.append(title);const p=document.createElement('p');const result=roundResult(match,i,date,plan[i].league);p.textContent=result?result[3]:match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);section.append(card)});
 target.append(section);
 });
