@@ -256,3 +256,35 @@ function appendArchiveMatchStatistics(card,x){
  }
  card.append(section);
 }
+
+const archiveVolleyPlayerStats=[
+ {date:'2026-11-07',branch:4,name:'Can Koç',points:21},
+ {date:'2026-11-07',branch:4,name:'Stephen Maar',points:19},
+ {date:'2026-11-07',branch:4,name:'Efe Mandıracı',points:14},
+ {date:'2026-11-15',branch:5,name:'Wang Yuanyuan',points:16,blocks:7,aces:1},
+ {date:'2026-11-15',branch:5,name:'Kseniya Liabiodkina',points:18},
+ {date:'2026-12-20',branch:5,name:'Vita Akimova',points:22},
+ {date:'2026-12-20',branch:5,name:'Anna Lazareva',points:20,blocks:2},
+ {date:'2026-12-20',branch:5,name:'Alice Degradi',points:13,blocks:1},
+ {date:'2026-12-03',branch:5,name:'Vita Akimova',points:25,blocks:7,aces:2},
+ {date:'2026-12-03',branch:5,name:'Myriam Sylla',points:20,blocks:4,aces:1},
+ {date:'2026-12-03',branch:5,name:'Wang Yuanyuan',points:14,blocks:4,aces:1},
+ {date:'2026-11-22',branch:5,name:'Vita Akimova',points:24,blocks:2,aces:2},
+ {date:'2026-11-08',branch:5,name:'Vita Akimova',points:25,aces:1}
+];
+
+function appendVolleyPlayerMatchStats(card,x){
+ const branch=Number(x[2]);
+ if(branch!==4&&branch!==5)return;
+ const rows=archiveVolleyPlayerStats.filter(v=>v.date===x[0]&&v.branch===branch);
+ if(!rows.length)return;
+ const section=document.createElement('section');
+ section.style.cssText='margin:12px 0;padding:12px;border:1px solid #705c27;border-radius:10px;background:#252525;color:white';
+ const title=document.createElement('h3');title.textContent='Oyuncu istatistikleri';title.style.color='#ffd34e';section.append(title);
+ for(const v of rows){
+  const p=document.createElement('p');
+  const fields=[['points','sayı'],['blocks','blok'],['aces','ace']].filter(([k])=>typeof v[k]==='number').map(([k,label])=>v[k]+' '+label);
+  p.textContent=v.name+' — '+fields.join(', ');section.append(p);
+ }
+ card.append(section);
+}
