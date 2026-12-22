@@ -241,9 +241,6 @@ const plan=[
 
 ];
 // Lig haftalarındaki bilinen eşleşmeleri fikstüre de aktar.
-const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-const dateISO=v=>{const m=String(v||'').match(/^(\d{1,2}) (\S+) (\d{4})$/);if(!m)return 'belli değil';const month=monthNames.indexOf(m[2]);return month<0?'belli değil':m[3]+'-'+String(month+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
-const normTeam=v=>String(v).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
 // Bilinen lig eşleşmelerini fikstürle eşleştir; bilinmeyen tarih/saat uydurma.
 plan.forEach((entry,i)=>{
  const league=entry.league.split(' · ')[0];
@@ -503,7 +500,7 @@ async function loadCompletedResults(){
   showWheelLive(data);
   const records=Object.values(data.updates||{});
   matchStatsData={...data.updates,...data.live};document.dispatchEvent(new Event('stats-data-updated'));
-  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+  const clean=value=>String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
   let changed=false;
   records.forEach(result=>{
    if(result.status!=='finished'||!Number.isFinite(Number(result.homeScore))||!Number.isFinite(Number(result.awayScore)))return;
@@ -617,7 +614,7 @@ function renderTeam(){
 }
 function renderMatch(){
  const branch=Number(branchSelect.value),key=metricSelect.value,totals=new Map();let covered=0;
- const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+ const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
  const add=(name,n)=>{name=String(name||'').trim();if(name&&Number.isFinite(n)&&n>0)totals.set(name,(totals.get(name)||0)+n)};
  for(const match of games){
   if(Number(match[2])!==branch||outcome(match)==='u')continue;
@@ -647,4 +644,7 @@ document.addEventListener('stats-data-updated',showStats);
 fillMetrics();
 })();
 </script>
-</html>
+</htmlconst monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const dateISO=v=>{const m=String(v||'').match(/^(\d{1,2}) (\S+) (\d{4})$/);if(!m)return 'belli değil';const month=monthNames.indexOf(m[2]);return month<0?'belli değil':m[3]+'-'+String(month+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
+const normTeam=v=>String(v).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+>
