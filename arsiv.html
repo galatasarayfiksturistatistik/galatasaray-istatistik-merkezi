@@ -440,6 +440,13 @@ function statValueForPlayer(branch,player,key){
  return value;
 }
 function appendPlayerStats(card,x){
+ if((Number(x[2])===4||Number(x[2])===5)&&typeof verifiedArchiveStats!=='undefined'){
+  for(const r of verifiedArchiveStats.filter(r=>r[0]===x[0]&&Number(r[1])===Number(x[2])&&String(r[3]).includes('Kaynak:')&&String(r[4]).startsWith('https://x.com/'))){
+   const d=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');
+   d.open=true;t.textContent='Voleybol istatistikleri (kısmi)';p.textContent=r[3];a.href=r[4];a.target='_blank';a.rel='noopener noreferrer';a.textContent='X kaynağı';d.append(t,p,a);card.append(d);
+  }
+ }
+
  const statHead=document.createElement('h4');
  statHead.style.cssText='color:#ffd34e;margin:14px 0 4px';
  statHead.textContent=['Futbol · Oyuncu istatistikleri','Futbol · Oyuncu istatistikleri','Basketbol · Oyuncu istatistikleri','Basketbol · Oyuncu istatistikleri','Voleybol · Oyuncu istatistikleri','Voleybol · Oyuncu istatistikleri','Tekerlekli sandalye basketbol · Oyuncu istatistikleri'][Number(x[2])];
