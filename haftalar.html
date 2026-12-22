@@ -279,6 +279,21 @@ plan.forEach((entry,i)=>{
   if(!exists)games.push([d,!time||/belirli değil|belli değil/i.test(time)?'belli değil':time,i,match,league,2027]);
  });
 });
+// Oynanmış lig maçlarını da göster; hafta numarası doğrulanmadıysa uydurma.
+branches.forEach((branch,i)=>{
+ if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
+ const league=plan[i].league.split(' · ')[0];
+ const leagueKey=normTeam(league);
+ const played=games.filter(x=>Number(x[2])===i&&outcome(x)!=='u'&&normTeam(x[4].split(' · ')[0])===leagueKey);
+ const missing=played.filter(x=>![...(plan[i].firstHalfRemaining||[]),...plan[i].rounds].some(([n,m,d])=>roundResult(m,i,d,plan[i].league)===x));
+ if(!missing.length)return;
+ const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · 2026-27 · Oynanmış lig maçları';section.append(h);
+ missing.sort((a,b)=>a[0].localeCompare(b[0])).forEach(x=>{
+ const card=document.createElement('article'),score=document.createElement('strong'),meta=document.createElement('small');
+ score.textContent=x[3];meta.textContent=(/^\\d{4}-\\d{2}-\\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00').toLocaleDateString('tr-TR'): 'belli değil')+' · '+x[1]+' · Hafta numarası belli değil';
+ card.append(score,document.createElement('br'),meta);section.append(card);
+ });target.append(section);
+});
 branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
 if(plan[i].firstHalfRemaining&&plan[i].firstHalfRemaining.length){
