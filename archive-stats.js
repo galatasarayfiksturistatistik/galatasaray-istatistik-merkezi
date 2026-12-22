@@ -228,7 +228,7 @@ verifiedOpponentArchiveStats.push(["2026-12-06",5,"Başlangıç altılısı: Tu�
 verifiedArchiveStats.push(
 ["2026-11-07",4,"Galatasaray: Can Koç 21 sayı; Stephen Maar 19 sayı; Efe Mandıracı 14 sayı. Kaynak: GS File Hattı (paylaşım teyidi bekleniyor).","https://x.com/gsfilehattii"],
 ["2026-11-15",5,"Galatasaray: Wang Yuanyuan 16 sayı (8/11 hücum, 7 blok, 1 ace). Rakip: Kseniya Liabiodkina 18 sayı. Kaynak: Voleybol Günlüğü (@er_volley).","https://x.com/er_volley"],
-["2026-12-20",5,"Galatasaray: Vita Akimova 22 sayı. Rakip: Anna Lazareva 20 sayı (17/33 hücum, 2 blok, 1 ace), Alice Degradi 13 sayı (12/19 hücum, 1 blok). Setler: 23-25, 19-25, 28-30. Kaynak: Voleybol Günlüğü.","https://x.com/er_volley"]
+["2026-12-20",5,"Galatasaray: Vita Akimova 22 sayı. Rakip: Anna Lazareva 20 sayı (17/33 hücum, 2 blok, 1 ace), Alice Degradi 13 sayı (12/19 hücum, 1 blok). Setler: 23-25, 19-25, 28-30. Kaynak: Voleybol Günlüğü (paylaşım teyidi bekleniyor).","https://x.com/er_volley"]
 );
 
 verifiedArchiveStats.push(
