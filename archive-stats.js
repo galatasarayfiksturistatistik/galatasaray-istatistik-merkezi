@@ -226,7 +226,13 @@ verifiedOpponentArchiveStats.push(["2026-12-06",5,"Başlangıç altılısı: Tu�
 
 // Voleybol: X paylaşımlarından doğrulanabilen maç verileri (kısmi).
 verifiedArchiveStats.push(
-["2026-11-07",4,"Galatasaray: Can Koç 21 sayı (17/29 hücum, 1 blok, 3 ace); Stephen Maar 19 sayı (16/23 hücum, 3 ace); Efe Mandıracı 14 sayı (10/22 hücum, 1 blok, 3 ace). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"],
-["2026-11-15",5,"Galatasaray: Wang Yuanyuan 16 sayı (8/11 hücum, 7 blok, 1 ace). Rakip: Kseniya Liabiodkina 18 sayı. Kaynak: Gibby, Voleybol Günlüğü.","https://x.com/gibbybaris"],
+["2026-11-07",4,"Galatasaray: Can Koç 21 sayı; Stephen Maar 19 sayı; Efe Mandıracı 14 sayı. Kaynak: GS File Hattı (paylaşım teyidi bekleniyor).","https://x.com/gsfilehattii"],
+["2026-11-15",5,"Galatasaray: Wang Yuanyuan 16 sayı (8/11 hücum, 7 blok, 1 ace). Rakip: Kseniya Liabiodkina 18 sayı. Kaynak: Voleybol Günlüğü (@er_volley).","https://x.com/er_volley"],
 ["2026-12-20",5,"Galatasaray: Vita Akimova 22 sayı. Rakip: Anna Lazareva 20 sayı (17/33 hücum, 2 blok, 1 ace), Alice Degradi 13 sayı (12/19 hücum, 1 blok). Setler: 23-25, 19-25, 28-30. Kaynak: Voleybol Günlüğü.","https://x.com/er_volley"]
+);
+
+verifiedArchiveStats.push(
+["2026-12-03",5,"Vita Akimova: 25 sayı (16/33 hücum, 7 blok, 2 ace). Myriam Sylla: 20 sayı (15/28 hücum, 4 blok, 1 ace). Wang Yuanyuan: 14 sayı (9/15 hücum, 4 blok, 1 ace). Takım: 18 blok. Kaynak: Gibby.","https://x.com/gibbybaris"],
+["2026-11-22",5,"Vita Akimova: 24 sayı (20/44 hücum, 2 blok, 2 ace). Kaynak: Gibby.","https://x.com/gibbybaris"],
+["2026-11-08",5,"Vita Akimova: 25 sayı (24/39 hücum, 1 ace). Kaynak: Voleybol Günlüğü.","https://x.com/er_volley"]
 );
