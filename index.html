@@ -190,6 +190,16 @@ function iso(d){return d.toISOString().slice(0,10)}
 function weekStart(date){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d}
 function outcome(x){let m=x[3].match(/(\d+)\s*[-–:]\s*(\d+)/);if(!m)return 'u';let home=/galatasaray/i.test(x[3].slice(0,m.index)),away=/galatasaray/i.test(x[3].slice(m.index+m[0].length));if(home===away)return 'u';let n=+m[1],o=+m[2];if(away)[n,o]=[o,n];return n===o?'d':n>o?'w':'l'}
 function counts(items){let a={w:0,l:0,d:0,u:0};items.forEach(x=>a[outcome(x)]++);return a}
+function weeklyMatchDateTime(x){
+ const valid=/^\d{4}-\d{2}-\d{2}$/.test(String(x[0]));
+ if(!valid)return 'belli değil · belli değil · '+(/belirli değil|belli değil/i.test(String(x[1]))?'belli değil':x[1]);
+ const date=new Date(x[0]+'T12:00:00Z');
+ const dateText=date.toLocaleDateString('tr-TR',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'});
+ const rawDay=date.toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long'});
+ const day=rawDay.charAt(0).toLocaleUpperCase('tr-TR')+rawDay.slice(1);
+ const time=/belirli değil|belli değil/i.test(String(x[1]))?'belli değil':x[1];
+ return dateText+' · '+day+' · '+time;
+}
 function weekly(){
 const preview=document.getElementById('weekSharePreview');preview.hidden=true;preview.replaceChildren();
 let selected=wd.value||today();if(!/^\d{4}-\d{2}-\d{2}$/.test(selected))return;
@@ -204,12 +214,12 @@ let heading=document.createElement('h3');heading.textContent='Maçlar ve sonuçl
 if(!list.length){let p=document.createElement('p');p.textContent='Bu haftada kayıtlı oynanmış maç yok.';el.append(p)}
 for(let i=0;i<7;i++){let date=new Date(start);date.setUTCDate(date.getUTCDate()+i);let day=iso(date),items=list.filter(x=>x[0]===day);if(!items.length)continue;
 let h=document.createElement('h4');h.textContent=date.toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});el.append(h);
-items.forEach(x=>{let card=document.createElement('article'),p=document.createElement('small');p.textContent=branches[x[2]]+' · '+x[4];card.append(p);let title=document.createElement('p');title.textContent=x[3];card.append(title);let r=document.createElement('b');let k=outcome(x);r.textContent={w:'🟢 Galibiyet',l:'🔴 Mağlubiyet',d:'🟡 Beraberlik',u:'Skor eksik'}[k];card.append(r);el.append(card)})}
+items.forEach(x=>{let card=document.createElement('article'),dateMeta=document.createElement('small');dateMeta.textContent=weeklyMatchDateTime(x);dateMeta.style.cssText='display:block;color:#ffd34e;margin-bottom:5px;font-weight:600';card.append(dateMeta);let p=document.createElement('small');p.textContent=branches[x[2]]+' · '+x[4];card.append(p);let title=document.createElement('p');title.textContent=x[3];card.append(title);let r=document.createElement('b');let k=outcome(x);r.textContent={w:'🟢 Galibiyet',l:'🔴 Mağlubiyet',d:'🟡 Beraberlik',u:'Skor eksik'}[k];card.append(r);el.append(card)})}
 // İlk hafta dahil seçilen haftanın henüz oynanmamış maçlarını da göster.
 let upcoming=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
 if(upcoming.length){
  const h=document.createElement('h3');h.textContent='Haftanın oynanacak maçları';el.append(h);
- upcoming.forEach(x=>{const card=document.createElement('article'),meta=document.createElement('small'),p=document.createElement('p');meta.textContent=branches[x[2]]+' · '+(/^\d{4}-\d{2}-\d{2}$/.test(x[0])?new Date(x[0]+'T12:00:00Z').toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}):'belli değil')+' · '+x[1]+' · '+x[4];p.textContent=x[3];card.append(meta,p);el.append(card)});
+ upcoming.forEach(x=>{const card=document.createElement('article'),dateMeta=document.createElement('small'),meta=document.createElement('small'),p=document.createElement('p');dateMeta.textContent=weeklyMatchDateTime(x);dateMeta.style.cssText='display:block;color:#ffd34e;margin-bottom:5px;font-weight:600';meta.textContent=branches[x[2]]+' · '+x[4];p.textContent=x[3];card.append(dateMeta,meta,p);el.append(card)});
 }
 let details=document.createElement('details');let summary=document.createElement('summary');summary.textContent='Branşlara göre dağılım';details.append(summary);branches.forEach((v,i)=>{let sub=list.filter(x=>x[2]===i),c=counts(sub);let p=document.createElement('p');p.textContent=v+': '+sub.length+' maç · '+c.w+' galibiyet · '+c.l+' mağlubiyet · '+c.d+' beraberlik'+(c.u?' · '+c.u+' skor eksik':'');details.append(p)});el.append(details);
 }
