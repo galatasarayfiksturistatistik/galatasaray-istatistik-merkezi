@@ -619,6 +619,22 @@ function renderTeam(){
  const p=document.createElement('p');p.textContent=labels[key]+': '+(totals[key]??0);p.style.cssText='font-size:22px;font-weight:700;color:#ffd34e';output.append(p);
  const note=document.createElement('small');note.textContent=list.length+' oynanmış ve skoru kayıtlı maç üzerinden hesaplandı.';output.append(note);
 }
+// X paylaşımlarında yer alan kısmi voleybol oyuncu verileri; eksik değerler sıfır sayılmaz.
+const volleyPlayerStats=[
+ {date:'2026-11-07',branch:4,name:'Can Koç',points:21},
+ {date:'2026-11-07',branch:4,name:'Stephen Maar',points:19},
+ {date:'2026-11-07',branch:4,name:'Efe Mandıracı',points:14},
+ {date:'2026-11-15',branch:5,name:'Wang Yuanyuan',points:16,blocks:7,aces:1},
+ {date:'2026-11-15',branch:5,name:'Kseniya Liabiodkina',points:18},
+ {date:'2026-12-20',branch:5,name:'Vita Akimova',points:22},
+ {date:'2026-12-20',branch:5,name:'Anna Lazareva',points:20,blocks:2},
+ {date:'2026-12-20',branch:5,name:'Alice Degradi',points:13,blocks:1},
+ {date:'2026-12-03',branch:5,name:'Vita Akimova',points:25,blocks:7,aces:2},
+ {date:'2026-12-03',branch:5,name:'Myriam Sylla',points:20,blocks:4,aces:1},
+ {date:'2026-12-03',branch:5,name:'Wang Yuanyuan',points:14,blocks:4,aces:1},
+ {date:'2026-11-22',branch:5,name:'Vita Akimova',points:24,blocks:2,aces:2},
+ {date:'2026-11-08',branch:5,name:'Vita Akimova',points:25,aces:1}
+];
 function renderMatch(){
  const branch=Number(branchSelect.value),key=metricSelect.value,totals=new Map();let covered=0;
  const normalize=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
@@ -626,8 +642,16 @@ function renderMatch(){
  for(const match of games){
   if(Number(match[2])!==branch||outcome(match)==='u')continue;
   const record=Object.values(matchStatsData||{}).find(v=>Number(v.branch)===branch&&v.date===match[0]&&normalize(match[3]).includes(normalize(v.home))&&normalize(match[3]).includes(normalize(v.away)));
-  if(!record)continue;
-  const details=record.details||{};let found=false;
+  const details=record?.details||{};let found=false;
+  if(branch===4||branch===5){
+   const extra=volleyPlayerStats.filter(v=>v.date===match[0]&&v.branch===branch);
+   for(const v of extra){
+    if(typeof v[key]!=='number')continue;
+    const existing=(details.players||[]).find(p=>normalize(p.name)===normalize(v.name)&&typeof p.stats?.[key]==='number');
+    if(!existing){add(v.name,v[key]);found=true;}
+   }
+  }
+  if(!record){if(found)covered++;continue;}
   if(branch<2){for(const goal of details.goals||[]){if(goal.ownGoal)continue;const name=key==='goals'?goal.player:goal.assist;if(name){add(name,1);found=true}}}
   else{for(const player of details.players||[]){const value=statValueForPlayer(branch,player,key);if(value!==null){add(player.name,value);found=true}}}
   if(found)covered++;
