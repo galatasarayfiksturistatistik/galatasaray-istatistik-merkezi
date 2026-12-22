@@ -223,3 +223,10 @@ verifiedArchiveStats.push(["2026-12-04",0,"Galatasaray ilk 11: Uğurcan Çakır,
 verifiedOpponentArchiveStats.push(["2026-12-04",0,"İlk 11: Zafer Görgen, Attila Mocsi, Ali Sowe, Ibrahim Olawoyin, Adedire Emmanuel Oluwatofunmi Awokoya-Mebude, Taylan Antalyalı, Zakaria Ariss, Qazim Laci, Siaka Bakayoko, Ahmed Kutucu, Mithat Pala · Yedekler: Efe Doğan, Khusniddin Alikulov, Tayyip Talha Sanuç, Moussa Diakite, Dal Varesanovic, Umut Erdem, Gennaro Borrelli, Albert-Iustin Doicaru, Modibo Sagnan, Emrecan Bulut · Değişiklikler: Attila Mocsi 30′ çıktı, Modibo Sagnan girdi; Ali Sowe 60′ çıktı, Emrecan Bulut girdi; Mebude 60′ çıktı, Gennaro Borrelli girdi; Zafer Görgen 72′ çıktı, Efe Doğan girdi; Ahmed Kutucu 72′ çıktı, Albert-Iustin Doicaru girdi","https://www.tff.org/Default.aspx?macID=317907&pageID=29","Çaykur Rizespor"]);
 
 verifiedOpponentArchiveStats.push(["2026-12-06",5,"Başlangıç altılısı: Tuğba İvegin, Yaren Işık, Julia Szczurowska, Czyrnianska, Ayçin Akyol, Gamze Kılıç · Yedekler: Buse Kayacan, Gülce Güçtekin, Tutku Burcu Yüzgenç, Kurilo, Dumancic, Ayşe Çürük","https://www.star.com.tr/spor/mac-sonucu-galatasaray-3-0-kuzeyboru-haber-2058130/","Kuzeyboru"]);
+
+// Voleybol: X paylaşımlarından doğrulanabilen maç verileri (kısmi).
+verifiedArchiveStats.push(
+["2026-11-07",4,"Galatasaray: Can Koç 21 sayı (17/29 hücum, 1 blok, 3 ace); Stephen Maar 19 sayı (16/23 hücum, 3 ace); Efe Mandıracı 14 sayı (10/22 hücum, 1 blok, 3 ace). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"],
+["2026-11-15",5,"Galatasaray: Wang Yuanyuan 16 sayı (8/11 hücum, 7 blok, 1 ace). Rakip: Kseniya Liabiodkina 18 sayı. Kaynak: Gibby, Voleybol Günlüğü.","https://x.com/gibbybaris"],
+["2026-12-20",5,"Galatasaray: Vita Akimova 22 sayı. Rakip: Anna Lazareva 20 sayı (17/33 hücum, 2 blok, 1 ace), Alice Degradi 13 sayı (12/19 hücum, 1 blok). Setler: 23-25, 19-25, 28-30. Kaynak: Voleybol Günlüğü.","https://x.com/er_volley"]
+);
