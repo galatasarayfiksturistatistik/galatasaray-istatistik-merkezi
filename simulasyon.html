@@ -18,6 +18,10 @@
 <div class="stage"><strong>Organizasyondaki rakipler</strong><div id="footballOpp" class="muted">Resmî katılım ve kura bilgisi bekleniyor.</div></div>
 <div class="stage"><strong>İlerleme olasılıkları</strong><div id="footballProb" class="grid"><div class="pill">Veri yetersiz</div></div></div>
 </div>
+<div class="panel"><div class="section-kicker">01B · Kadın Futbol</div><h2>Kadın Futbol Simülasyonu</h2>
+<div class="stage"><strong>Avrupa organizasyonu</strong><p class="muted" id="womenFootballOrg">Galatasaray Kadın Futbol şu anda bir Avrupa kupasında yer almıyor.</p></div>
+<div class="stage"><strong>İlerleme olasılıkları</strong><p class="muted">Avrupa kupası katılımı olmadığı için bu sezon aşama veya olasılık gösterilmez.</p></div>
+</div>
 <div class="panel"><div class="section-kicker">02 · Voleybol</div><h2>Voleybol Simülasyonu</h2>
 <label for="volleyTeam">Takım</label><select id="volleyTeam"><option value="Kadın Voleybol">Galatasaray Kadın Voleybol</option><option value="Erkek Voleybol">Galatasaray Erkek Voleybol</option></select>
 <div class="stage"><strong>Avrupa organizasyonu</strong><p class="muted" id="volleyOrg">Seçilen takım ve sezonun resmî katılımı doğrulandığında gösterilecek.</p></div>
@@ -49,41 +53,58 @@ const areas=[
  {key:'basket',team:'basketTeam',org:'basketOrg',opp:'basketOpp',prob:'basketProb',name:'Basketbol'},
  {key:'wheel',team:'wheelTeam',org:'wheelOrg',opp:'wheelOpp',prob:'wheelProb',name:'Tekerlekli Basketbol'}
 ];
+function stageCards(target, stages){
+ target.replaceChildren();
+ if(!stages){
+  const note=document.createElement('p');note.className='muted warning';
+  note.textContent='Bu takımın seçili sezondaki organizasyon formatı doğrulanınca gerçek aşamalar burada ayrı kartlar halinde gösterilecek.';
+  target.append(note);return;
+ }
+ stages.forEach((stage)=>{
+  const card=document.createElement('div');card.className='panel';card.style.margin='0';
+  const heading=document.createElement('strong');heading.textContent=stage;
+  const p=document.createElement('p');p.className='muted';p.textContent='Bu aşamaya ulaşma / bu aşamayı geçme olasılığı: Veri yetersiz';
+  card.append(heading,p);target.append(card);
+ });
+}
 function renderArea(a){
  const season=$('season').value,team=$(a.team).value;
- let org='Bu sezon için resmî katılım ve organizasyon bilgisi doğrulanmayı bekliyor.';
- let opponents='Resmî katılım ve kura bilgisi doğrulanmadan rakip listesi oluşturulmaz.';
- if(a.key==='wheel'&&season==='2026-27'){
-  org='IWBF EuroCup Champions';
-  opponents='<ul><li>BSR Amiab Albacete</li><li>Fenerbahçe İstanbul Jet</li><li>Hornets Le Cannet</li></ul><p class="muted">Galatasaray Fuzul ile aynı Grup A’da yer alan takımlar. Grup karşılaşmaları skor simülasyonuna alınmaz.</p>';
+ let org='Bu sezon için resmî katılım doğrulanmayı bekliyor.';
+ let opponents='Resmî kura ve katılımcı listesi doğrulanmadan rakip listesi oluşturulmaz.';
+ let stages=null;
+ if(season==='2026-27'){
+  if(a.key==='football'){
+   org='UEFA Şampiyonlar Ligi';
+   stages=['Lig aşaması','Eleme aşaması play-off turu','Son 16 turu','Çeyrek final','Yarı final','Final'];
+   opponents='Lig aşamasındaki rakipler ve sıralama UEFA’nın resmî verilerinden alınır.';
+  }
+  if(a.key==='volley'){
+   org='CEV Şampiyonlar Ligi · '+(team==='Kadın Voleybol'?'Kadınlar':'Erkekler');
+   stages=['Grup aşaması','Eleme / play-off turu (formatta yer alıyorsa)','Çeyrek final','Yarı final','Final'];
+   opponents='Yalnızca seçilen takımın CEV Şampiyonlar Ligi kura ve grup verileri gösterilir.';
+  }
+  if(a.key==='basket'&&team==='Erkek Basketbol'){
+   org='Basketball Champions League (BCL)';
+   stages=['Normal sezon · Grup aşaması','Play-In','Son 16 · Grup aşaması','Çeyrek final serisi','Final Four · Yarı final','Final'];
+   opponents='BCL’deki grup ve sonraki tur rakipleri resmî kura / sıralamaya göre gösterilir.';
+  }
+  if(a.key==='basket'&&team==='Kadın Basketbol'){
+   org='EuroLeague Women';
+   stages=['Birinci tur · Grup aşaması','İkinci tur · Grup aşaması','Yarı final Play-In','Çeyrek final Play-In','Final Six · Çeyrek final','Final Six · Yarı final','Final','Üçüncülük maçı'];
+   opponents='Yalnızca EuroLeague Women katılımcıları ve Galatasaray’ın kendi grup / eşleşme rakipleri gösterilir.';
+  }
+  if(a.key==='wheel'){
+   org='IWBF Europe EuroCup · EuroCup 1 / Champions';
+   stages=['Ön eleme / grup aşaması (Galatasaray’ın bulunduğu tur)','Çeyrek final grubu','Final Four · Yarı final','Final'];
+   opponents='Galatasaray Fuzul’ün yer aldığı IWBF Europe EuroCup grubundaki takımlar ve sonraki tur eşleşmeleri gösterilir.';
+   if(team==='Galatasaray Fuzul'){
+    opponents='<ul><li>BSR Amiab Albacete</li><li>Fenerbahçe İstanbul Jet</li><li>Hornets Le Cannet</li></ul><p class="muted">2026-27 sezonu Grup A katılımcıları.</p>';
+   }
+  }
  }
- if(a.key==='volley') org=team==='Kadın Voleybol'?'CEV organizasyonları · Sezon katılımı doğrulanmalı.':'CEV organizasyonları · Sezon katılımı doğrulanmalı.';
- if(a.key==='basket') org='FIBA Europe / ilgili Avrupa kupası · Sezon katılımı doğrulanmalı.';
- if(a.key==='football') org='UEFA Avrupa kupaları · Sezon katılımı doğrulanmalı.';
  $(a.org).textContent=org;
  $(a.opp).innerHTML=opponents;
- const formatStages = {
-  '2026-27': {
-   football: null,
-   volley: null,
-   basket: ['Normal sezon · Grup aşaması','Play-In','Son 16 · İkinci grup aşaması','Çeyrek final (Son 8)','Final Four · Yarı final (Son 4)','Final · Şampiyonluk'],
-   wheel: ['Grup aşaması','Çeyrek final grubu','Final Four · Yarı final','Final · Şampiyonluk']
-  }
- };
- const stageLabels = (a.key==='basket' && team!=='Erkek Basketbol') ? null : (formatStages[season]?.[a.key] || null);
- $(a.prob).replaceChildren();
- if(!stageLabels){
-  const note=document.createElement('p');note.className='muted warning';
-  note.textContent='Bu takımın seçili sezondaki Avrupa organizasyonu ve resmî formatı doğrulanınca yalnızca o kupanın gerçek aşamaları burada ayrı kartlar olarak gösterilecek.';
-  $(a.prob).append(note);
- } else {
-  stageLabels.forEach((label,index)=>{
-   const d=document.createElement('div');d.className='panel';d.style.margin='0';
-   const b=document.createElement('strong');b.textContent=label;
-   const p=document.createElement('p');p.className='muted';p.textContent='O aşamaya ulaşma olasılığı: Veri yetersiz';
-   d.append(b,p);$(a.prob).append(d);
-  });
- }
+ stageCards($(a.prob),stages);
 }
 function updateAll(){ $('seasonNote').textContent=$('season').value+' sezonu · Her branşın verileri ayrı değerlendirilir.';areas.forEach(renderArea)}
 fillSeasons();
