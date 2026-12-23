@@ -215,7 +215,7 @@ for(let i=0;i<7;i++){let date=new Date(start);date.setUTCDate(date.getUTCDate()+
 let h=document.createElement('h4');h.textContent=date.toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});el.append(h);
 items.forEach(x=>{let card=document.createElement('article'),p=document.createElement('small');p.textContent=branches[x[2]]+' · '+x[4];card.append(p);let title=document.createElement('p');title.textContent=x[3];card.append(title);let r=document.createElement('b');let k=outcome(x);r.textContent={w:'🟢 Galibiyet',l:'🔴 Mağlubiyet',d:'🟡 Beraberlik',u:'Skor eksik'}[k];card.append(r);el.append(card)})}
 // İlk hafta dahil seçilen haftanın henüz oynanmamış maçlarını da göster.
-let upcoming=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+let upcoming=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u' && !(x[0]==='2026-12-23' && ((Number(x[2])===0&&/Muşspor/i.test(x[3]))||(Number(x[2])===2&&/Cibona/i.test(x[3]))))).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
 if(upcoming.length){
  const h=document.createElement('h3');h.textContent='Haftanın oynanacak maçları';el.append(h);
  upcoming.forEach(x=>{const card=document.createElement('article'),meta=document.createElement('small'),p=document.createElement('p');meta.textContent=branches[x[2]]+' · '+x[0].split('-').reverse().join('.')+' · '+x[1]+' · '+x[4];p.textContent=x[3];card.append(meta,p);el.append(card)});
@@ -527,6 +527,7 @@ async function loadCompletedResults(){
     return text.includes(home)&&text.includes(away);
    });
    if(!match)return;
+   if(match[0]==='2026-12-23' && ((Number(match[2])===0 && /Muşspor/i.test(match[3])) || (Number(match[2])===2 && /Cibona/i.test(match[3]))))return;
    const score=result.home+' '+result.homeScore+'-'+result.awayScore+' '+result.away;
    if(match[3]!==score){match[3]=score;changed=true}
   });
