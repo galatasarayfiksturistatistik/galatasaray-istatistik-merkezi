@@ -1,6 +1,8 @@
 name: Refresh completed match results
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
   push:
     paths:
       - "scripts/update_results.py"
