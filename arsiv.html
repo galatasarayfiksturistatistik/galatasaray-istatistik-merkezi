@@ -437,9 +437,9 @@ function statValueForPlayer(branch,player,key){
 }
 function appendPlayerStats(card,x){
  if((Number(x[2])===4||Number(x[2])===5)&&typeof verifiedArchiveStats!=='undefined'){
-  for(const r of verifiedArchiveStats.filter(r=>r[0]===x[0]&&Number(r[1])===Number(x[2])&&String(r[2]).includes('Kaynak:')&&String(r[3]).startsWith('https://x.com/'))){
+  for(const r of verifiedArchiveStats.filter(r=>r[0]===x[0]&&Number(r[1])===Number(x[2])&&String(r[2]).includes('Kaynak:')&&(String(r[3]).startsWith('https://x.com/')||String(r[3]).startsWith('https://www.galatasaray.org/haber/')))){
    const d=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');
-   d.open=true;t.textContent='Voleybol istatistikleri (kısmi)';p.textContent=r[2];a.href=r[3];a.target='_blank';a.rel='noopener noreferrer';a.textContent='X kaynağı';d.append(t,p,a);card.append(d);
+   d.open=true;t.textContent='Voleybol istatistikleri (kısmi)';p.textContent=r[2];a.href=r[3];a.target='_blank';a.rel='noopener noreferrer';a.textContent='Kaynak';d.append(t,p,a);card.append(d);
   }
  }
 
