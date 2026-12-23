@@ -293,3 +293,9 @@ verifiedArchiveStats.push(
 ["2026-11-11",4,"Efe Mandıracı: 10 sayı (7/10 hücum, 1 blok, 2 ace; 2 set). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"],
 ["2026-12-20",5,"Vita Akimova: 22 sayı (20/39 hücum, 2 blok). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"]
 );
+
+// 22 December 2026: official match report and GS File Hattı public match stats.
+verifiedArchiveStats.push(
+["2026-12-22",4,"Başlangıç: Yiğit Savaş Kaplan, Cafer Kirkit, Micah Ma’a, Jean Patry, Stephen Maar, Faik Samed Güneş, Samet Yalçın. Setler: 20-25, 25-18, 25-22, 25-23. Kaynak: Galatasaray.","https://www.galatasaray.org/haber/voleybol/erkek-voleybol/galatasaray-mades-mobilya-3-1-altekma/61698"],
+["2026-12-22",4,"Jean Patry: 26 sayı (23/37 hücum, 1 blok, 2 ace). Stephen Maar: 13 sayı (12/23 hücum, 1 ace). Gökçen Yüksel: 12 sayı (12/28 hücum). Micah Ma’a: 5 sayı (4 blok, 1 ace), 12 başarılı savunma. Kaynak: GS File Hattı.","https://x.com/gsfilehattii"]
+);
