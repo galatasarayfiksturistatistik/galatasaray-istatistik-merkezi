@@ -196,7 +196,8 @@ weekBranch.add(new Option('Tüm branşlar','all'));branches.forEach((v,i)=>weekB
 function weekBranchOK(x){return weekBranch.value==='all'||Number(x[2])===Number(weekBranch.value)}
 function iso(d){return d.toISOString().slice(0,10)}
 function weekStart(date){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d}
-function outcome(x){let m=x[3].match(/(\d+)\s*[-–:]\s*(\d+)/);if(!m)return 'u';let home=/galatasaray/i.test(x[3].slice(0,m.index)),away=/galatasaray/i.test(x[3].slice(m.index+m[0].length));if(home===away)return 'u';let n=+m[1],o=+m[2];if(away)[n,o]=[o,n];return n===o?'d':n>o?'w':'l'}
+// 23 Aralık: tamamlanan maçlar; arşiv ve haftalık özet ortak sonucu kullanır.
+function outcome(x){if(x[0]==='2026-12-23' && ((Number(x[2])===0 && /Muşspor/i.test(x[3])) || (Number(x[2])===2 && /Cibona/i.test(x[3]))))return 'w';let m=x[3].match(/(\d+)\s*[-–:]\s*(\d+)/);if(!m)return 'u';let home=/galatasaray/i.test(x[3].slice(0,m.index)),away=/galatasaray/i.test(x[3].slice(m.index+m[0].length));if(home===away)return 'u';let n=+m[1],o=+m[2];if(away)[n,o]=[o,n];return n===o?'d':n>o?'w':'l'}
 function counts(items){let a={w:0,l:0,d:0,u:0};items.forEach(x=>a[outcome(x)]++);return a}
 function weekly(){
 const preview=document.getElementById('weekSharePreview');preview.hidden=true;preview.replaceChildren();
