@@ -7,33 +7,68 @@
 <nav><a href="./index.html">Fikstür</a><a href="./haftalik.html">Haftalık özet</a><a href="./arsiv.html">Maç arşivi</a><a href="./haftalar.html">Lig haftaları</a><a href="./simulasyon.html" aria-current="page">Avrupa simülasyonu</a></nav>
 <main>
 <p class="muted">Bu alan, seçilen sezon için Galatasaray’ın Avrupa kupalarında ilerleme olasılıklarını değerlendirir. Maç skoru üretmez ve GİM’in gerçek maç verilerini değiştirmez.</p>
-<section class="panel"><div class="section-kicker">GİM · Avrupa kupaları</div><h2>Branşını seç</h2><p class="muted">Her branş kendi alanında görüntülenir. Resmî kupa formatı ve aşamaları kesinleşmeden eşleşme veya tur bilgisi üretilmez.</p><div class="branch-deck" id="branchDeck"><button type="button" class="branch-tile active" data-branch="Erkek Futbol">Erkek Futbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Kadın Futbol">Kadın Futbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Erkek Basketbol">Erkek Basketbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Kadın Basketbol">Kadın Basketbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Erkek Voleybol">Erkek Voleybol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Kadın Voleybol">Kadın Voleybol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Tekerlekli Basketbol">Tekerlekli Basketbol<small>IWBF EuroCup</small></button></div></section>
 <section class="panel">
-<h2>Sezon ve branş seçimi</h2>
-<div class="grid"><div><label for="season">Sezon</label><select id="season"></select></div><div><label for="branch">Branş</label><select id="branch"><option>Erkek Futbol</option><option>Kadın Futbol</option><option>Erkek Basketbol</option><option>Kadın Basketbol</option><option>Erkek Voleybol</option><option>Kadın Voleybol</option><option>Tekerlekli Basketbol</option></select></div></div>
-<p class="muted" id="seasonNote"></p>
-<div id="wheelchairGroup" class="stage" hidden><h3>2026-27 IWBF EuroCup Champions · Grup A</h3><p class="muted">Gerçek kura grubudur. Grup maçları için skor veya sonuç üretilmez. Kesinleşmiş grup tablosu doğrulanmadan yüzde gösterilmez.</p><ul><li>BSR Amiab Albacete</li><li><strong>Galatasaray Fuzul</strong></li><li>Fenerbahçe İstanbul Jet</li><li>Hornets Le Cannet</li></ul></div>
-<div class="stage"><h3>Olasılık simülasyonu</h3><p class="muted">Maç skoru tahmini yapılmaz. Doğrulanmış turnuva verileriyle bir sonraki tur, çeyrek final, yarı final, final ve şampiyonluk olasılıkları hesaplanır.</p><div id="probabilityStatus" class="warning"></div><div id="probabilityStages" class="grid" aria-live="polite"></div></div>
-<button id="run" type="button">Olasılıkları hesapla</button></section>
-<section class="panel" id="result" hidden><h2 id="resultTitle">Olasılık sonuçları</h2><div id="stages"></div></section>
+<h2>Sezon seçimi</h2>
+<label for="season">Sezon</label><select id="season"></select>
+<p class="muted" id="seasonNote">Yalnızca mevcut sezon ve gelecek sezonlar listelenir.</p>
+</section>
+<div class="panel"><div class="section-kicker">01 · Futbol</div><h2>Erkek Futbol Simülasyonu</h2>
+<label for="footballTeam">Takım</label><select id="footballTeam"><option value="Galatasaray">Galatasaray</option></select>
+<div class="stage"><strong>Avrupa organizasyonu</strong><p class="muted" id="footballOrg">Seçilen sezonun resmî katılımı doğrulandığında gösterilecek.</p></div>
+<div class="stage"><strong>Organizasyondaki rakipler</strong><div id="footballOpp" class="muted">Resmî katılım ve kura bilgisi bekleniyor.</div></div>
+<div class="stage"><strong>İlerleme olasılıkları</strong><div id="footballProb" class="grid"><div class="pill">Veri yetersiz</div></div></div>
+</div>
+<div class="panel"><div class="section-kicker">02 · Voleybol</div><h2>Voleybol Simülasyonu</h2>
+<label for="volleyTeam">Takım</label><select id="volleyTeam"><option value="Kadın Voleybol">Galatasaray Kadın Voleybol</option><option value="Erkek Voleybol">Galatasaray Erkek Voleybol</option></select>
+<div class="stage"><strong>Avrupa organizasyonu</strong><p class="muted" id="volleyOrg">Seçilen takım ve sezonun resmî katılımı doğrulandığında gösterilecek.</p></div>
+<div class="stage"><strong>Organizasyondaki rakipler</strong><div id="volleyOpp" class="muted">Seçilen takımın kendi Avrupa kupası rakipleri burada listelenecek.</div></div>
+<div class="stage"><strong>İlerleme olasılıkları</strong><div id="volleyProb" class="grid"><div class="pill">Veri yetersiz</div></div></div>
+</div>
+<div class="panel"><div class="section-kicker">03 · Basketbol</div><h2>Basketbol Simülasyonu</h2>
+<label for="basketTeam">Takım</label><select id="basketTeam"><option value="Erkek Basketbol">Galatasaray Erkek Basketbol</option><option value="Kadın Basketbol">Galatasaray Kadın Basketbol</option></select>
+<div class="stage"><strong>Avrupa organizasyonu</strong><p class="muted" id="basketOrg">Seçilen takım ve sezonun resmî katılımı doğrulandığında gösterilecek.</p></div>
+<div class="stage"><strong>Organizasyondaki rakipler</strong><div id="basketOpp" class="muted">Seçilen takımın kendi Avrupa kupası rakipleri burada listelenecek.</div></div>
+<div class="stage"><strong>İlerleme olasılıkları</strong><div id="basketProb" class="grid"><div class="pill">Veri yetersiz</div></div></div>
+</div>
+<div class="panel"><div class="section-kicker">04 · Tekerlekli Basketbol</div><h2>Tekerlekli Basketbol Simülasyonu</h2>
+<label for="wheelTeam">Takım</label><select id="wheelTeam"><option value="Galatasaray Fuzul">Galatasaray Fuzul</option></select>
+<div class="stage"><strong>Avrupa organizasyonu</strong><p class="muted" id="wheelOrg">IWBF EuroCup · Sezon katılımı doğrulanmalı.</p></div>
+<div class="stage"><strong>Organizasyondaki rakipler</strong><div id="wheelOpp" class="muted">Seçilen sezonun resmî rakipleri burada listelenecek.</div></div>
+<div class="stage"><strong>İlerleme olasılıkları</strong><div id="wheelProb" class="grid"><div class="pill">Veri yetersiz</div></div></div>
+</div>
+<section class="panel"><h3>Simülasyon ilkeleri</h3><p class="muted">Her branşın organizasyonu, rakipleri ve olasılıkları birbirinden bağımsızdır. Maç skoru üretilmez. Resmî katılım, kura, format ve performans verileri doğrulanmadan rakip veya yüzde uydurulmaz. Grup maçları tamamlanmışsa yeniden simüle edilmez; sonraki aşama olasılıkları doğrulanmış tabloya göre değerlendirilir.</p></section>
 <section class="panel"><h3>Sezon kapsamı ve veri ilkeleri</h3><p class="muted">Sezon seçimi yalnızca mevcut sezonu ve gelecek sezonları kapsar; geçmiş sezonlar listelenmez. Sezon listesi her yıl otomatik genişler. Her sezonun katılımı, kupa adı, turnuva formatı, takımları ve sonuçları ayrı değerlendirilir; bir sezonun bilgisi başka sezona taşınmaz.</p><p class="muted">Resmî katılım, format ve performans verileri doğrulanmadan yüzde uydurulmaz; ilgili aşama “Veri yetersiz” gösterilir. Gelecek sezonun bilgileri açıklandığında o sezon için hesaplama yapılabilir. Sayfa tüm ziyaretçilere açıktır; sonuçlar gerçek fikstürü veya arşivi değiştirmez.</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-function label(y){return y+'-'+String(y+1).slice(-2)}
-function fillSeasons(){const now=new Date().getFullYear(),sel=$('season'),currentStart=new Date().getMonth()>=6?now:now-1;for(let y=Math.max(now+15,2040);y>=currentStart;y--){const o=document.createElement('option');o.value=label(y);o.textContent=label(y);sel.append(o)}sel.value=label(currentStart)}
-function update(){
- const season=$('season').value,branch=$('branch').value,wheel=branch==='Tekerlekli Basketbol'&&season==='2026-27';
- $('seasonNote').textContent=season+' sezonu · '+branch+' · Her sezonun verileri ayrı tutulur.';
- $('wheelchairGroup').hidden=!wheel;
- $('probabilityStatus').textContent=wheel?'Grup A kura bilgisi mevcut; ancak doğrulanmış grup tablosu ve güncel performans verisi olmadan güvenilir yüzde hesaplanamaz.':'Bu sezon ve branş için resmî Avrupa kupası katılımı, format ve rakip güç verileri doğrulanmadan sayısal olasılık üretilemez.';
- $('probabilityStages').replaceChildren();
- ['Bir sonraki tura yükselme','Çeyrek finale ulaşma','Yarı finale ulaşma','Finale ulaşma','Kupayı kazanma'].forEach(s=>{const d=document.createElement('div');d.className='panel';d.style.margin='0';const h=document.createElement('strong');h.textContent=s;const p=document.createElement('p');p.className='muted';p.textContent='Veri yetersiz';d.append(h,p);$('probabilityStages').append(d)});
- $('result').hidden=true;
- document.querySelectorAll('.branch-tile').forEach(x=>x.classList.toggle('active',x.dataset.branch===branch));
+function seasonLabel(y){return y+'-'+String(y+1).slice(-2)}
+function fillSeasons(){const now=new Date(),year=now.getFullYear(),start=now.getMonth()>=6?year:year-1,sel=$('season');for(let y=Math.max(year+15,2040);y>=start;y--){const o=document.createElement('option');o.value=seasonLabel(y);o.textContent=seasonLabel(y);sel.append(o)}sel.value=seasonLabel(start)}
+const areas=[
+ {key:'football',team:'footballTeam',org:'footballOrg',opp:'footballOpp',prob:'footballProb',name:'Erkek Futbol'},
+ {key:'volley',team:'volleyTeam',org:'volleyOrg',opp:'volleyOpp',prob:'volleyProb',name:'Voleybol'},
+ {key:'basket',team:'basketTeam',org:'basketOrg',opp:'basketOpp',prob:'basketProb',name:'Basketbol'},
+ {key:'wheel',team:'wheelTeam',org:'wheelOrg',opp:'wheelOpp',prob:'wheelProb',name:'Tekerlekli Basketbol'}
+];
+function renderArea(a){
+ const season=$('season').value,team=$(a.team).value;
+ let org='Bu sezon için resmî katılım ve organizasyon bilgisi doğrulanmayı bekliyor.';
+ let opponents='Resmî katılım ve kura bilgisi doğrulanmadan rakip listesi oluşturulmaz.';
+ if(a.key==='wheel'&&season==='2026-27'){
+  org='IWBF EuroCup Champions';
+  opponents='<ul><li>BSR Amiab Albacete</li><li>Fenerbahçe İstanbul Jet</li><li>Hornets Le Cannet</li></ul><p class="muted">Galatasaray Fuzul ile aynı Grup A’da yer alan takımlar. Grup karşılaşmaları skor simülasyonuna alınmaz.</p>';
+ }
+ if(a.key==='volley') org=team==='Kadın Voleybol'?'CEV organizasyonları · Sezon katılımı doğrulanmalı.':'CEV organizasyonları · Sezon katılımı doğrulanmalı.';
+ if(a.key==='basket') org='FIBA Europe / ilgili Avrupa kupası · Sezon katılımı doğrulanmalı.';
+ if(a.key==='football') org='UEFA Avrupa kupaları · Sezon katılımı doğrulanmalı.';
+ $(a.org).textContent=org;
+ $(a.opp).innerHTML=opponents;
+ const stages=['Bir sonraki tura yükselme','Çeyrek finale ulaşma','Yarı finale ulaşma','Finale ulaşma','Kupayı kazanma'];
+ $(a.prob).replaceChildren();
+ stages.forEach(label=>{const d=document.createElement('div');d.className='panel';d.style.margin='0';const b=document.createElement('strong');b.textContent=label;const p=document.createElement('p');p.className='muted';p.textContent='Veri yetersiz';d.append(b,p);$(a.prob).append(d)});
 }
-function calculate(){update();$('result').hidden=false;$('resultTitle').textContent=$('branch').value+' · '+$('season').value+' · Olasılık değerlendirmesi';const p=document.createElement('p');p.className='muted';p.textContent='Bu sezon ve branş için doğrulanmış veriler sayfada bulunmadığından yanıltıcı yüzde verilmedi. Veriler doğrulandığında her aşamanın olasılığı ayrı hesaplanacaktır.';$('stages').replaceChildren(p)}
+function updateAll(){ $('seasonNote').textContent=$('season').value+' sezonu · Her branşın verileri ayrı değerlendirilir.';areas.forEach(renderArea)}
 fillSeasons();
-document.querySelectorAll('.branch-tile').forEach(x=>x.addEventListener('click',()=>{$('branch').value=x.dataset.branch;update()}));
-$('branch').addEventListener('change',update);$('season').addEventListener('change',update);$('run').addEventListener('click',calculate);update();
+$('season').addEventListener('change',updateAll);
+areas.forEach(a=>$(a.team).addEventListener('change',()=>renderArea(a)));
+updateAll();
 </script></body></html>
