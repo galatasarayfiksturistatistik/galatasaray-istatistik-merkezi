@@ -70,7 +70,7 @@ function renderArea(a){
    wheel: ['Grup aşaması','Çeyrek final grubu','Final Four · Yarı final','Final · Şampiyonluk']
   }
  };
- const stageLabels = formatStages[season]?.[a.key] || null;
+ const stageLabels = (a.key==='basket' && team!=='Erkek Basketbol') ? null : (formatStages[season]?.[a.key] || null);
  $(a.prob).replaceChildren();
  if(!stageLabels){
   const note=document.createElement('p');note.className='muted warning';
