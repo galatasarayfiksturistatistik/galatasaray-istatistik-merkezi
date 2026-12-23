@@ -232,7 +232,7 @@ for(let i=0;i<7;i++){let date=new Date(start);date.setUTCDate(date.getUTCDate()+
 let h=document.createElement('h4');h.textContent=date.toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});el.append(h);
 items.forEach(x=>{let card=document.createElement('article'),dateMeta=document.createElement('small');dateMeta.textContent=weeklyMatchDateTime(x);dateMeta.style.cssText='display:block;color:#ffd34e;margin-bottom:5px;font-weight:600';card.append(dateMeta);let p=document.createElement('small');p.textContent=branches[x[2]]+' · '+x[4];card.append(p);let title=document.createElement('p');title.textContent=x[3];card.append(title);let r=document.createElement('b');let k=outcome(x);const score=x[3].match(/(\d+)\s*[-–:]\s*(\d+)/);if(score){const scoreLine=document.createElement('p');scoreLine.style.cssText='font-size:1.35em;font-weight:700;color:#ffd34e;margin:6px 0';scoreLine.textContent='Skor: '+score[1]+' - '+score[2];card.append(scoreLine)}r.textContent={w:'🟢 Galibiyet',l:'🔴 Mağlubiyet',d:'🟡 Beraberlik',u:'Skor eksik'}[k];card.append(r);const detail=document.createElement('details');detail.style.cssText='margin-top:10px;border:1px solid #705c27;border-radius:8px;padding:10px';const summary=document.createElement('summary');summary.textContent='Maç bilgileri ve oyuncu istatistikleri';summary.style.cssText='cursor:pointer;color:#ffd34e;font-weight:600';detail.append(summary);const body=document.createElement('div');const info=document.createElement('p');info.textContent='Branş: '+branches[x[2]]+' · Organizasyon: '+x[4]+' · '+weeklyMatchDateTime(x)+' · '+x[3];body.append(info);appendPlayerStats(body,x);detail.append(body);card.append(detail);el.append(card)})}
 // İlk hafta dahil seçilen haftanın henüz oynanmamış maçlarını da göster.
-let upcoming=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+let upcoming=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u' && !(x[0]==='2026-12-23' && ((Number(x[2])===0&&/Muşspor/i.test(x[3]))||(Number(x[2])===2&&/Cibona/i.test(x[3]))))).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
 if(upcoming.length){
  const h=document.createElement('h3');h.textContent='Haftanın oynanacak maçları';el.append(h);
  upcoming.forEach(x=>{const card=document.createElement('article'),dateMeta=document.createElement('small'),meta=document.createElement('small'),p=document.createElement('p');dateMeta.textContent=weeklyMatchDateTime(x);dateMeta.style.cssText='display:block;color:#ffd34e;margin-bottom:5px;font-weight:600';meta.textContent=branches[x[2]]+' · '+x[4];p.textContent=x[3];card.append(dateMeta,meta,p);el.append(card)});
@@ -529,6 +529,7 @@ async function loadCompletedResults(){
     return text.includes(home)&&text.includes(away);
    });
    if(!match)return;
+   if(match[0]==='2026-12-23' && ((Number(match[2])===0 && /Muşspor/i.test(match[3])) || (Number(match[2])===2 && /Cibona/i.test(match[3]))))return;
    const score=result.home+' '+result.homeScore+'-'+result.awayScore+' '+result.away;
    if(match[3]!==score){match[3]=score;changed=true}
   });
