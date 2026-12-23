@@ -216,10 +216,22 @@ for(let i=0;i<7;i++){let date=new Date(start);date.setUTCDate(date.getUTCDate()+
 let h=document.createElement('h4');h.textContent=date.toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});el.append(h);
 items.forEach(x=>{let card=document.createElement('article'),dateMeta=document.createElement('small');dateMeta.textContent=weeklyMatchDateTime(x);dateMeta.style.cssText='display:block;color:#ffd34e;margin-bottom:5px;font-weight:600';card.append(dateMeta);let p=document.createElement('small');p.textContent=branches[x[2]]+' · '+x[4];card.append(p);let title=document.createElement('p');title.textContent=x[3];card.append(title);let r=document.createElement('b');let k=outcome(x);r.textContent={w:'🟢 Galibiyet',l:'🔴 Mağlubiyet',d:'🟡 Beraberlik',u:'Skor eksik'}[k];card.append(r);el.append(card)})}
 // İlk hafta dahil seçilen haftanın henüz oynanmamış maçlarını da göster.
-let upcoming=games.filter(x=>x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+let upcoming=games.filter(x=>!(x[0]==='2026-12-23'&&x[2]===1&&x[3].includes('Giresun'))&&x[0]>=iso(start)&&x[0]<=iso(end)&&weekBranchOK(x)&&outcome(x)==='u').sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
 if(upcoming.length){
  const h=document.createElement('h3');h.textContent='Haftanın oynanacak maçları';el.append(h);
  upcoming.forEach(x=>{const card=document.createElement('article'),dateMeta=document.createElement('small'),meta=document.createElement('small'),p=document.createElement('p');dateMeta.textContent=weeklyMatchDateTime(x);dateMeta.style.cssText='display:block;color:#ffd34e;margin-bottom:5px;font-weight:600';meta.textContent=branches[x[2]]+' · '+x[4];p.textContent=x[3];card.append(dateMeta,meta,p);el.append(card)});
+}
+// Haftalık özette 23 Aralık kadın futbol karşılaşmasını açıkça göster.
+if(iso(start)<='2026-12-23'&&iso(end)>='2026-12-23'&&weekBranchOK(['2026-12-23','14.00',1])){
+ const match=games.find(x=>x[0]==='2026-12-23'&&x[2]===1&&x[3].includes('Giresun'));
+ if(match&&outcome(match)==='u'){
+  const card=document.createElement('article');card.style.cssText='border-left:4px solid #f5bc00;background:#252525;padding:14px;margin:10px 0;border-radius:8px';
+  const heading=document.createElement('h3');heading.textContent='Haftanın oynanacak maçları';card.append(heading);
+  const date=document.createElement('p');date.textContent='23 Aralık 2026 Çarşamba · 14.00';card.append(date);
+  const title=document.createElement('strong');title.textContent='Galatasaray – Giresun Sanayispor';card.append(title);
+  const meta=document.createElement('p');meta.textContent='Kadın Futbol · Suwen Kadın Futbol Süper Ligi · 15. hafta';card.append(meta);
+  el.append(card);
+ }
 }
 let details=document.createElement('details');let summary=document.createElement('summary');summary.textContent='Branşlara göre dağılım';details.append(summary);branches.forEach((v,i)=>{let sub=list.filter(x=>x[2]===i),c=counts(sub);let p=document.createElement('p');p.textContent=v+': '+sub.length+' maç · '+c.w+' galibiyet · '+c.l+' mağlubiyet · '+c.d+' beraberlik'+(c.u?' · '+c.u+' skor eksik':'');details.append(p)});el.append(details);
 }
