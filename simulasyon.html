@@ -6,60 +6,34 @@
 <header><div>★ ★ ★ ★ ★</div><h1>Avrupa Kupası Simülasyonu</h1><div>Galatasaray İstatistik Merkezi</div></header>
 <nav><a href="./index.html">Fikstür</a><a href="./haftalik.html">Haftalık özet</a><a href="./arsiv.html">Maç arşivi</a><a href="./haftalar.html">Lig haftaları</a><a href="./simulasyon.html" aria-current="page">Avrupa simülasyonu</a></nav>
 <main>
-<p class="muted">Bu alan tamamen eğlence amaçlıdır. Üretilen eşleşme ve skorlar gerçek fikstür veya resmî sonuç değildir; GİM'in gerçek maç verilerini değiştirmez.</p>
+<p class="muted">Bu alan, seçilen sezon için Galatasaray’ın Avrupa kupalarında ilerleme olasılıklarını değerlendirir. Maç skoru üretmez ve GİM’in gerçek maç verilerini değiştirmez.</p>
 <section class="panel"><div class="section-kicker">GİM · Avrupa kupaları</div><h2>Branşını seç</h2><p class="muted">Her branş kendi alanında görüntülenir. Resmî kupa formatı ve aşamaları kesinleşmeden eşleşme veya tur bilgisi üretilmez.</p><div class="branch-deck" id="branchDeck"><button type="button" class="branch-tile active" data-branch="Erkek Futbol">Erkek Futbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Kadın Futbol">Kadın Futbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Erkek Basketbol">Erkek Basketbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Kadın Basketbol">Kadın Basketbol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Erkek Voleybol">Erkek Voleybol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Kadın Voleybol">Kadın Voleybol<small>Avrupa kupası</small></button><button type="button" class="branch-tile" data-branch="Tekerlekli Basketbol">Tekerlekli Basketbol<small>IWBF EuroCup</small></button></div></section>
 <section class="panel">
-<h2>Simülasyonu kur</h2>
-<div class="grid">
-<div><label for="branch">Branş</label><select id="branch"><option>Erkek Futbol</option><option>Kadın Futbol</option><option>Erkek Basketbol</option><option>Kadın Basketbol</option><option>Erkek Voleybol</option><option>Kadın Voleybol</option><option>Tekerlekli Basketbol</option></select></div>
-<div><label for="format">Turnuva formatı</label><select id="format"><option value="football">Futbol – 36 takımlı lig aşaması / eleme</option><option value="basket">Basketbol – grup, Play-In ve eleme</option><option value="volley">Voleybol – grup ve eleme</option><option value="knockout">Doğrudan eleme</option><option value="custom">Özel eleme turnuvası</option><option value="wheelchair">IWBF EuroCup Champions – Grup A</option></select></div>
-</div>
-<label for="teams">Katılacak takımlar (her satıra bir takım yaz)</label>
-<textarea id="teams">Galatasaray
-Real Madrid
-Barcelona
-Bayern Münih
-Paris Saint-Germain
-Manchester City
-Liverpool
-Inter
-Arsenal
-Borussia Dortmund
-Atlético Madrid
-Benfica
-</textarea>
-<p class="muted" id="formatHint">Futbol şablonu: 36 takımlı lig aşaması.</p>
-<div id="wheelchairGroup" class="stage" hidden><h3>2026-27 IWBF EuroCup Champions · Grup A</h3><p class="muted">Gerçek kura grubundaki takımlar. Grup maçları oynandığı için burada skor simülasyonu yapılmaz.</p><ul><li>BSR Amiab Albacete</li><li><strong>Galatasaray Fuzul</strong></li><li>Fenerbahçe İstanbul Jet</li><li>Hornets Le Cannet</li></ul><p class="muted">Galatasaray Fuzul grubunu tamamlayıp tur atladığında, kesinleşen eşleşmeler üzerinden sonraki eleme turlarını simüle edeceğiz.</p></div>
-<button id="run">Simülasyonu başlat</button><button class="secondary" id="reset">Sıfırla</button>
-</section>
-<section class="panel" id="result" hidden><h2 id="resultTitle">Turnuva sonucu</h2><div id="stages"></div><button id="next" hidden>Sonraki turu simüle et</button><button class="secondary" id="restart">Baştan yeni simülasyon</button></section>
-<section class="panel"><h3>Format notları</h3><p class="muted">Futbol seçeneği UEFA Şampiyonlar Ligi'nin 36 takımlı lig aşaması mantığını örnekler. Basketbol seçeneği grup aşamasından Play-In/son 16 ve sonraki elemelere ilerleyen örnek bir akıştır. Voleybolda grup sonrası eleme turları uygulanır. Tekerlekli Basketbol için 2026-27 IWBF EuroCup Champions Grup A gerçek kura takımlarıyla grup simülasyonu yapılır; ilk iki sıranın çeyrek finale yükselmesi gösterilir. Çeyrek final rakipleri diğer gruplardan belirleneceği için burada uydurulmaz.</p></section>
+<h2>Sezon ve branş seçimi</h2>
+<div class="grid"><div><label for="season">Sezon</label><select id="season"></select></div><div><label for="branch">Branş</label><select id="branch"><option>Erkek Futbol</option><option>Kadın Futbol</option><option>Erkek Basketbol</option><option>Kadın Basketbol</option><option>Erkek Voleybol</option><option>Kadın Voleybol</option><option>Tekerlekli Basketbol</option></select></div></div>
+<p class="muted" id="seasonNote"></p>
+<div id="wheelchairGroup" class="stage" hidden><h3>2026-27 IWBF EuroCup Champions · Grup A</h3><p class="muted">Gerçek kura grubudur. Grup maçları için skor veya sonuç üretilmez. Kesinleşmiş grup tablosu doğrulanmadan yüzde gösterilmez.</p><ul><li>BSR Amiab Albacete</li><li><strong>Galatasaray Fuzul</strong></li><li>Fenerbahçe İstanbul Jet</li><li>Hornets Le Cannet</li></ul></div>
+<div class="stage"><h3>Olasılık simülasyonu</h3><p class="muted">Maç skoru tahmini yapılmaz. Doğrulanmış turnuva verileriyle bir sonraki tur, çeyrek final, yarı final, final ve şampiyonluk olasılıkları hesaplanır.</p><div id="probabilityStatus" class="warning"></div><div id="probabilityStages" class="grid" aria-live="polite"></div></div>
+<button id="run" type="button">Olasılıkları hesapla</button></section>
+<section class="panel" id="result" hidden><h2 id="resultTitle">Olasılık sonuçları</h2><div id="stages"></div></section>
+<section class="panel"><h3>Sezon kapsamı ve veri ilkeleri</h3><p class="muted">Sezon seçimi geçmiş sezonları, mevcut sezonu ve gelecek sezonları kapsar. Sezon listesi her yıl otomatik genişler. Her sezonun katılımı, kupa adı, turnuva formatı, takımları ve sonuçları ayrı değerlendirilir; bir sezonun bilgisi başka sezona taşınmaz.</p><p class="muted">Resmî katılım, format ve performans verileri doğrulanmadan yüzde uydurulmaz; ilgili aşama “Veri yetersiz” gösterilir. Gelecek sezonun bilgileri açıklandığında o sezon için hesaplama yapılabilir. Sayfa tüm ziyaretçilere açıktır; sonuçlar gerçek fikstürü veya arşivi değiştirmez.</p></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);let state={round:0,rounds:[],branch:'',champion:null,standings:null};
-const wheelchairTeams=['BSR Amiab Albacete','Galatasaray Fuzul','Fenerbahçe İstanbul Jet','Hornets Le Cannet'];
-function syncBranch(){
- if($('branch').value==='Tekerlekli Basketbol'){
-  $('format').value='wheelchair';$('teams').value=wheelchairTeams.join('\n');$('teams').readOnly=true;$('format').disabled=true;
-  $('formatHint').textContent='Grup A kura bilgisi aşağıda gösteriliyor. Grup maçları oynandığı için skorlar simüle edilmiyor.';
-  $('wheelchairGroup').hidden=false;$('run').hidden=true;
- }else{$('format').disabled=false;$('teams').readOnly=false;$('wheelchairGroup').hidden=true;$('run').hidden=false;if($('format').value==='wheelchair')$('format').value='basket';$('formatHint').textContent='Seçilen branşın turnuva formatına göre örnek simülasyon.';}
+const $=id=>document.getElementById(id);
+function label(y){return y+'-'+String(y+1).slice(-2)}
+function fillSeasons(){const now=new Date().getFullYear(),sel=$('season');for(let y=Math.max(now+15,2040);y>=1999;y--){const o=document.createElement('option');o.value=label(y);o.textContent=label(y);sel.append(o)}sel.value=label(new Date().getMonth()>=6?now:now-1)}
+function update(){
+ const season=$('season').value,branch=$('branch').value,wheel=branch==='Tekerlekli Basketbol'&&season==='2026-27';
+ $('seasonNote').textContent=season+' sezonu · '+branch+' · Her sezonun verileri ayrı tutulur.';
+ $('wheelchairGroup').hidden=!wheel;
+ $('probabilityStatus').textContent=wheel?'Grup A kura bilgisi mevcut; ancak doğrulanmış grup tablosu ve güncel performans verisi olmadan güvenilir yüzde hesaplanamaz.':'Bu sezon ve branş için resmî Avrupa kupası katılımı, format ve rakip güç verileri doğrulanmadan sayısal olasılık üretilemez.';
+ $('probabilityStages').replaceChildren();
+ ['Bir sonraki tura yükselme','Çeyrek finale ulaşma','Yarı finale ulaşma','Finale ulaşma','Kupayı kazanma'].forEach(s=>{const d=document.createElement('div');d.className='panel';d.style.margin='0';const h=document.createElement('strong');h.textContent=s;const p=document.createElement('p');p.className='muted';p.textContent='Veri yetersiz';d.append(h,p);$('probabilityStages').append(d)});
+ $('result').hidden=true;
+ document.querySelectorAll('.branch-tile').forEach(x=>x.classList.toggle('active',x.dataset.branch===branch));
 }
-const presets={
- football:['Lig aşaması','Eleme play-off turu','Son 16','Çeyrek final','Yarı final','Final'],
- basket:['Grup aşaması','Play-In','Son 16','Çeyrek final','Yarı final','Final'],
- volley:['Grup aşaması','Play-off / Eleme turu','Çeyrek final','Yarı final','Final'],
- knockout:['Son 16','Çeyrek final','Yarı final','Final'],
- custom:['Ön eleme','Son 16','Çeyrek final','Yarı final','Final']
-};
-function names(){return $('teams').value.split(/\n|,/).map(x=>x.trim()).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i)}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function score(){let b=$('branch').value; if(b.includes('Voleybol'))return [Math.floor(Math.random()*3),Math.floor(Math.random()*3)];if(b.includes('Basketbol'))return [55+Math.floor(Math.random()*51),55+Math.floor(Math.random()*51)];return [Math.floor(Math.random()*5),Math.floor(Math.random()*5)]}
-function play(a,stage){let pairs=[],winners=[];a=shuffle(a);for(let i=0;i<a.length;i+=2){if(i===a.length-1){winners.push(a[i]);pairs.push({a:a[i],b:'Bay',s:'—',w:a[i]});continue}let [x,y]=score();if(x===y){if($('branch').value.includes('Voleybol'))x=Math.max(x,y)+1;else x++}let w=x>y?a[i]:a[i+1];winners.push(w);pairs.push({a:a[i],b:a[i+1],s:x+' – '+y,w})}return {stage,pairs,winners}}
-function draw(){let host=$('stages');host.innerHTML='';state.rounds.forEach((r,i)=>{let box=document.createElement('div');box.className='stage';let h=document.createElement('h3');h.textContent=(i+1)+'. '+r.stage;box.append(h);r.pairs.forEach(p=>{let d=document.createElement('div');d.className='match';let left=document.createElement('span');left.textContent=p.a+'  –  '+p.b;let right=document.createElement('strong');right.textContent=p.s;let win=document.createElement('span');win.className='winner';win.textContent='Kazanan: '+p.w;d.append(left,right);box.append(d,win)});host.append(box)});if(state.standings){let box=document.createElement('div');box.className='stage';let h=document.createElement('h3');h.textContent='Grup A · Simülasyon sıralaması';box.append(h);state.standings.forEach((t,i)=>{let p=document.createElement('p');p.textContent=(i+1)+'. '+t.name+' — '+t.wins+' galibiyet, '+t.losses+' mağlubiyet, averaj '+(t.pf-t.pa);if(i<2){p.className='winner';p.textContent+=' · Çeyrek finale yükseliyor'}box.append(p)});let note=document.createElement('p');note.className='muted';note.textContent='İlk iki sıra çeyrek finale yükselir. Diğer grupların sıralaması ve çeyrek final eşleşmeleri bu simülasyonda üretilmez.';box.append(note);host.append(box)}if(state.champion){let h=document.createElement('h2');h.className='winner';h.textContent='🏆 Şampiyon: '+state.champion;host.append(h)}}
-function run(){let list=names();if(list.length<2){alert('En az iki takım yazmalısın.');return}let fmt=$('format').value;state={round:0,rounds:[],branch:$('branch').value,champion:null,standings:null};if(fmt==='wheelchair'){return;}if(fmt==='football'&&list.length>=24){let ordered=shuffle(list);let top=ordered.slice(0,Math.min(8,Math.floor(ordered.length/3)));let playoff=ordered.slice(top.length,Math.min(top.length+16,ordered.length));let out=ordered.slice(top.length+playoff.length);state.rounds.push({stage:'Lig aşaması – örnek sıralama',pairs:[{a:'İlk 8',b:top.join(', '),s:'Doğrudan Son 16',w:'İlk 8'}, {a:'9–24',b:playoff.join(', '),s:'Play-off',w:'Play-off takımları'},...(out.length?[{a:'25 ve sonrası',b:out.join(', '),s:'Elendi',w:'—'}]:[])]});list=top.concat(play(playoff,'Eleme play-off turu').winners);state.rounds.push(play(playoff,'Eleme play-off turu'));}else if(fmt==='basket'&&list.length>8){let groups=shuffle(list);let adv=groups.slice(0,Math.max(8,Math.ceil(groups.length*.65)));state.rounds.push({stage:'Grup aşaması – örnek sıralama',pairs:[{a:'Üst sıralar',b:adv.join(', '),s:'Üst tura',w:'Grup aşamasını geçenler'}]});let pl=play(adv,'Play-In');state.rounds.push(pl);list=pl.winners;}else{let stage=presets[fmt][0];state.rounds.push(play(list,stage));list=state.rounds[0].winners}
-let stages=presets[fmt].slice(fmt==='football'?2:fmt==='basket'?2:1);while(list.length>1){let stage=stages[state.rounds.length]|| (list.length===2?'Final':'Eleme turu');let r=play(list,stage);state.rounds.push(r);list=r.winners}state.champion=list[0];$('result').hidden=false;$('resultTitle').textContent=$('branch').value+' · Turnuva simülasyonu';draw();$('next').hidden=true}
-function syncBranchTiles(){document.querySelectorAll('.branch-tile').forEach(b=>b.classList.toggle('active',b.dataset.branch===$('branch').value));}
-document.querySelectorAll('.branch-tile').forEach(b=>b.addEventListener('click',()=>{$('branch').value=b.dataset.branch;syncBranch();syncBranchTiles();}));
-$('branch').addEventListener('change',()=>{syncBranch();syncBranchTiles()});syncBranch();syncBranchTiles();$('run').addEventListener('click',run);$('reset').addEventListener('click',()=>{$('teams').value='';$('result').hidden=true});$('restart').addEventListener('click',run);$('format').addEventListener('change',()=>{let f=$('format').value;$('formatHint').textContent=f==='football'?'Futbol: 36 takımlı lig aşaması örneği; ilk 8 doğrudan Son 16, 9–24 Play-off.':f==='basket'?'Basketbol: grup aşaması, Play-In ve eleme turları.':f==='volley'?'Voleybol: grup aşaması ve organizasyona göre eleme turları.':f==='wheelchair'?'IWBF EuroCup Champions Grup A: gerçek kura takımları, grup maçları ve ilk iki sıranın çeyrek finale yükselmesi.':'Girilen takımlarla eleme simülasyonu.'});
+function calculate(){update();$('result').hidden=false;$('resultTitle').textContent=$('branch').value+' · '+$('season').value+' · Olasılık değerlendirmesi';const p=document.createElement('p');p.className='muted';p.textContent='Bu sezon ve branş için doğrulanmış veriler sayfada bulunmadığından yanıltıcı yüzde verilmedi. Veriler doğrulandığında her aşamanın olasılığı ayrı hesaplanacaktır.';$('stages').replaceChildren(p)}
+fillSeasons();
+document.querySelectorAll('.branch-tile').forEach(x=>x.addEventListener('click',()=>{$('branch').value=x.dataset.branch;update()}));
+$('branch').addEventListener('change',update);$('season').addEventListener('change',update);$('run').addEventListener('click',calculate);update();
 </script></body></html>
