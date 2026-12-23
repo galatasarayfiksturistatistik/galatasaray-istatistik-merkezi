@@ -62,9 +62,28 @@ function renderArea(a){
  if(a.key==='football') org='UEFA Avrupa kupaları · Sezon katılımı doğrulanmalı.';
  $(a.org).textContent=org;
  $(a.opp).innerHTML=opponents;
- const stages=['Bir sonraki tura yükselme','Çeyrek finale ulaşma','Yarı finale ulaşma','Finale ulaşma','Kupayı kazanma'];
+ const formatStages = {
+  '2026-27': {
+   football: null,
+   volley: null,
+   basket: ['Normal sezon · Grup aşaması','Play-In','Son 16 · İkinci grup aşaması','Çeyrek final (Son 8)','Final Four · Yarı final (Son 4)','Final · Şampiyonluk'],
+   wheel: ['Grup aşaması','Çeyrek final grubu','Final Four · Yarı final','Final · Şampiyonluk']
+  }
+ };
+ const stageLabels = formatStages[season]?.[a.key] || null;
  $(a.prob).replaceChildren();
- stages.forEach(label=>{const d=document.createElement('div');d.className='panel';d.style.margin='0';const b=document.createElement('strong');b.textContent=label;const p=document.createElement('p');p.className='muted';p.textContent='Veri yetersiz';d.append(b,p);$(a.prob).append(d)});
+ if(!stageLabels){
+  const note=document.createElement('p');note.className='muted warning';
+  note.textContent='Bu takımın seçili sezondaki Avrupa organizasyonu ve resmî formatı doğrulanınca yalnızca o kupanın gerçek aşamaları burada ayrı kartlar olarak gösterilecek.';
+  $(a.prob).append(note);
+ } else {
+  stageLabels.forEach((label,index)=>{
+   const d=document.createElement('div');d.className='panel';d.style.margin='0';
+   const b=document.createElement('strong');b.textContent=label;
+   const p=document.createElement('p');p.className='muted';p.textContent='O aşamaya ulaşma olasılığı: Veri yetersiz';
+   d.append(b,p);$(a.prob).append(d);
+  });
+ }
 }
 function updateAll(){ $('seasonNote').textContent=$('season').value+' sezonu · Her branşın verileri ayrı değerlendirilir.';areas.forEach(renderArea)}
 fillSeasons();
