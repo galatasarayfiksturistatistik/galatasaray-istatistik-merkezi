@@ -16,12 +16,12 @@
 <div class="stage"><h3>Olasılık simülasyonu</h3><p class="muted">Maç skoru tahmini yapılmaz. Doğrulanmış turnuva verileriyle bir sonraki tur, çeyrek final, yarı final, final ve şampiyonluk olasılıkları hesaplanır.</p><div id="probabilityStatus" class="warning"></div><div id="probabilityStages" class="grid" aria-live="polite"></div></div>
 <button id="run" type="button">Olasılıkları hesapla</button></section>
 <section class="panel" id="result" hidden><h2 id="resultTitle">Olasılık sonuçları</h2><div id="stages"></div></section>
-<section class="panel"><h3>Sezon kapsamı ve veri ilkeleri</h3><p class="muted">Sezon seçimi geçmiş sezonları, mevcut sezonu ve gelecek sezonları kapsar. Sezon listesi her yıl otomatik genişler. Her sezonun katılımı, kupa adı, turnuva formatı, takımları ve sonuçları ayrı değerlendirilir; bir sezonun bilgisi başka sezona taşınmaz.</p><p class="muted">Resmî katılım, format ve performans verileri doğrulanmadan yüzde uydurulmaz; ilgili aşama “Veri yetersiz” gösterilir. Gelecek sezonun bilgileri açıklandığında o sezon için hesaplama yapılabilir. Sayfa tüm ziyaretçilere açıktır; sonuçlar gerçek fikstürü veya arşivi değiştirmez.</p></section>
+<section class="panel"><h3>Sezon kapsamı ve veri ilkeleri</h3><p class="muted">Sezon seçimi yalnızca mevcut sezonu ve gelecek sezonları kapsar; geçmiş sezonlar listelenmez. Sezon listesi her yıl otomatik genişler. Her sezonun katılımı, kupa adı, turnuva formatı, takımları ve sonuçları ayrı değerlendirilir; bir sezonun bilgisi başka sezona taşınmaz.</p><p class="muted">Resmî katılım, format ve performans verileri doğrulanmadan yüzde uydurulmaz; ilgili aşama “Veri yetersiz” gösterilir. Gelecek sezonun bilgileri açıklandığında o sezon için hesaplama yapılabilir. Sayfa tüm ziyaretçilere açıktır; sonuçlar gerçek fikstürü veya arşivi değiştirmez.</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 function label(y){return y+'-'+String(y+1).slice(-2)}
-function fillSeasons(){const now=new Date().getFullYear(),sel=$('season');for(let y=Math.max(now+15,2040);y>=1999;y--){const o=document.createElement('option');o.value=label(y);o.textContent=label(y);sel.append(o)}sel.value=label(new Date().getMonth()>=6?now:now-1)}
+function fillSeasons(){const now=new Date().getFullYear(),sel=$('season'),currentStart=new Date().getMonth()>=6?now:now-1;for(let y=Math.max(now+15,2040);y>=currentStart;y--){const o=document.createElement('option');o.value=label(y);o.textContent=label(y);sel.append(o)}sel.value=label(currentStart)}
 function update(){
  const season=$('season').value,branch=$('branch').value,wheel=branch==='Tekerlekli Basketbol'&&season==='2026-27';
  $('seasonNote').textContent=season+' sezonu · '+branch+' · Her sezonun verileri ayrı tutulur.';
