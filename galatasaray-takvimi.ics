@@ -220,4 +220,12 @@ SUMMARY:Tekerlekli Sandalye Basketbol · KKTC Vakıflar – Galatasaray Fuz
 DESCRIPTION:Tekerlekli Sandalye Basketbol | Tekerlekli Sandalye Basketbol S
  üper Ligi
 END:VEVENT
+BEGIN:VEVENT
+UID:gim-111-20261227@galatasaray-gim
+DTSTAMP:20261225T193000Z
+DTSTART;TZID=Europe/Istanbul:20261227T180000
+SUMMARY:Kadın Basketbol · Galatasaray Çağdaş Faktoring – Fenerbahçe Tarfin · Halkbank Kadınlar Türkiye Kupası Finali
+LOCATION:Kocaeli Çayırova Belediyesi Spor Kompleksi
+DESCRIPTION:Kadın Basketbol | Halkbank Kadınlar Türkiye Kupası Finali
+END:VEVENT
 END:VCALENDAR
