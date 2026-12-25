@@ -71,3 +71,14 @@ Galatasaray Sportif A.Ş.'nin resmî GS+ uygulaması, takım güncellemeleri kap
 3. Tarih/saat uygulamada açıklanmamışsa ilgili alan tam olarak **belli değil** gösterilir; tahminî değer yazılmaz.
 4. Ertelenen, saati değişen veya yeri/organizasyonu güncellenen maçlar yeni bilgiyle düzeltilir; eski değerler oynanmış maç arşivindeki kayıtları etkilemez.
 5. GS+ uygulaması kullanıcı oturumu gerektirdiğinden, uygulama içeriğine bu depo veya GitHub Actions tarafından doğrudan erişilebildiği varsayılmaz. Resmî, belgelenmiş ve izinli bir entegrasyon sağlanmadan otomatik uygulama/API bağlantısı etkinleştirilmez.
+
+## Galatasaray resmî X hesapları — branş ayrımı
+
+- Erkek futbol: https://x.com/GalatasaraySK
+- Kadın futbol: https://x.com/kadinfutbolGS
+- Erkek basketbol: https://x.com/GSBasketbol
+- Kadın basketbol: https://x.com/KadinBasketGS
+- Kadın ve erkek voleybol: https://x.com/GSVoleybol1905 (ortak hesap)
+- Tekerlekli Basketbol: https://x.com/tsbgalatasaray
+
+Bu hesaplar yalnızca ilgili branşın herkese açık maç sonucu doğrulaması için kaynak olarak kullanılabilir. Hesaplara etiket, mention, mesaj veya bildirim gönderilmez. Kaynak adları maç kartlarında gösterilmez. Otomatik erişim ve yeniden yayımlama için platform koşulları ve gerekli izinler doğrulanmadan bağlantı etkinleştirilmez. Skorlar doğrulanmadan eklenmez; set skorları, oyuncu istatistikleri ve kadrolar izin kapsamı doğrulanana kadar eklenmez.
