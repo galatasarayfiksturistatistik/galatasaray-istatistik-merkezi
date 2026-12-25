@@ -13,7 +13,7 @@ section[id]{scroll-margin-top:115px}
 <script>
 (function(){
 const root=document.getElementById('womenEuroList');
-const rows=[['2027-01-07','20.00','Galatasaray Çağdaş Faktoring – Casademont Zaragoza'],['2027-01-13','21.30','Basket Landes – Galatasaray Çağdaş Faktoring'],['2027-01-20','20.00','Galatasaray Çağdaş Faktoring – Kibirkstis-TOKS'],['2027-01-27','21.00','Casademont Zaragoza – Galatasaray Çağdaş Faktoring'],['2027-02-02','20.00','Galatasaray Çağdaş Faktoring – Basket Landes']];
+const rows=[['2027-01-07','20.00','Galatasaray Çağdaş Faktoring – Casademont Zaragoza'],['2027-01-13','21.30','Basket Landes – Galatasaray Çağdaş Faktoring'],['2027-01-20','20.00','Galatasaray Çağdaş Faktoring – Kibirkstis-TOKS'],['2027-01-27','22.00','Casademont Zaragoza – Galatasaray Çağdaş Faktoring'],['2027-02-02','20.00','Galatasaray Çağdaş Faktoring – Basket Landes']];
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const date=['year','month','day'].map(k=>today.find(p=>p.type===k).value).join('-');
 for(const [day,time,name] of rows){if(day<date)continue;const card=document.createElement('article');const title=document.createElement('strong');title.textContent=name;card.append(title);const info=document.createElement('p');info.textContent=new Date(day+'T12:00:00Z').toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric',weekday:'long'})+' · '+time+' (Türkiye)';card.append(info);root.append(card);}
@@ -183,9 +183,9 @@ const europeanFixtures=[
 ["2026-12-02","belli değil",3,"Crvena Zvezda 88-81 Galatasaray Çağdaş Faktoring","EuroLeague Women"],
 ["2026-12-16","belli değil",3,"Kibirkštis-TOKS 70-72 Galatasaray Çağdaş Faktoring","EuroLeague Women · E Grubu"],
 ["2027-01-07","20.00",3,"Galatasaray Çağdaş Faktoring – Casademont Zaragoza","EuroLeague Women · E Grubu"],
-["2027-01-13","20.00",3,"Basket Landes – Galatasaray Çağdaş Faktoring","EuroLeague Women · E Grubu"],
+["2027-01-13","21.30",3,"Basket Landes – Galatasaray Çağdaş Faktoring","EuroLeague Women · E Grubu"],
 ["2027-01-20","20.00",3,"Galatasaray Çağdaş Faktoring – Kibirkštis-TOKS","EuroLeague Women · E Grubu"],
-["2027-01-27","21.30",3,"Casademont Zaragoza – Galatasaray Çağdaş Faktoring","EuroLeague Women · E Grubu"],
+["2027-01-27","22.00",3,"Casademont Zaragoza – Galatasaray Çağdaş Faktoring","EuroLeague Women · E Grubu"],
 ["2027-02-02","20.00",3,"Galatasaray Çağdaş Faktoring – Basket Landes","EuroLeague Women · E Grubu"],
 ['2027-01-07','22.15',4,'ACH Volley Ljubljana – Galatasaray Madeş Mobilya','CEV Şampiyonlar Ligi'],
 ['2027-01-13','21.00',5,'VfB Suhl Thüringen – Galatasaray Daikin','CEV Şampiyonlar Ligi'],
