@@ -27,6 +27,15 @@
       "away": "Fenerbahçe İstanbul Jet",
       "homeScore": 81,
       "awayScore": 77
+    },
+    "2026-12-26-basketball-turk-telekom": {
+      "date": "2026-12-26",
+      "branch": 2,
+      "status": "finished",
+      "home": "Galatasaray MCT Technic",
+      "away": "Türk Telekom",
+      "homeScore": 87,
+      "awayScore": 75
     }
   },
   "live": {},
