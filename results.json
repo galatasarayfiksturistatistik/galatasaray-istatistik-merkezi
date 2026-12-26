@@ -18,6 +18,15 @@
       "away": "Cibona Zagreb",
       "homeScore": 85,
       "awayScore": 56
+    },
+    "2026-12-26-wheelchair-fenerbahce": {
+      "date": "2026-12-26",
+      "branch": 6,
+      "status": "finished",
+      "home": "Galatasaray Fuzul",
+      "away": "Fenerbahçe İstanbul Jet",
+      "homeScore": 81,
+      "awayScore": 77
     }
   },
   "live": {},
