@@ -522,11 +522,14 @@ async function loadCompletedResults(){
    if(result.status!=='finished'||!Number.isFinite(Number(result.homeScore))||!Number.isFinite(Number(result.awayScore)))return;
    const candidates=games.filter(x=>x[2]===Number(result.branch)&&x[0]===result.date);
    const home=clean(result.home),away=clean(result.away);
-   const match=candidates.find(x=>{
+   let match=candidates.find(x=>{
     const text=clean(x[3]);
     return text.includes(home)&&text.includes(away);
    });
-   if(!match)return;
+   if(!match){
+    match=[result.date,result.time||'belli değil',Number(result.branch),result.home+' '+result.homeScore+'-'+result.awayScore+' '+result.away,result.competition||(Number(result.branch)===2?'Basketbol Süper Ligi':'')];
+    games.push(match);
+   }
    if(match[0]==='2026-12-23' && ((Number(match[2])===0 && /Muşspor/i.test(match[3])) || (Number(match[2])===2 && /Cibona/i.test(match[3]))))return;
    const score=result.home+' '+result.homeScore+'-'+result.awayScore+' '+result.away;
    if(match[3]!==score){match[3]=score;changed=true}
