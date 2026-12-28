@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T18:42:57.640Z",
-  "updates": {
+  "updatedAt": "2026-12-28T08:36:00.000Z",
+  "updates": { "2026-12-23-women-football-giresun-sanayispor": { "date": "2026-12-23", "branch": 1, "status": "finished", "home": "Galatasaray", "away": "Giresun Sanayispor", "homeScore": 6, "awayScore": 0, "competition": "Suwen Kadın Futbol Süper Ligi" },
     "2026-12-23-football-muss": {
       "date": "2026-12-23",
       "branch": 0,
