@@ -182,6 +182,27 @@ const confirmed2027Fixtures=[
 ];
 const womenRemainingFixtures=[["2027-01-10","13.00",1,"Trabzonspor – Galatasaray","Suwen Kadın Futbol Süper Ligi · 16. hafta"],["belli değil","belli değil",1,"Galatasaray – Hakkarigücü Spor","Suwen Kadın Futbol Süper Ligi · 17. hafta"],["belli değil","belli değil",1,"Ankara BB FOMGET – Galatasaray","Suwen Kadın Futbol Süper Ligi · 18. hafta"],["belli değil","belli değil",1,"Galatasaray – Sultanbeyli Gücü Spor","Suwen Kadın Futbol Süper Ligi · 19. hafta"],["belli değil","belli değil",1,"Amed Sportif Faaliyetler – Galatasaray","Suwen Kadın Futbol Süper Ligi · 20. hafta"],["belli değil","belli değil",1,"Galatasaray – 1207 Antalyaspor Kadın FK","Suwen Kadın Futbol Süper Ligi · 21. hafta"],["belli değil","belli değil",1,"Şile Bilgidoğa – Galatasaray","Suwen Kadın Futbol Süper Ligi · 22. hafta"],["belli değil","belli değil",1,"Galatasaray – Yüksekova SK","Suwen Kadın Futbol Süper Ligi · 23. hafta"],["belli değil","belli değil",1,"Safi MCL Bentonit Ünye – Galatasaray","Suwen Kadın Futbol Süper Ligi · 24. hafta"],["belli değil","belli değil",1,"Galatasaray – Fenerbahçe arsaVev","Suwen Kadın Futbol Süper Ligi · 25. hafta"],["belli değil","belli değil",1,"Kayseri Kadın FK – Galatasaray","Suwen Kadın Futbol Süper Ligi · 26. hafta"],["belli değil","belli değil",1,"Galatasaray – Haymana Spor","Suwen Kadın Futbol Süper Ligi · 27. hafta"],["belli değil","belli değil",1,"Beşiktaş – Galatasaray","Suwen Kadın Futbol Süper Ligi · 28. hafta"],["belli değil","belli değil",1,"Galatasaray – Bakırköy Kadın SK","Suwen Kadın Futbol Süper Ligi · 29. hafta"],["belli değil","belli değil",1,"Giresun Sanayi SK – Galatasaray","Suwen Kadın Futbol Süper Ligi · 30. hafta"]];
 womenRemainingFixtures.forEach(m=>{if(!games.some(x=>Number(x[2])===1&&x[3]===m[3]&&String(x[4]).includes('Suwen')))games.push(m);});
+const menLeagueRemaining=[
+["2027-01-15","20.00","Gaziantep FK – Galatasaray",17],
+["2027-01-23","16.00","Çorum FK – Galatasaray",18],
+["2027-01-31","19.00","Galatasaray – Erzurumspor",19],
+["belli değil","belli değil","Göztepe – Galatasaray",20],
+["belli değil","belli değil","Galatasaray – Başakşehir",21],
+["belli değil","belli değil","Kocaelispor – Galatasaray",22],
+["belli değil","belli değil","Galatasaray – Trabzonspor",23],
+["belli değil","belli değil","Kasımpaşa – Galatasaray",24],
+["belli değil","belli değil","Galatasaray – Gençlerbirliği",25],
+["belli değil","belli değil","Fenerbahçe – Galatasaray",26],
+["belli değil","belli değil","Galatasaray – Konyaspor",27],
+["belli değil","belli değil","Amed Sportif Faaliyetler – Galatasaray",28],
+["belli değil","belli değil","Samsunspor – Galatasaray",29],
+["belli değil","belli değil","Galatasaray – Beşiktaş",30],
+["belli değil","belli değil","Çaykur Rizespor – Galatasaray",31],
+["belli değil","belli değil","Galatasaray – Eyüpspor",32],
+["belli değil","belli değil","Corendon Alanyaspor – Galatasaray",33],
+["belli değil","belli değil","Galatasaray – Gaziantep FK",34]
+];
+menLeagueRemaining.forEach(([date,time,team,week])=>{if(!games.some(x=>Number(x[2])===0&&x[3]===team&&/Süper Lig/i.test(x[4])))games.push([date,time,0,team,"Süper Lig · "+week+". hafta"]);});
 confirmed2027Fixtures.forEach(m=>{if(!games.some(x=>x[0]===m[0]&&x[2]===m[2]&&x[3]===m[3]))games.push(m);});
 europeanFixtures.forEach(m=>{if(!games.some(x=>x[0]===m[0]&&x[2]===m[2]&&x[3]===m[3]))games.push(m);});
 // Tamamlanan maç: arşiv, özet ve filtreler için ortak kayıt.
