@@ -291,5 +291,7 @@ function appendVolleyPlayerMatchStats(card,x){
 
 verifiedArchiveStats.push(
 ["2026-11-11",4,"Efe Mandıracı: 10 sayı (7/10 hücum, 1 blok, 2 ace; 2 set). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"],
-["2026-12-20",5,"Vita Akimova: 22 sayı (20/39 hücum, 2 blok). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"]
-);
+["2026-12-20",5,"Vita Akimova: 22 sayı (20/39 hücum, 2 blok). Kaynak: GS File Hattı.","https://x.com/gsfilehattii"],
+["2026-12-23",1,"İlk 11: Esra, Elif, Eda, Meryem, Gbedjissi, Chang, Foederer, Melike Öztürk, Ebru, Domin, Cristina. Goller: Cristina Martin Prieto 48', Melike Öztürk 50', Ebru Topçu 65', 88', Aude Gbedjissi 72', 75' (Galatasaray 6-0 Giresun Sanayispor).","https://www.galatasaray.org/haber/futbol/kadin-futbol/galatasaray-6-0-giresun-sanayispor/61705"],
+["2026-12-26",2,"İlk 5: Şehmus Hazer, Nikola Ivanovic, Dyshawn Pierre, Chimezie Metu, Oumar Ballo. Periyotlar: 14-17, 24-22, 18-19, 31-17. Oyuncu istatistikleri: KJ Simpson 22 sayı, 6 ribaunt, 5 asist; Alen Smailagic 20 sayı, 4 ribaunt; Chimezie Metu 14 sayı; Şehmus Hazer 10 sayı (Galatasaray MCT Technic 87-75 Türk Telekom).","https://www.galatasaray.org/haber/basketbol/erkek-basketbol/galatasaray-mct-technic-87-75-turk-telekom/61741"],
+ ["2026-12-26",4,"İlk 6: Maa, Efe Mandıracı, Samet Güneş, Patry, Maar, Yiğit Kaplan. Diğer kadro: Abdülsamet Yalçın, Alonso, Cafer Kirkit, Gökçen Yüksel, Doğukan Ulu, Özgür Benzer, Fatih Yörümez. Setler: 25-21, 25-20, 13-25, 29-31, 15-13 (141 dk; Galatasaray Madeş Mobilya 3-2 Spor Toto).","https://www.aspor.com.tr/voleybol/2026/12/26/galatasaray-mades-mobilya-spor-totoyu-tie-break-setinde-devirdi"]);
