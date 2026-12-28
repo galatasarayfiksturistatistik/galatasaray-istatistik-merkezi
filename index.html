@@ -168,6 +168,13 @@ const games=[
 ["2027-04-24","15.00",6,"Galatasaray Fuzul – İskenderun Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
 ["2027-05-01","15.00",6,"Galatasaray Fuzul – Pamukkale Belediyesi","Tekerlekli Sandalye Basketbol Süper Ligi"],
 ["2027-05-08","13.00",6,"KKTC Vakıflar – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"]];
+// Tamamlanan kupa finali: eski erteleme kaydını kaldır.
+for(let i=games.length-1;i>=0;i--){
+ const x=games[i], t=String(x[3]);
+ if(Number(x[2])===3 && /Çağdaş Faktoring/i.test(t) && /Fenerbahçe Tarfin/i.test(t) && /kupa|final/i.test(String(x[4])) && (x[0]==='2026-12-28'||/ertelendi|42.?35/i.test(t+' '+x[4]))) games.splice(i,1);
+}
+games.push(["2026-12-28","18.00",3,"Galatasaray Çağdaş Faktoring 55-51 Fenerbahçe Tarfin","Halkbank Kadınlar Türkiye Kupası · Final · Turkcell Basketbol Gelişim Merkezi · Yayın: HT Spor"]);
+
 
 // Resmî Avrupa kupası fikstürleri; saatler Türkiye saatidir.
 const europeanFixtures=[
