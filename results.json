@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:36:00.000Z",
+  "updatedAt": "2026-12-30T17:48:00.000Z",
   "updates": {
     "2026-12-23-women-football-giresun-sanayispor": {
       "date": "2026-12-23",
@@ -68,6 +68,17 @@
       "homeScore": 55,
       "awayScore": 51,
       "competition": "Halkbank Kadınlar Türkiye Kupası · Final"
+    },
+    "2026-12-30-women-basketball-istanbul-genclik": {
+      "date": "2026-12-30",
+      "time": "18.30",
+      "branch": 3,
+      "status": "finished",
+      "home": "Galatasaray Çağdaş Faktoring",
+      "away": "İstanbul Gençlik Spor",
+      "homeScore": 78,
+      "awayScore": 64,
+      "competition": "Halkbank Kadınlar Basketbol Süper Ligi · 13. hafta"
     }
   },
   "live": {},
