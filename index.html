@@ -655,7 +655,39 @@ const list=document.createElement('ol');for(const [name,n] of [...totals].sort((
 b.onchange=options;m.onchange=show;options();document.addEventListener('stats-data-updated',show);
 })();
 </script>
-</htmlconst monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-const dateISO=v=>{const m=String(v||'').match(/^(\d{1,2}) (\S+) (\d{4})$/);if(!m)return 'belli değil';const month=monthNames.indexOf(m[2]);return month<0?'belli değil':m[3]+'-'+String(month+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')};
-const normTeam=v=>String(v).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
->
+<style>
+#weeklyPdfButton{display:block;background:#a90020;color:white;border:2px solid #f5bc00;font-weight:bold;padding:12px 16px;margin:12px 4px}
+#weeklyPrint{display:none}
+@media print{
+body>*{display:none!important}
+body>#weeklyPrint{display:block!important;color:#171717!important;background:white!important;font:12pt Arial,sans-serif;padding:8mm}
+html,body{background:white!important;min-height:0!important;margin:0!important}
+#weeklyPrint h1{color:#a90020;font-size:24pt;border-bottom:4px solid #e5ad00;padding-bottom:8px}
+#weeklyPrint h2{font-size:15pt;color:#a90020;margin:18px 0 6px}
+#weeklyPrint article{background:white!important;color:#171717!important;border:0;border-bottom:1px solid #ccc;border-radius:0;margin:0;padding:8px 0;break-inside:avoid}
+#weeklyPrint small{color:#444}
+}
+</style>
+<script>
+(()=>{
+const panel=document.getElementById('fixturePanel');
+const btn=document.createElement('button');btn.id='weeklyPdfButton';btn.type='button';btn.textContent='Haftalık fikstür hazırla (PDF)';panel.append(btn);
+const out=document.createElement('div');out.id='weeklyPrint';document.body.append(out);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+btn.addEventListener('click',()=>{
+const chosen=document.getElementById('date').value||today();
+const start=weekStart(chosen),end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
+const a=iso(start),z=iso(end),branch=document.getElementById('branch').value;
+const fmt=d=>d.toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+let matches=games.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&x[0]>=a&&x[0]<=z&&outcome(x)==='u'&&(branch==='all'||Number(branch)===Number(x[2])));
+const group=document.getElementById('fixtureGroup').value;
+matches=matches.filter(x=>{const c=String(x[4]||'');const europe=/şampiyonlar ligi|champions league|euroleague|eurocup|\bcev\b|\bfiba\b|\bbcl\b|avrupa/i.test(c);const cup=/kupa|süper kupa/i.test(c);return group==='all'||(group==='Avrupa'?europe:group==='Kupa'?cup:!europe&&!cup)});
+matches.sort((a,b)=>a[0].localeCompare(b[0])||String(a[1]).localeCompare(String(b[1])));
+let html='<h1>★ ★ ★ ★ ★<br>Galatasaray · Haftalık Fikstür</h1><p>'+esc(fmt(start)+' – '+fmt(end))+'</p>';
+if(!matches.length)html+='<p>Seçilen haftada kayıtlı gelecek maç bulunmuyor.</p>';
+for(let i=0;i<branches.length;i++){const rows=matches.filter(x=>Number(x[2])===i);if(!rows.length)continue;html+='<h2>'+esc(branches[i])+'</h2>';for(const x of rows)html+='<article><strong>'+esc(x[3])+'</strong><br><small>'+esc(weeklyMatchDateTime(x))+' · '+esc(x[4]||'')+'</small></article>'}
+out.innerHTML=html;window.print();
+});
+})();
+</script>
+</html>
