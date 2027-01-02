@@ -156,7 +156,7 @@ const games=[
 ['2026-12-20','19.00',5,'Galatasaray Daikin 0-3 Türk Hava Yolları','Vodafone Sultanlar Ligi · TRT Spor Yıldız'],
 ['2026-12-23','20.00',2,'Galatasaray MCT Technic 85-56 Cibona Zagreb','Basketbol Şampiyonlar Ligi'],
 ['2026-12-23','14.00',1,'Galatasaray 6-0 Giresun Sanayispor','Suwen Kadın Futbol Süper Ligi · 15. hafta'],
-['2026-12-26','15.00',6,'Galatasaray Fuzul 81-77 Fenerbahçe İstanbul Jet','Tekerlekli Sandalye Basketbol Süper Ligi'],["2027-01-02","14.00",6,"İskenderun Belediyesi – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
+['2026-12-26','15.00',6,'Galatasaray Fuzul 81-77 Fenerbahçe İstanbul Jet','Tekerlekli Sandalye Basketbol Süper Ligi'],["2027-01-02","14.00",6,"İskenderun BESK 55-90 Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi · 11. hafta"],
 ["2027-01-10","13.00",6,"Pamukkale Belediyesi – Galatasaray Fuzul","Tekerlekli Sandalye Basketbol Süper Ligi"],
 ["2027-01-16","15.00",6,"Galatasaray Fuzul – KKTC Vakıflar","Tekerlekli Sandalye Basketbol Süper Ligi"],
 ["2027-02-06","15.00",6,"Galatasaray Fuzul – Karabük Demir Kartal","Tekerlekli Sandalye Basketbol Süper Ligi"],
@@ -340,7 +340,7 @@ branches.forEach((branch,i)=>{
 if(roundBranch.value!=='all'&&Number(roundBranch.value)!==i)return;
 if(plan[i].firstHalfRemaining&&plan[i].firstHalfRemaining.length){
 const first=document.createElement('section'),fh=document.createElement('h3');fh.textContent=branch+' · 2026-27 1. DEVRE (KALAN MAÇLAR)';first.append(fh);
-plan[i].firstHalfRemaining.forEach(([n,match,date,time])=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent='1. Devre · '+n+'. hafta';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);first.append(card)});
+plan[i].firstHalfRemaining.forEach(([n,match,date,time])=>{if(i===6&&n===11&&games.some(x=>Number(x[2])===6&&/İskenderun/i.test(x[3])&&/Galatasaray/i.test(x[3])&&outcome(x)!=='u'))return;const card=document.createElement('article');const title=document.createElement('strong');title.textContent='1. Devre · '+n+'. hafta';card.append(title);const p=document.createElement('p');p.textContent=match;card.append(p);const meta=document.createElement('small');const displayValue=value=>!value||/belirli değil|belli değil/i.test(value)?'belli değil':value;meta.textContent='Tarih: '+displayValue(date)+' · Saat: '+displayValue(time);card.append(meta);first.append(card)});
 target.append(first);
 }
 const section=document.createElement('section'),h=document.createElement('h3');h.textContent=branch+' · 2026-27 2. DEVRE';section.append(h);
