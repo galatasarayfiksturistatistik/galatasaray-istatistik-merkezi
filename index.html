@@ -668,35 +668,47 @@ html,body{background:white!important;min-height:0!important;margin:0!important}
 #weeklyPrint small{color:#444}
 }
 </style>
-<div id="weeklyPrint"></div>
+<div id="weeklyPdfPreview" hidden style="position:fixed;inset:0;z-index:99999;background:#181818;color:white;overflow:auto;padding:16px;box-sizing:border-box">
+<div style="max-width:760px;margin:auto"><h2>Haftalık fikstür · PDF</h2><p id="pdfStatus"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="pdfSave" type="button">PDF indir</button><button id="pdfShare" type="button">Paylaş / Dosyalara kaydet</button><button id="pdfClose" type="button">Kapat</button></div><img id="pdfPreviewImage" alt="Haftalık fikstür önizlemesi" style="width:100%;margin-top:12px"></div></div>
 <script>
 (function(){
-var btn=document.getElementById('weeklyPdfButton');
-var out=document.getElementById('weeklyPrint');
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var btn=document.getElementById('weeklyPdfButton'), panel=document.getElementById('weeklyPdfPreview'), status=document.getElementById('pdfStatus'), pdf=null, url=null;
+function dateKey(){var d=new Date();var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);var o={};p.forEach(function(v){o[v.type]=v.value});return o.year+'-'+o.month+'-'+o.day}
+function wrap(ctx,t,max){var lines=[],line='';String(t).split(/\s+/).forEach(function(w){var n=line?line+' '+w:w;if(line&&ctx.measureText(n).width>max){lines.push(line);line=w}else line=n});if(line)lines.push(line);return lines}
+function makePdf(canvases){
+var enc=new TextEncoder(), chunks=[], offsets=[0], length=0;
+function add(v){var b=typeof v==='string'?enc.encode(v):v;chunks.push(b);length+=b.length}
+function obj(n,body){offsets[n]=length;add(n+' 0 obj\n'+body+'\nendobj\n')}
+add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+var kids=canvases.map(function(_,i){return (3+i*3)+' 0 R'}).join(' ');
+obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+canvases.length+' >>');
+canvases.forEach(function(c,i){
+var n=3+i*3, raw=atob(c.toDataURL('image/jpeg',0.92).split(',')[1]), bytes=new Uint8Array(raw.length);for(var j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);
+obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>');
+offsets[n+1]=length;add((n+1)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream\nendobj\n');
+var stream='q 595 0 0 842 0 0 cm /Im Do Q';obj(n+2,'<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
+});
+var xref=length,count=3+canvases.length*3;add('xref\n0 '+count+'\n0000000000 65535 f \n');for(var k=1;k<count;k++)add(String(offsets[k]).padStart(10,'0')+' 00000 n \n');add('trailer\n<< /Size '+count+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');return new Blob(chunks,{type:'application/pdf'});
+}
 btn.addEventListener('click',function(){
+panel.hidden=false;status.textContent='PDF hazırlanıyor…';
 try{
-var chosen=document.getElementById('date').value;
-if(!chosen){var now=new Date();chosen=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
-if(!/^\d{4}-\d{2}-\d{2}$/.test(chosen)){alert('Lütfen geçerli bir tarih seçin.');return}
-var start=new Date(chosen+'T12:00:00Z');start.setUTCDate(start.getUTCDate()-(start.getUTCDay()+6)%7);
-var end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
-var a=start.toISOString().slice(0,10),z=end.toISOString().slice(0,10);
-var branch=document.getElementById('branch').value;
-var group=document.getElementById('fixtureGroup').value;
-var rows=games.filter(function(x){
-if(!/^\d{4}-\d{2}-\d{2}$/.test(x[0])||x[0]<a||x[0]>z||outcome(x)!=='u'||(branch!=='all'&&Number(branch)!==Number(x[2])))return false;
-var c=String(x[4]||''),eu=/şampiyonlar ligi|champions league|euroleague|eurocup|\bcev\b|\bfiba\b|\bbcl\b|avrupa/i.test(c),cup=/kupa|süper kupa/i.test(c);
-return group==='all'||(group==='Avrupa'?eu:group==='Kupa'?cup:!eu&&!cup);
+var chosen=document.getElementById('date').value||dateKey(), start=new Date(chosen+'T12:00:00Z');start.setUTCDate(start.getUTCDate()-(start.getUTCDay()+6)%7);var end=new Date(start);end.setUTCDate(end.getUTCDate()+6);
+var a=start.toISOString().slice(0,10),z=end.toISOString().slice(0,10),b=document.getElementById('branch').value,g=document.getElementById('fixtureGroup').value;
+var rows=games.filter(function(x){if(!/^\d{4}-\d{2}-\d{2}$/.test(x[0])||x[0]<a||x[0]>z||outcome(x)!=='u'||(b!=='all'&&Number(b)!==Number(x[2])))return false;var c=String(x[4]||''),eu=/şampiyonlar ligi|champions league|euroleague|eurocup|\bcev\b|\bfiba\b|\bbcl\b|avrupa/i.test(c),cup=/kupa/i.test(c);return g==='all'||(g==='Avrupa'?eu:g==='Kupa'?cup:!eu&&!cup)}).sort(function(x,y){return x[0].localeCompare(y[0])||String(x[1]).localeCompare(String(y[1]))});
+var pages=[],c,ctx,y;var fmt=function(d){return d.toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})};
+function page(){c=document.createElement('canvas');c.width=1240;c.height=1754;ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#a90020';ctx.fillRect(0,0,1240,170);ctx.fillStyle='#ffd23c';ctx.font='bold 32px Arial';ctx.fillText('★ ★ ★ ★ ★',65,52);ctx.fillStyle='#ffffff';ctx.font='bold 48px Arial';ctx.fillText('Galatasaray · Haftalık Fikstür',65,111);ctx.fillStyle='#ffd23c';ctx.fillRect(0,170,1240,10);ctx.fillStyle='#222222';ctx.font='30px Arial';ctx.fillText(fmt(start)+' – '+fmt(end),65,230);y=285;pages.push(c)}
+page();
+if(!rows.length){ctx.font='32px Arial';ctx.fillText('Seçilen haftada kayıtlı gelecek maç bulunmuyor.',65,y)}
+for(var i=0;i<branches.length;i++){var list=rows.filter(function(x){return Number(x[2])===i});if(!list.length)continue;if(y+100>1660)page();ctx.fillStyle='#a90020';ctx.font='bold 35px Arial';ctx.fillText(branches[i],65,y);y+=55;
+list.forEach(function(x){ctx.font='bold 30px Arial';var lines=wrap(ctx,x[3],1100);var h=lines.length*39+60;if(y+h>1660)page();ctx.fillStyle='#222222';ctx.font='bold 30px Arial';lines.forEach(function(l){ctx.fillText(l,75,y);y+=39});ctx.font='25px Arial';ctx.fillStyle='#555555';var d=new Date(x[0]+'T12:00:00Z').toLocaleDateString('tr-TR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});ctx.fillText(d+' · '+String(x[1]),75,y);y+=34;ctx.font='24px Arial';wrap(ctx,x[4]||'',1080).forEach(function(l){ctx.fillText(l,75,y);y+=29});ctx.fillStyle='#e5ad00';ctx.fillRect(65,y,1110,2);y+=32;});
+}
+pdf=makePdf(pages);document.getElementById('pdfPreviewImage').src=pages[0].toDataURL('image/png');status.textContent=rows.length+' maç · '+pages.length+' sayfa. PDF hazır.';
+}catch(e){status.textContent='PDF hazırlanamadı: '+e.message;pdf=null}
 });
-rows.sort(function(x,y){return x[0].localeCompare(y[0])||String(x[1]).localeCompare(String(y[1]))});
-var fmt=function(d){return d.toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})};
-var html='<h1>★ ★ ★ ★ ★<br>Galatasaray · Haftalık Fikstür</h1><p>'+esc(fmt(start)+' – '+fmt(end))+'</p>';
-if(!rows.length)html+='<p>Seçilen haftada kayıtlı gelecek maç bulunmuyor.</p>';
-for(var i=0;i<branches.length;i++){var list=rows.filter(function(x){return Number(x[2])===i});if(!list.length)continue;html+='<h2>'+esc(branches[i])+'</h2>';list.forEach(function(x){html+='<article><strong>'+esc(x[3])+'</strong><br><small>'+esc(weeklyMatchDateTime(x))+' · '+esc(x[4])+'</small></article>'})}
-out.innerHTML=html;window.print();
-}catch(e){alert('PDF hazırlanamadı: '+e.message)}
-});
+document.getElementById('pdfClose').onclick=function(){panel.hidden=true};
+document.getElementById('pdfSave').onclick=function(){if(!pdf)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(pdf);var a=document.createElement('a');a.href=url;a.download='Galatasaray-haftalik-fikstur.pdf';document.body.appendChild(a);a.click();a.remove();status.textContent='PDF indirme isteği gönderildi. iPhone’da İndirilenler klasörünü kontrol edin.'};
+document.getElementById('pdfShare').onclick=async function(){if(!pdf)return;var file=new File([pdf],'Galatasaray-haftalik-fikstur.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Haftalık fikstür'})}catch(e){if(e.name!=='AbortError')status.textContent='Paylaşım açılamadı; PDF indir düğmesini deneyin.'}}else{status.textContent='Bu tarayıcı dosya paylaşımını desteklemiyor. PDF indir düğmesini kullanın.'}};
 })();
 </script>
 </html>
